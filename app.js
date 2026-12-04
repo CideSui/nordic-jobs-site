@@ -114,6 +114,14 @@ document.querySelectorAll('.nav-item:not(.disabled-stage)').forEach(btn => {
   });
 });
 
+// Cross-links from Official Statistics to the Iteration 4 windows
+document.querySelectorAll('.jump-btn[data-jump-page]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector(`.nav-item[data-page="${btn.dataset.jumpPage}"]`);
+    if (nav) nav.click();
+  });
+});
+
 async function bootstrap() {
   const [volData, ovData, offData, srcData, methData] = await Promise.all([
     fetchDataset('volume').catch(() => null),
@@ -138,6 +146,7 @@ async function bootstrap() {
   renderOfficialRegistry(officialData.series || []);
   renderSourcesHealth(srcData.sources || [], srcData.freeTierLimits || {});
   renderMethodology(methData);
+  renderOfficialWindows(officialData.officialWindows || null);
 
   const latestFetch = (officialData.series || []).map(s => s.fetchedAt).filter(Boolean).sort().pop();
   document.getElementById('officialLastUpdated').textContent =
@@ -198,6 +207,16 @@ function renderVolume(vol) {
     emptyEl.style.display = 'none';
   }
 
+  const revEl = document.getElementById('volumeUnderReviewBanner');
+  if (revEl) {
+    if (s.underReview2026 && s.underReviewBanner) {
+      revEl.style.display = 'block';
+      revEl.innerHTML = '<strong>⚠ 2026 Under Review:</strong> ' + s.underReviewBanner;
+    } else {
+      revEl.style.display = 'none';
+    }
+  }
+
   const nt = s.nicheTotals2025Plus || {};
   const yoyHtml = s.broadIt4WeekYoyPct != null
     ? fmtYoy(s.broadIt4WeekYoyPct) + `<div class="card-source">${s.broadItYoyWeeksCompared || ''}</div>`
@@ -205,10 +224,10 @@ function renderVolume(vol) {
 
   document.getElementById('volumeKpiCards').innerHTML = `
     <div class="country-card" style="border-top-color:#2563EB">
-      <div class="card-top"><span class="card-country">SE Broad IT (4-wk avg)</span><span class="card-period">${s.latestWeek || '—'}</span></div>
+      <div class="card-top"><span class="card-country">SE Broad IT (4-wk avg)</span><span class="card-period">${s.latestCompleteWeek || s.latestWeek || '—'}</span></div>
       <div class="card-metric">${s.broadIt4WeekAvgAdded != null ? fmtNum(s.broadIt4WeekAvgAdded, 1) + '/wk' : '—'}</div>
       <div class="card-yoy">${yoyHtml}</div>
-      <div class="card-source">Latest week: ${fmtNum(s.broadItLatestAdded)} added · ${fmtNum(s.broadItLatestActive)} active</div>
+      <div class="card-source">Latest week (${s.latestWeek || '—'}): ${fmtNum(s.broadItLatestAdded)} added · ${fmtNum(s.broadItLatestActive)} active</div>
     </div>
     <div class="country-card" style="border-top-color:#1d4ed8">
       <div class="card-top"><span class="card-country">SE Broad IT Total</span><span class="card-period">2023→</span></div>
@@ -281,7 +300,8 @@ function renderVolumeBroadChart(mode) {
         fill: mode !== 'net',
         borderWidth: 2,
         pointRadius: labels.length > 60 ? 1.5 : 3,
-        tension: 0.15
+        tension: 0.15,
+        spanGaps: false
       }]
     },
     options: {
@@ -289,7 +309,17 @@ function renderVolumeBroadChart(mode) {
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        verticalBreakLines: { breaks: [{ period: '2025-W01', label: 'Niche tracking starts (2025-W01)', color: '#059669' }] }
+        verticalBreakLines: {
+          breaks: [
+            ...(mode === 'active'
+              ? [{ period: '2023-W09', label: 'Warm-up ends (W01-W08 hidden)', color: '#64748b' }]
+              : []),
+            { period: '2025-W01', label: 'Niche tracking starts (2025-W01)', color: '#059669' },
+            ...(volumeData?.summary?.underReview2026
+              ? [{ period: '2026-W01', label: '2026 under review (Iter 4 §2)', color: '#d97706' }]
+              : [])
+          ]
+        }
       },
       scales: {
         y: { beginAtZero: mode !== 'net', title: { display: true, text: 'Postings / Week (Evergreen Excluded)' } }
@@ -908,6 +938,329 @@ function renderMethodology(data) {
   `).join('');
 
   document.getElementById('attributionsList').innerHTML = (data.attributions || []).map(a => `<li>${a}</li>`).join('');
+}
+
+// ===================== Iteration 4 §6: Official Quarterly + Eurostat JVS vs OJA windows =====================
+let officialWindowsData = null;
+let jvsOjaMode = 'yoy';
+let jvsOjaCountry = 'DK';
+
+function fmtPct(v, decimals = 1, signed = false) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  const sign = signed && v > 0 ? '+' : '';
+  return `${sign}${Number(v).toFixed(decimals)}%`;
+}
+
+function segmentStyle(seg) {
+  const color = COUNTRY_COLORS[seg.country] || '#64748b';
+  const style = seg.lineStyle || 'solid';
+  return {
+    borderColor: color,
+    backgroundColor: color,
+    borderDash: style === 'dashed_detail' ? [6, 4] : (style === 'solid_legacy' || style === 'solid_pre_break' ? [2, 3] : []),
+    borderWidth: seg.primary ? 2.4 : 1.6,
+    pointRadius: seg.primary ? 3.5 : 2.5,
+    pointStyle: style === 'solid_legacy' || style === 'solid_pre_break' ? 'rectRot' : 'circle'
+  };
+}
+
+// Each segment = its own dataset with nulls outside its range -> no line ever crosses a break.
+function segmentsToDatasets(segments, labels) {
+  return segments.map(seg => {
+    const byP = {};
+    (seg.points || []).forEach(p => { byP[p.period] = p; });
+    return {
+      label: seg.label,
+      data: labels.map(q => byP[q]?.value ?? null),
+      metaPoints: labels.map(q => byP[q] || null),
+      segMeta: seg,
+      tension: 0.12,
+      spanGaps: false,
+      ...segmentStyle(seg)
+    };
+  });
+}
+
+function windowBreakLines(win) {
+  return (win.breaks || []).map(b => ({ period: b.period, label: b.label, color: COUNTRY_COLORS[b.country] || '#d97706' }));
+}
+
+function renderOfficialWindows(ow) {
+  officialWindowsData = ow;
+  const updEl = document.getElementById('officialQuarterlyUpdated');
+  const jvsUpd = document.getElementById('jvsOjaUpdated');
+  if (!ow) {
+    if (updEl) updEl.textContent = 'Official windows unavailable';
+    if (jvsUpd) jvsUpd.textContent = 'Eurostat windows unavailable';
+    return;
+  }
+  const latestFetch = (officialData.series || []).map(s => s.fetchedAt).filter(Boolean).sort().pop();
+  updEl.textContent = `Data in DB · Last fetched: ${fmtDateShort(latestFetch)}`;
+  jvsUpd.textContent = `Data in DB · Last fetched: ${fmtDateShort(latestFetch)}`;
+
+  renderSeNoDkCards(ow.seNoDkCountryCards || []);
+  renderQuarterlyRateChart(ow.quarterlyVacancyRate);
+  renderQuarterlyCountsChart(ow.quarterlyCounts, 'primary');
+  renderSeNoDkTable(ow.seNoDkQuarterlyTable || []);
+
+  document.querySelectorAll('#quarterlyCountsModeTabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#quarterlyCountsModeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderQuarterlyCountsChart(ow.quarterlyCounts, btn.dataset.mode);
+    });
+  });
+
+  const jo = ow.eurostatJvsVsOja;
+  if (jo) {
+    document.getElementById('jvsOjaMethodologyBanner').innerHTML =
+      `<div><strong>Divergence rule:</strong> ${jo.divergenceRule}</div>` +
+      `<div style="margin-top:5px"><strong>Index method:</strong> ${jo.indexMethodologyNote}</div>` +
+      `<div style="margin-top:5px"><strong>No Nordic aggregate:</strong> each country is shown separately; countries are never added or averaged.</div>`;
+    renderJvsOjaSmallMultiples(jo);
+    renderJvsOjaSummary(jo);
+    renderJvsOjaInspector(jo, jvsOjaCountry);
+
+    document.querySelectorAll('#jvsOjaGlobalModeTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#jvsOjaGlobalModeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        jvsOjaMode = btn.dataset.mode;
+        renderJvsOjaSmallMultiples(jo);
+        renderJvsOjaInspector(jo, jvsOjaCountry);
+      });
+    });
+    document.querySelectorAll('#jvsOjaCountryTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#jvsOjaCountryTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        jvsOjaCountry = btn.dataset.country;
+        renderJvsOjaInspector(jo, jvsOjaCountry);
+      });
+    });
+  }
+}
+
+function renderSeNoDkCards(cards) {
+  document.getElementById('seNoDkQuarterlyCards').innerHTML = cards.map(c => `
+    <div class="country-card" style="border-top-color:${COUNTRY_COLORS[c.country]}">
+      <div class="card-top">
+        <span class="card-country">${c.country} · ${c.name} (${c.institution})</span>
+        <span class="card-period">${c.rateLatestPeriod || c.countLatestPeriod || '—'}</span>
+      </div>
+      <div class="card-metric">${fmtPct(c.rateLatestValue)} <span style="font-size:12px;font-weight:500;color:#64748b">vacancy rate</span></div>
+      <div class="card-yoy">${fmtNum(c.countLatestValue)} vacancies/openings (${c.countLatestPeriod || '—'}) · ${fmtYoy(c.countLatestYoyPct, c.countLatestYoyNote)}</div>
+      <div class="card-secondary">
+        <div><strong>${c.classificationLabel}</strong></div>
+        <div>${c.scopeNote}</div>
+        <div>⚠ ${c.breakSummary}</div>
+      </div>
+      <div class="card-source">Counts: ${c.countSourceName || '—'}<br/>Rate: ${c.rateSourceName || '—'}<br/>Fetched: ${fmtDateShort(c.fetchedAt)}</div>
+    </div>
+  `).join('');
+}
+
+function segTooltip(unitSuffix) {
+  return {
+    callbacks: {
+      label(ctx) {
+        const pt = ctx.dataset.metaPoints?.[ctx.dataIndex];
+        if (!pt || pt.value === null || pt.value === undefined) return null;
+        const yoy = pt.yoyPct !== null && pt.yoyPct !== undefined
+          ? ` (${pt.yoyPct > 0 ? '+' : ''}${pt.yoyPct.toFixed(1)}% YoY)`
+          : (pt.yoyNote ? ` (YoY ${pt.yoyNote})` : '');
+        return `${ctx.dataset.label}: ${fmtNum(pt.value, unitSuffix === '%' ? 1 : 0)}${unitSuffix}${yoy}`;
+      },
+      afterBody(items) {
+        const s = items[0]?.dataset?.segMeta;
+        return s ? [`Section ${s.sectionCode}: ${s.industryDefinition}`, `Source: ${s.sourceName}`] : [];
+      }
+    }
+  };
+}
+
+function renderQuarterlyRateChart(win) {
+  if (!win) return;
+  const labels = win.periods || [];
+  destroyChart('officialQuarterlyRate');
+  charts.officialQuarterlyRate = new Chart(document.getElementById('chartOfficialQuarterlyRate'), {
+    type: 'line',
+    data: { labels, datasets: segmentsToDatasets(win.segments || [], labels) },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { verticalBreakLines: { breaks: windowBreakLines(win) }, tooltip: segTooltip('%') },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'Vacancy rate (% of occupied + vacant posts)' } } }
+    }
+  });
+  document.getElementById('footnoteOfficialQuarterlyRate').textContent =
+    `Tier 1 · ${win.seRateProvenanceNote} DK: DST LSK15 ALS (actual figures), split at 2026-Q1. NO: SSB 08771 LedigeStillingerPros. Dotted = pre-break segment. No Nordic aggregate.`;
+}
+
+function renderQuarterlyCountsChart(win, mode) {
+  if (!win) return;
+  const labels = win.periods || [];
+  const segs = (win.segments || []).filter(s => mode === 'all' || s.primary);
+  destroyChart('officialQuarterlyCounts');
+  charts.officialQuarterlyCounts = new Chart(document.getElementById('chartOfficialQuarterlyCounts'), {
+    type: 'line',
+    data: { labels, datasets: segmentsToDatasets(segs, labels) },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { verticalBreakLines: { breaks: windowBreakLines(win) }, tooltip: segTooltip('') },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'Vacancies / job openings per quarter' } } }
+    }
+  });
+  document.getElementById('footnoteOfficialQuarterlyCounts').textContent =
+    `Tier 1 · SE: SCB KV job openings (≤2024-Q1) and SCB LOR total openings (2024-Q2+) as separate un-spliced segments · NO: SSB 08771 · DK: DST LSK15 actual figures (DB25 K; ≤2025-Q4 back-converted via allocation key, 2026-Q1+ native) · ${win.noNordicTotalRule}`;
+}
+
+function renderSeNoDkTable(rows) {
+  const yo = v => (v === null || v === undefined) ? '<span class="yoy-na">—</span>' : fmtYoy(v);
+  document.querySelector('#seNoDkQuarterlyTable tbody').innerHTML = rows.map(r => `
+    <tr class="${(r.breaksInQuarter || []).length ? 'break-row' : ''}" title="${(r.breaksInQuarter || []).join(' · ')}">
+      <td><strong>${r.period}</strong>${(r.breaksInQuarter || []).length ? ' <span class="badge break">break</span>' : ''}</td>
+      <td>${r.seRegime}</td>
+      <td class="num">${fmtNum(r.seCount)}</td>
+      <td class="num">${yo(r.seCountYoyPct)}</td>
+      <td class="num">${fmtPct(r.seRatePct)}</td>
+      <td class="num">${fmtNum(r.noCount)}</td>
+      <td class="num">${yo(r.noCountYoyPct)}</td>
+      <td class="num">${fmtPct(r.noRatePct)}</td>
+      <td>${r.dkRegime}</td>
+      <td class="num">${fmtNum(r.dkCount)}</td>
+      <td class="num">${yo(r.dkCountYoyPct)}</td>
+      <td class="num">${fmtPct(r.dkRatePct)}</td>
+    </tr>
+  `).join('');
+}
+
+function jvsOjaDatasets(c, mode, compact) {
+  const q = c.quarters || [];
+  const color = COUNTRY_COLORS[c.country] || '#1d4ed8';
+  const base = { tension: 0.15, spanGaps: false, pointRadius: compact ? 1.8 : 3.2 };
+  if (mode === 'index') {
+    const ds = [
+      { ...base, label: 'JVS vacancies index (2023=100)', data: q.map(r => r.jvsIndex2023PreBreak), borderColor: color, backgroundColor: color, borderWidth: 2.3 },
+      { ...base, label: 'OJA ICT volume chain index (from oja3)', data: q.map(r => r.ojaVolumeChainIndex2023Q), borderColor: '#64748b', backgroundColor: '#64748b', borderDash: [6, 4], borderWidth: 1.8 },
+      { ...base, label: 'OJA ICT share index (oja1, 2023=100)', data: q.map(r => r.ojaShareIndex2023), borderColor: '#a855f7', backgroundColor: '#a855f7', borderDash: [2, 3], borderWidth: 1.6 }
+    ];
+    if (c.jvsBreakPeriod) {
+      ds.splice(1, 0, { ...base, label: `JVS index after ${c.jvsBreakPeriod} break (not spliced)`, data: q.map(r => r.jvsIndex2023PostBreak), borderColor: color, backgroundColor: color, borderWidth: 2.3, pointStyle: 'rectRot' });
+    }
+    return ds;
+  }
+  return [
+    { ...base, label: 'JVS YoY % (jvs_q_nace2)', data: q.map(r => r.jvsYoyPct), borderColor: color, backgroundColor: color, borderWidth: 2.3 },
+    { ...base, label: 'OJA ICT YoY % (isoc_sk_oja3, exp.)', data: q.map(r => r.ojaYoyPct), borderColor: '#64748b', backgroundColor: '#64748b', borderDash: [6, 4], borderWidth: 1.8 }
+  ];
+}
+
+function jvsOjaBreakLines(c) {
+  return c.jvsBreakPeriod ? [{ period: c.jvsBreakPeriod, label: c.jvsBreakLabel || ('Break ' + c.jvsBreakPeriod), color: '#d97706' }] : [];
+}
+
+function renderJvsOjaSmallMultiples(jo) {
+  const grid = document.getElementById('jvsOjaSmallMultiplesGrid');
+  grid.innerHTML = (jo.countries || []).map(c => `
+    <div class="mini-chart-card" style="border-top-color:${COUNTRY_COLORS[c.country]}">
+      <div class="card-top"><span class="card-country">${c.country} · ${c.name}</span><span class="card-period">${c.latestOverlapPeriod || '—'}</span></div>
+      <div class="agreement-pill ${c.latestOverlapStatus || 'mixed'}">${c.latestOverlapLabel || '—'}</div>
+      <div class="mini-chart-wrap"><canvas id="jvsOjaMini-${c.country}"></canvas></div>
+      <div class="card-source">JVS ${fmtPct(c.latestOverlapJvsYoyPct, 1, true)} vs OJA ${fmtPct(c.latestOverlapOjaYoyPct, 1, true)} (${c.latestOverlapPeriodsCompared || '—'})</div>
+    </div>
+  `).join('');
+  (jo.countries || []).forEach(c => {
+    const key = 'jvsOjaMini-' + c.country;
+    destroyChart(key);
+    charts[key] = new Chart(document.getElementById(key), {
+      type: 'line',
+      data: { labels: (c.quarters || []).map(r => r.period), datasets: jvsOjaDatasets(c, jvsOjaMode, true) },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false }, verticalBreakLines: { breaks: jvsOjaBreakLines(c) } },
+        scales: { x: { ticks: { maxTicksLimit: 4, font: { size: 9 } } }, y: { ticks: { font: { size: 9 } } } }
+      }
+    });
+  });
+}
+
+function renderJvsOjaSummary(jo) {
+  document.querySelector('#jvsOjaSummaryTable tbody').innerHTML = (jo.countries || []).map(c => `
+    <tr>
+      <td><span class="dot" style="background:${COUNTRY_COLORS[c.country]};margin-right:6px"></span><strong>${c.country} · ${c.name}</strong></td>
+      <td>${c.latestOverlapPeriodsCompared || '—'}</td>
+      <td class="num">${fmtNum(c.jvsLatestVacancies)} <span class="card-source">(${c.jvsLatestPeriod || '—'})</span></td>
+      <td class="num">${fmtYoy(c.latestOverlapJvsYoyPct, c.latestOverlapJvsYoyNote)}</td>
+      <td class="num">${fmtYoy(c.latestOverlapOjaYoyPct)}</td>
+      <td class="num">${c.latestOverlapGapPp != null ? fmtNum(c.latestOverlapGapPp, 1) + ' pp' : '—'}</td>
+      <td><span class="agreement-pill ${c.latestOverlapStatus || 'mixed'}">${c.latestOverlapLabel || '—'}</span></td>
+      <td>${c.ojaLatestPeriod || '—'}</td>
+      <td class="num">${fmtYoy(c.ojaLatestYoyPct)}</td>
+      <td class="num">${fmtNum(c.divergingQuartersCount)} / ${fmtNum(c.comparableQuartersCount)}</td>
+    </tr>
+  `).join('');
+}
+
+function renderJvsOjaInspector(jo, code) {
+  const c = (jo.countries || []).find(x => x.country === code);
+  if (!c) return;
+  const banner = document.getElementById('jvsOjaBreakBanner');
+  if (c.jvsBreakPeriod) {
+    banner.style.display = 'block';
+    banner.textContent = `${c.jvsBreakPeriod} — ${c.jvsBreakLabel}: JVS index is split into two un-spliced segments and JVS YoY is suppressed until the break is comparable.`;
+  } else {
+    banner.style.display = 'none';
+  }
+  const q = c.quarters || [];
+  destroyChart('jvsOjaInspector');
+  charts.jvsOjaInspector = new Chart(document.getElementById('chartJvsOjaInspector'), {
+    type: 'line',
+    data: { labels: q.map(r => r.period), datasets: jvsOjaDatasets(c, jvsOjaMode, false) },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        verticalBreakLines: { breaks: jvsOjaBreakLines(c) },
+        tooltip: {
+          callbacks: {
+            afterBody(items) {
+              const r = q[items[0]?.dataIndex];
+              if (!r) return [];
+              const lines = [`Status: ${r.agreementLabel}`];
+              if (r.jvsYoyNote) lines.push(`JVS YoY ${r.jvsYoyNote}`);
+              return lines;
+            }
+          }
+        }
+      },
+      scales: { y: { title: { display: true, text: jvsOjaMode === 'index' ? 'Index (2023 = 100)' : 'YoY change (%)' } } }
+    }
+  });
+  document.getElementById('footnoteJvsOjaInspector').textContent =
+    `Tier 1: Eurostat jvs_q_nace2 (NACE Rev. 2 J, NSA, fetched ${fmtDateShort(c.jvsFetchedAt)}) · Tier 2 Experimental: Eurostat isoc_sk_oja1 / isoc_sk_oja3 (ICT specialists, fetched ${fmtDateShort(c.ojaFetchedAt)}) · Dashed = experimental.`;
+
+  document.getElementById('jvsOjaQuarterTableTitle').textContent = `Quarter-by-Quarter Alignment — ${c.name} (${c.country})`;
+  document.querySelector('#jvsOjaCountryQuartersTable tbody').innerHTML = q.map(r => `
+    <tr class="${r.isBreak ? 'break-row' : ''}">
+      <td><strong>${r.period}</strong>${r.isBreak ? ' <span class="badge break">break</span>' : ''}</td>
+      <td class="num">${fmtNum(r.jvsVacancies)}</td>
+      <td class="num">${fmtNum(r.jvsIndex2023PreBreak ?? r.jvsIndex2023PostBreak, 1)}</td>
+      <td class="num">${fmtYoy(r.jvsYoyPct, r.jvsYoyNote)}</td>
+      <td class="num">${fmtNum(r.ojaVolumeChainIndex2023Q, 1)}</td>
+      <td class="num">${fmtPct(r.ojaSharePct)}</td>
+      <td class="num">${fmtNum(r.ojaShareIndex2023, 1)}</td>
+      <td class="num">${fmtYoy(r.ojaYoyPct)}</td>
+      <td class="num">${r.gapPp != null ? fmtNum(r.gapPp, 1) : '—'}</td>
+      <td><span class="agreement-pill ${r.agreementStatus || 'mixed'}">${r.agreementLabel || '—'}</span></td>
+    </tr>
+  `).join('');
 }
 
 bootstrap().catch(err => {

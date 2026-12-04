@@ -397,6 +397,79 @@ h2 {
 .agreement-pill.diverging { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
 .agreement-pill.break_not_comparable { background: #f1f5f9; color: #475569; border: 1px dashed #94a3b8; }
 .agreement-pill.mixed { background: #e2e8f0; color: #334155; }
+.agreement-pill.jvs_pending,
+.agreement-pill.baseline_2023,
+.agreement-pill.incomplete { background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; }
+
+.info-callout {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--accent);
+  color: #1e3a8a;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 12.8px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.jump-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid #059669;
+  border-radius: 8px;
+  padding: 11px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.jump-btn {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.jump-btn:hover {
+  background: #dbeafe;
+}
+
+.jvs-oja-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mini-chart-card {
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mini-chart-wrap {
+  position: relative;
+  height: 190px;
+  width: 100%;
+}
+
+tr.break-row {
+  background: #fffbeb;
+}
 
 .country-lines-list {
   margin: 6px 0 4px;
@@ -516,11 +589,12 @@ code {
 
 @media (max-width: 1200px) {
   .cards-grid.five-col { grid-template-columns: repeat(3, 1fr); }
+  .jvs-oja-grid { grid-template-columns: repeat(2, 1fr); }
   .two-col { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 860px) {
   .app-shell { grid-template-columns: 1fr; }
   .sidebar { position: static; height: auto; }
-  .cards-grid.five-col, .cards-grid.three-col { grid-template-columns: 1fr; }
+  .cards-grid.five-col, .cards-grid.three-col, .jvs-oja-grid { grid-template-columns: 1fr; }
 }

@@ -75,41 +75,41 @@
   } ],
   "blindSpots" : [ {
     "note" : "LinkedIn integration is paused completely. Automated scraping/reading of LinkedIn remains strictly banned; posting tables stay source-agnostic.",
-    "status" : "not covered (paused in Iteration 3; no estimated size)",
-    "category" : "LinkedIn postings"
+    "category" : "LinkedIn postings",
+    "status" : "not covered (paused in Iteration 3; no estimated size)"
   }, {
     "note" : "Flagged separately via is_agency; agency evergreen roles flagged at company level.",
-    "status" : "unknown (measured in Phase 2)",
-    "category" : "Recruitment agency postings without employer name"
+    "category" : "Recruitment agency postings without employer name",
+    "status" : "unknown (measured in Phase 2)"
   }, {
     "note" : "Never appear on public boards or ATS feeds; partially reflected in official employer vacancy surveys.",
-    "status" : "unobservable",
-    "category" : "Roles filled internally or via employee referrals"
+    "category" : "Roles filled internally or via employee referrals",
+    "status" : "unobservable"
   }, {
     "note" : "Reported explicitly on Data Quality page; no proxies or anti-bot bypassing used.",
-    "status" : "unknown (measured in Phase 4)",
-    "category" : "Companies with uncollectable career sites"
+    "category" : "Companies with uncollectable career sites",
+    "status" : "unknown (measured in Phase 4)"
   } ],
   "generalStudentThesisConditions" : [ {
-    "topic" : "Hours on a Danish student permit",
-    "sourceName" : "SIRI (nyidanmark.dk)",
+    "rule" : "Up to 90 hours/month; full-time allowed in June, July, and August.",
     "sourceUrl" : "https://www.nyidanmark.dk/uk-UA/Words-and-concepts/SIRI/Warning---students-illegal-work",
-    "rule" : "Up to 90 hours/month; full-time allowed in June, July, and August."
+    "sourceName" : "SIRI (nyidanmark.dk)",
+    "topic" : "Hours on a Danish student permit"
   }, {
-    "topic" : "Working in Sweden while living in Denmark",
-    "sourceName" : "Øresunddirekt",
+    "rule" : "A non-EU citizen with a Danish permit requires a separate Swedish work permit; a Danish permit does not cover Sweden.",
     "sourceUrl" : "https://www.oresunddirekt.dk/en/find-a-job-in-sweden/how-to-look-for-a-job-in-sweden/faq-for-third-country-citizens-living-in-denmark/",
-    "rule" : "A non-EU citizen with a Danish permit requires a separate Swedish work permit; a Danish permit does not cover Sweden."
+    "sourceName" : "Øresunddirekt",
+    "topic" : "Working in Sweden while living in Denmark"
   }, {
-    "topic" : "Swedish master's thesis eligibility",
-    "sourceName" : "Volvo Group example ad",
+    "rule" : "Some Swedish thesis ads require eligibility to work in Sweden; typically 30 hp (~20 weeks), spring start in January, deadlines Oct–Dec.",
     "sourceUrl" : "https://jobs.volvogroup.com/job/G%C3%B6teborg-Master-Thesis-High-Fidelity-LiDAR-Simulation-for-Off-Road-Autonomous-Vehicles-%28SIL%2C-2026%29-417-15/1330897555",
-    "rule" : "Some Swedish thesis ads require eligibility to work in Sweden; typically 30 hp (~20 weeks), spring start in January, deadlines Oct–Dec."
+    "sourceName" : "Volvo Group example ad",
+    "topic" : "Swedish master's thesis eligibility"
   }, {
-    "topic" : "Company thesis agreement at ITU",
-    "sourceName" : "ITU agreement template",
+    "rule" : "Standard confidentiality & IP rights agreement between company, student, and ITU with an ITU supervisor.",
     "sourceUrl" : "https://itustudent.itu.dk/Study-Administration/Project-Work/-/media/2FF7853998A44086928EA77287FC4A3F.ashx",
-    "rule" : "Standard confidentiality & IP rights agreement between company, student, and ITU with an ITU supervisor."
+    "sourceName" : "ITU agreement template",
+    "topic" : "Company thesis agreement at ITU"
   } ],
   "companiesSeedSummary" : {
     "totalCompanies" : 63,
