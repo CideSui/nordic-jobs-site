@@ -1,7 +1,7 @@
 {
-  "taxonomyVersion" : "2026.11-esco1.2-isco08",
-  "rulesVersion" : "v1.0.0",
-  "skillsVersion" : "2026.11-esco1.2-lightcast-open",
+  "taxonomyVersion" : "title-v1.2.0",
+  "rulesVersion" : "title-v1.2.0",
+  "skillsVersion" : "2026.11-esco1.2-lightcast-open (frozen)",
   "breaks" : [ {
     "id" : "dk_dst_db25_2026q1",
     "country" : "DK",
@@ -74,53 +74,27 @@
     "verifiedOn" : "UNVERIFIED"
   } ],
   "blindSpots" : [ {
-    "note" : "LinkedIn integration is paused completely. Automated scraping/reading of LinkedIn remains strictly banned; posting tables stay source-agnostic.",
+    "category" : "Country scope (Iteration 5)",
+    "status" : "Denmark, Sweden, Norway",
+    "note" : "Iceland excluded: market too small for stable statistics. Finland removed in Iteration 5 core reset."
+  }, {
+    "category" : "Title-based classification (A2)",
+    "status" : "title-v1.2.0",
+    "note" : "IT = normalized title matches IT title list (sv/no/da/en). Cyber-Physical = title matches CP title list, or IT title + first 1,500 chars of description match CP keyword list. Occupation codes are stored only and never used for classification."
+  }, {
     "category" : "LinkedIn postings",
-    "status" : "not covered (paused in Iteration 3; no estimated size)"
+    "status" : "not covered (paused; no estimated size)",
+    "note" : "Automated scraping/reading of LinkedIn remains banned."
   }, {
-    "note" : "Flagged separately via is_agency; agency evergreen roles flagged at company level.",
-    "category" : "Recruitment agency postings without employer name",
-    "status" : "unknown (measured in Phase 2)"
-  }, {
-    "note" : "Never appear on public boards or ATS feeds; partially reflected in official employer vacancy surveys.",
     "category" : "Roles filled internally or via employee referrals",
-    "status" : "unobservable"
+    "status" : "unobservable",
+    "note" : "Never appear on public boards; partially reflected in official employer vacancy surveys."
   }, {
-    "note" : "Reported explicitly on Data Quality page; no proxies or anti-bot bypassing used.",
-    "category" : "Companies with uncollectable career sites",
-    "status" : "unknown (measured in Phase 4)"
+    "category" : "Frozen features (see FROZEN.md)",
+    "status" : "frozen in Iteration 5",
+    "note" : "Company list / Phase 4 / ATS, agency flag, skilled trades, CVR, Jobindex e-mail parsing, and requirements/stack analysis are frozen."
   } ],
-  "generalStudentThesisConditions" : [ {
-    "rule" : "Up to 90 hours/month; full-time allowed in June, July, and August.",
-    "sourceUrl" : "https://www.nyidanmark.dk/uk-UA/Words-and-concepts/SIRI/Warning---students-illegal-work",
-    "sourceName" : "SIRI (nyidanmark.dk)",
-    "topic" : "Hours on a Danish student permit"
-  }, {
-    "rule" : "A non-EU citizen with a Danish permit requires a separate Swedish work permit; a Danish permit does not cover Sweden.",
-    "sourceUrl" : "https://www.oresunddirekt.dk/en/find-a-job-in-sweden/how-to-look-for-a-job-in-sweden/faq-for-third-country-citizens-living-in-denmark/",
-    "sourceName" : "Øresunddirekt",
-    "topic" : "Working in Sweden while living in Denmark"
-  }, {
-    "rule" : "Some Swedish thesis ads require eligibility to work in Sweden; typically 30 hp (~20 weeks), spring start in January, deadlines Oct–Dec.",
-    "sourceUrl" : "https://jobs.volvogroup.com/job/G%C3%B6teborg-Master-Thesis-High-Fidelity-LiDAR-Simulation-for-Off-Road-Autonomous-Vehicles-%28SIL%2C-2026%29-417-15/1330897555",
-    "sourceName" : "Volvo Group example ad",
-    "topic" : "Swedish master's thesis eligibility"
-  }, {
-    "rule" : "Standard confidentiality & IP rights agreement between company, student, and ITU with an ITU supervisor.",
-    "sourceUrl" : "https://itustudent.itu.dk/Study-Administration/Project-Work/-/media/2FF7853998A44086928EA77287FC4A3F.ashx",
-    "sourceName" : "ITU agreement template",
-    "topic" : "Company thesis agreement at ITU"
-  } ],
-  "companiesSeedSummary" : {
-    "totalCompanies" : 63,
-    "denmarkCount" : 42,
-    "swedenCount" : 21,
-    "studentJobYesSeen" : 16,
-    "thesisSeasonEligible" : 15,
-    "watchedCount" : 0,
-    "note" : "Seed file companies_seed.csv (Tier A priority; ATS hints marked UNVERIFIED until career-page + API proof)."
-  },
-  "attributions" : [ "Statistics Denmark (Danmarks Statistik) — LSK15, LBESK103", "Statistics Sweden (SCB) — KV & LOR (CC0 1.0)", "Statistics Norway (SSB) — Table 08771 (NLOD 2.0)", "Statistics Finland (StatFin / KEHA) — ATP 15ia, 12tx, 12tt (CC BY 4.0)", "Statistics Iceland (Hagstofa Íslands) — JVS00001", "Eurostat — jvs_q_nace2 & Experimental isoc_sk_oja1/3 (CC BY 4.0)", "ESCO v1.2 — European Commission (CC BY 4.0)", "Lightcast Open Skills — skill concept alignment (attribution required)" ],
+  "attributions" : [ "Arbetsförmedlingen JobTech — Historical & Stream APIs (CC0 1.0)", "Statistics Denmark (Danmarks Statistik) — LSK15, LBESK103", "Statistics Sweden (SCB) — KV & LOR (CC0 1.0)", "Statistics Norway (SSB) — Table 08771 (NLOD 2.0)", "Eurostat — jvs_q_nace2 & Experimental isoc_sk_oja1/3 (CC BY 4.0)" ],
   "changelog" : [ {
     "date" : "2026-11-21",
     "component" : "stage1_official_stats",
