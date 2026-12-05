@@ -3,652 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nordic Tech Jobs Dashboard — IT &amp; Embedded Market Monitor</title>
+  <title>Nordic IT Jobs — Sweden, Norway, Denmark</title>
   <link rel="stylesheet" href="./styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">NT</div>
-        <div>
-          <div class="brand-title">Nordic Tech Jobs</div>
-          <div class="brand-sub">DK · SE · NO</div>
+  <div class="site-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="site-brand">
+          <a href="#now" class="brand-link" data-page="now">Nordic IT Jobs</a>
+          <span class="brand-countries">Sweden · Norway · Denmark</span>
         </div>
+        <nav class="top-nav" aria-label="Main navigation">
+          <button type="button" class="nav-link active" data-page="now">Now</button>
+          <button type="button" class="nav-link" data-page="history">History 2023–2026</button>
+        </nav>
       </div>
+    </header>
 
-      <nav class="nav-list" id="navList">
-        <button class="nav-item active" data-page="volume">
-          <span class="nav-num">1</span> Volume (SE 2023→) <span class="stage-pill live">Live</span>
-        </button>
-        <button class="nav-item" data-page="overview">
-          <span class="nav-num">2</span> Overview (DK · SE · NO) <span class="stage-pill live">Live</span>
-        </button>
-        <button class="nav-item" data-page="official-quarterly">
-          <span class="nav-num">3</span> Official Quarterly (SE·NO·DK) <span class="stage-pill live">Live</span>
-        </button>
-        <button class="nav-item" data-page="jvs-oja">
-          <span class="nav-num">4</span> Eurostat JVS vs OJA <span class="stage-pill live">Live</span>
-        </button>
-        <button class="nav-item" data-page="official">
-          <span class="nav-num">5</span> Official Statistics <span class="stage-pill live">Live</span>
-        </button>
-        <button class="nav-item" data-page="methodology">
-          <span class="nav-num">6</span> Methodology &amp; Gaps <span class="stage-pill live">Live</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="legend-title">Country Color Key</div>
-        <div class="country-legend">
-          <span><i class="dot" style="background:#E63946"></i>DK Denmark</span>
-          <span><i class="dot" style="background:#2563EB"></i>SE Sweden</span>
-          <span><i class="dot" style="background:#059669"></i>NO Norway</span>
-        </div>
-        <div class="sidebar-note">
-          Public static site · Aggregates only (no raw ad text, no personal data). Tier 1 complete; breaks never spliced.
-        </div>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <!-- PAGE 1: VOLUME (FIRST ANSWER TO "ARE VACANCIES FALLING?") -->
-      <section class="page active" id="page-volume">
-        <header class="page-header">
-          <div>
-            <div class="eyebrow">Phase 2 · Tier 1 Ad-Level History (Sweden 2023–Present)</div>
-            <h1>Weekly IT &amp; Cyber-Physical (Niche) Posting Volume — Are Vacancies Falling?</h1>
-            <p class="subtitle">
-              Weekly Swedish job posting counts from <strong>2023 to present</strong> for Broad IT and <strong>Cyber-Physical</strong> (title-based IT &amp; Cyber-Physical classification).
-              Headline counts exclude evergreen postings and apply <code>1/n</code> multi-location weighting.
-            </p>
-          </div>
-          <div class="header-meta" id="volumeGeneratedAt">Loading...</div>
-        </header>
-
-        <div class="break-banner" id="volumeEmptyBanner" style="display:none;"></div>
-        <div class="break-banner" id="volumeUnderReviewBanner" style="display:none;"></div>
-
-        <!-- Volume KPI Summary Cards -->
-        <div class="cards-grid five-col" id="volumeKpiCards"></div>
-
-        <!-- Chart 1: Sweden Weekly Broad IT Volume (2023 -> Today) -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Sweden Broad IT — Weekly Posting Volume (2023 → Present)</h2>
-              <p class="panel-sub">
-                Weekly IT job advertisements in Sweden (<code>layer = it</code>, evergreen excluded). Switch between new weekly postings (<code>added</code>), active weekly stock, and net flow (<code>added − removed</code>).
-              </p>
-            </div>
-            <div class="tab-bar" id="volumeBroadModeTabs">
-              <button class="tab-btn active" data-mode="added">New Postings (Added)</button>
-              <button class="tab-btn" data-mode="active">Active Weekly Stock</button>
-              <button class="tab-btn" data-mode="net">Net Flow (Added − Removed)</button>
-            </div>
-          </div>
-          <div class="chart-wrap tall">
-            <canvas id="chartVolumeBroadIt"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteVolumeBroadIt"></div>
+    <main class="main-wrap">
+      <!-- PAGE 1: NOW (2027+ live weekly data) -->
+      <section class="page active" id="page-now">
+        <div class="page-intro">
+          <h1>Now — Live IT &amp; Cyber-Physical Job Ads</h1>
+          <p class="page-lead">
+            Weekly tracking of IT and Cyber-Physical job advertisements starting 1 January 2027, kept strictly separate from the 2023–2026 historical record.
+          </p>
         </div>
 
-        <!-- Chart 2: Cyber-Physical (Niche) vs Broad IT Window (Index 100, 4-wk MA, Share %, Monthly-Change r) -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Cyber-Physical (Niche) vs Broad IT — Indexed Trend, Share &amp; Monthly-Change Correlation</h2>
-              <p class="panel-sub" id="volumeCpVsItSub">
-                Both series indexed (<strong>100 = first full week</strong>) with 4-week moving averages (bold) over weekly values, Cyber-Physical share of Broad IT (%), and correlation on monthly % changes (not levels).
-              </p>
-            </div>
-            <div class="badge-group" id="volumeCpVsItBadges">
-              <span class="badge tier1">Index 100 = First Full Week</span>
-              <span class="badge neutral">Monthly Changes Correlation</span>
-            </div>
-          </div>
-          <div class="chart-wrap tall">
-            <canvas id="chartVolumeCpVsIt"></canvas>
-          </div>
-          <div class="chart-wrap" style="height:210px;margin-top:12px;">
-            <canvas id="chartVolumeCpShare"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteVolumeCpVsIt"></div>
-        </div>
-
-        <!-- Annual Summary Table -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Annual Posting Totals (Sweden, 2023 → Present)</h2>
-              <p class="panel-sub">Sum of weekly <code>added</code> postings per calendar ISO week-year for Broad IT and Cyber-Physical.</p>
-            </div>
-            <div class="badge-group">
-              <span class="badge tier1">JobTech CC0</span>
-              <span class="badge neutral">Evergreen Excluded</span>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table id="volumeYearlyTable">
-              <thead>
-                <tr>
-                  <th>Year</th>
-                  <th class="num">Weeks</th>
-                  <th class="num">Broad IT Added</th>
-                  <th class="num">Avg Active / Wk</th>
-                  <th class="num">Cyber-Physical</th>
-                  <th class="num">CP / IT %</th>
-                  <th class="num">Evergreen Excl.</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Method Notes Panel -->
-        <div class="panel">
-          <h2>Method Notes — Evergreen Exclusion, 1/n Weighting &amp; Initial Inventory</h2>
-          <ul class="method-list" id="volumeMethodNotes"></ul>
-        </div>
+        <div id="nowNoticeBanner" class="notice-banner" style="display:none;"></div>
+        <section id="nowWhatWeKnow" class="section-block" style="display:none;"></section>
+        <section id="nowLiveContent" class="section-block"></section>
       </section>
 
-      <!-- PAGE 2: OVERVIEW v1 -->
-      <section class="page" id="page-overview">
-        <header class="page-header">
-          <div>
-            <div class="eyebrow" id="overviewPhaseEyebrow">Phase 1 · Overview v1 (Tier 1 + Tier 2)</div>
-            <h1>Nordic Tech &amp; Embedded Job Market — Overview</h1>
-            <p class="subtitle">
-              Answers the two core market questions using independent sources. All headline numbers are computed directly from stored datasets via code templates (zero invented text). Tier 3 sources are never used in headlines.
-            </p>
-          </div>
-          <div class="header-meta" id="overviewGeneratedAt">Loading...</div>
-        </header>
-
-        <!-- Two Core Answer Cards -->
-        <div class="two-col" id="overviewAnswerCards"></div>
-
-        <!-- 5-Country Small Multiples & Source Agreement -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Country Breakdown &amp; Source Agreement (Tier 1 Survey vs. Tier 2 Experimental Online Ads)</h2>
-              <p class="panel-sub">
-                Each card compares the country's latest Tier 1 official IT/ICT vacancy survey against Tier 2 Eurostat Experimental ICT online job ads. When sources diverge, the disagreement is shown explicitly.
-              </p>
-            </div>
-            <div class="badge-group">
-              <span class="badge tier1">Tier 1: Official Surveys</span>
-              <span class="badge tier2">Tier 2: Eurostat OJA (Exp.)</span>
-            </div>
-          </div>
-          <div class="cards-grid five-col" id="overviewCountryGrid"></div>
+      <!-- PAGE 2: HISTORY 2023-2026 -->
+      <section class="page" id="page-history">
+        <div class="page-intro">
+          <h1>History 2023–2026</h1>
+          <p class="page-lead">
+            Official quarterly vacancy surveys across Sweden, Norway, and Denmark alongside historical job-ad counts, shown per source without mixing time steps.
+          </p>
         </div>
 
-        <!-- Harmonized Quick-Compare Chart on Overview -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Nordic ICT Vacancy Index — Cross-Country View (Base 2023 = 100)</h2>
-              <p class="panel-sub">
-                Harmonized NACE Rev. 2 Section J vacancies indexed to each country's 2023 quarterly mean = 100. Inspect Page 7 for full un-spliced national tables, series breaks, and labor market tightness.
-              </p>
-            </div>
-            <div class="badge-group">
-              <span class="badge tier1">Tier 1 · Eurostat jvs_q_nace2</span>
-              <span class="badge break">Break: SE 2024-Q2 (KV → LOR)</span>
-            </div>
-          </div>
-          <div class="chart-wrap">
-            <canvas id="chartOverviewHarmonized"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteOverviewHarmonized"></div>
-        </div>
+        <section id="historyWhatWeKnow" class="section-block"></section>
+        <section id="historyCountries" class="section-block"></section>
       </section>
 
-      <!-- ITERATION 4 WINDOW A & B: OFFICIAL QUARTERLY (COUNTS & VACANCY RATE — SCB, SSB, DST) -->
-      <section class="page" id="page-official-quarterly">
-        <header class="page-header">
-          <div>
-            <div class="eyebrow">Iteration 4 · Official Quarterly Comparative Windows (SCB · SSB · DST)</div>
-            <h1>Official Quarterly IT Industry Vacancies — Rate &amp; Counts (SE · NO · DK)</h1>
-            <p class="subtitle">
-              Side-by-side quarterly vacancy rates and vacancy counts from <strong>SCB (Sweden)</strong>, <strong>SSB (Norway)</strong>, and <strong>DST (Denmark)</strong> using data stored in <code>official_series</code>.
-              Comparable series sit side by side (never summed into one Nordic total), and <strong>no line crosses a break</strong>.
-            </p>
-          </div>
-          <div class="header-meta" id="officialQuarterlyUpdated">Loading...</div>
-        </header>
-
-        <!-- Explicit J vs K & Industry-vs-Occupation Classification Banner -->
-        <div class="info-callout" id="officialQuarterlyJvsKNotice">
-          <div><strong>NACE Rev. 2 Section J vs. NACE Rev. 2.1 / DB25 Section K:</strong> Sweden (SCB) and Norway (SSB) report <strong>Section J</strong> (<em>Information and communication</em>: publishing incl. software publishing, film &amp; broadcasting, telecom, programming &amp; consultancy, information services). Denmark (DST <code>LSK15</code>, DB25) follows <strong>NACE Rev. 2.1</strong>, where IT and telecommunications form <strong>Section K</strong> and publishing stays in Section J.</div>
-          <div style="margin-top:5px"><strong>Industry vs. Occupation scope:</strong> These official series measure the IT/ICT <em>industry</em>, not engineering occupations — most embedded roles in manufacturing (C26–C30, C32) and engineering consultancies (M71) sit outside J/K.</div>
+      <!-- FOOTER VIEW: ABOUT THIS DATA -->
+      <section class="page" id="page-about">
+        <div class="page-intro">
+          <h1>About this data</h1>
+          <p class="page-lead">
+            What each official survey and job-ad series measures, where methods changed, and what is outside the data.
+          </p>
         </div>
-
-        <!-- 3-Country Cards (SE, NO, DK) -->
-        <div class="cards-grid three-col" id="seNoDkQuarterlyCards"></div>
-
-        <!-- Window 1 (Main Comparable Measure): Official Quarterly — Vacancy Rate -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>
-                Official Quarterly — Vacancy Rate (% of Occupied + Vacant Posts)
-                <span class="badge tier1">Main Comparable Measure</span>
-              </h2>
-              <p class="panel-sub">
-                Vacancies expressed as <code>% of (occupied posts + vacant posts)</code> across <strong>SE (NACE Rev. 2 J)</strong>, <strong>NO (NACE Rev. 2 J / 58–63)</strong>, and <strong>DK (NACE Rev. 2.1 / DB25 K)</strong>.
-                Pre-split at <code>2024-Q2</code> (SE KV → LOR) and <code>2026-Q1</code> (DK DB07 → DB25) so no line crosses a break.
-              </p>
-            </div>
-            <div class="badge-group">
-              <span class="badge tier1">Tier 1 · SCB / SSB / DST</span>
-              <span class="badge break">Break: SE 2024-Q2 (KV → LOR)</span>
-              <span class="badge break">Break: DK 2026-Q1 (DB07 → DB25 K)</span>
-            </div>
-          </div>
-          <div class="chart-wrap tall">
-            <canvas id="chartOfficialQuarterlyRate"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteOfficialQuarterlyRate"></div>
-        </div>
-
-        <!-- Window 2: Official Quarterly — Counts -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>
-                Official Quarterly — Counts (Vacancies in the IT Industry per Quarter)
-                <span class="badge tier1">Tier 1</span>
-              </h2>
-              <p class="panel-sub">
-                Un-spliced quarterly vacancy/opening counts for <strong>SCB (SE · NACE Rev. 2 J)</strong>, <strong>SSB (NO · NACE Rev. 2 J)</strong>, and <strong>DST (DK · NACE Rev. 2.1 / DB25 K, publishing excluded)</strong>.
-                No Nordic sum; each break starts a separate segment.
-              </p>
-            </div>
-            <div class="tab-bar" id="quarterlyCountsModeTabs">
-              <button class="tab-btn active" data-mode="primary">Primary Series (SE · NO · DK)</button>
-              <button class="tab-btn" data-mode="all">Include SE Sub-Series (KV Vakanser &amp; LOR Advertised)</button>
-            </div>
-          </div>
-          <div class="chart-wrap tall">
-            <canvas id="chartOfficialQuarterlyCounts"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteOfficialQuarterlyCounts"></div>
-        </div>
-
-        <!-- Aligned Side-by-Side Quarterly Table (Zero Nordic Aggregate) -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Side-by-Side Quarterly Table — SE (NACE J) · NO (NACE J) · DK (DB25 K)</h2>
-              <p class="panel-sub">Exact quarterly counts, break-aware YoY %, and vacancy rates from 2023-Q1 to present. Countries are never added into one Nordic total.</p>
-            </div>
-            <div class="badge-group">
-              <span class="badge neutral">No Nordic Aggregate</span>
-              <span class="badge break">Breaks Never Spliced</span>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table id="seNoDkQuarterlyTable">
-              <thead>
-                <tr>
-                  <th>Quarter</th>
-                  <th>SE Regime (NACE J)</th>
-                  <th class="num">SE Count</th>
-                  <th class="num">SE YoY</th>
-                  <th class="num">SE Rate %</th>
-                  <th class="num">NO Count (NACE J)</th>
-                  <th class="num">NO YoY</th>
-                  <th class="num">NO Rate %</th>
-                  <th>DK Regime (DB25 K)</th>
-                  <th class="num">DK Count</th>
-                  <th class="num">DK YoY</th>
-                  <th class="num">DK Rate %</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ITERATION 4 WINDOW C: EUROSTAT JVS VS OJA (DK · SE · NO — INDEX & YOY %) -->
-      <section class="page" id="page-jvs-oja">
-        <header class="page-header">
-          <div>
-            <div class="eyebrow">Iteration 4 · Harmonised Survey vs. Experimental Online Job Ads (DK · SE · NO)</div>
-            <h1>Eurostat JVS vs. OJA — Survey Vacancies vs. Online Job Ads</h1>
-            <p class="subtitle">
-              Per-country comparison of harmonised employer survey vacancies (<code>jvs_q_nace2</code>, NACE Rev. 2 J, Tier 1) next to experimental ICT online job advertisements (<code>isoc_sk_oja1</code> / <code>isoc_sk_oja3</code>, Tier 2), shown <strong>as YoY %</strong> and <strong>as Index (2023 = 100)</strong>.
-              Any gap above <strong>10 percentage points</strong> or opposite sign is labelled <strong>Diverging</strong>.
-            </p>
-          </div>
-          <div class="header-meta" id="jvsOjaUpdated">Loading...</div>
-        </header>
-
-        <div class="info-callout" id="jvsOjaMethodologyBanner"></div>
-
-        <!-- Global View Mode Selector (Applies to 3-Country Small Multiples + Country Inspector) -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>3-Country Side-by-Side Comparison (No Nordic Aggregate)</h2>
-              <p class="panel-sub">
-                Solid lines show Tier 1 Eurostat <code>jvs_q_nace2</code> (un-spliced across Sweden's <code>2024-Q2</code> KV→LOR break); dashed lines show Tier 2 Experimental Eurostat OJA. Switch between <strong>YoY %</strong> and <strong>Index (2023 = 100)</strong>.
-              </p>
-            </div>
-            <div class="tab-bar" id="jvsOjaGlobalModeTabs">
-              <button class="tab-btn active" data-mode="yoy">As YoY % (jvs_q_nace2 vs isoc_sk_oja3)</button>
-              <button class="tab-btn" data-mode="index">As Index (2023 = 100 · JVS vs OJA Volume &amp; Share)</button>
-            </div>
-          </div>
-          <div class="jvs-oja-grid" id="jvsOjaSmallMultiplesGrid"></div>
-        </div>
-
-        <!-- Interactive Per-Country Inspector -->
-        <div class="panel experimental-panel">
-          <div class="panel-header">
-            <div>
-              <h2>
-                Country Detail Inspector — Eurostat JVS vs. OJA
-                <span class="badge tier1">Tier 1 JVS</span>
-                <span class="badge tier2">Tier 2 OJA (Exp.)</span>
-              </h2>
-              <p class="panel-sub">
-                Inspect full quarterly alignment, exact percentage-point gaps (<code>|JVS YoY − OJA YoY|</code>), and break suppression for an individual country.
-              </p>
-            </div>
-            <div class="tab-bar" id="jvsOjaCountryTabs">
-              <button class="tab-btn active" data-country="DK">Denmark (DK)</button>
-              <button class="tab-btn" data-country="SE">Sweden (SE)</button>
-              <button class="tab-btn" data-country="NO">Norway (NO)</button>
-            </div>
-          </div>
-          <div class="break-banner" id="jvsOjaBreakBanner" style="display:none;"></div>
-          <div class="chart-wrap tall">
-            <canvas id="chartJvsOjaInspector"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteJvsOjaInspector"></div>
-        </div>
-
-        <!-- 3-Country Summary & Divergence Audit Table -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Latest Common-Quarter Divergence Summary (DK · SE · NO)</h2>
-              <p class="panel-sub">Evaluates Iteration 3 §7.1.3 / Iteration 4 §6 agreement at the latest quarter where both Eurostat JVS and Eurostat OJA are published, alongside newer OJA-only quarters.</p>
-            </div>
-            <div class="badge-group">
-              <span class="badge break">&gt;10 pp Gap = Diverging</span>
-              <span class="badge neutral">No Nordic Average</span>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table id="jvsOjaSummaryTable">
-              <thead>
-                <tr>
-                  <th>Country</th>
-                  <th>Latest Common Q</th>
-                  <th class="num">JVS Vacancies</th>
-                  <th class="num">JVS YoY %</th>
-                  <th class="num">OJA YoY % (oja3)</th>
-                  <th class="num">Gap (|Δ| pp)</th>
-                  <th>Agreement Status</th>
-                  <th>Latest OJA-Only Q</th>
-                  <th class="num">Latest OJA YoY %</th>
-                  <th class="num">Diverging Qs</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Selected Country Quarter-by-Quarter Table -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2 id="jvsOjaQuarterTableTitle">Quarter-by-Quarter Alignment — Denmark (DK)</h2>
-              <p class="panel-sub">All quarterly observations from 2023-Q1 to present for the selected country.</p>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table id="jvsOjaCountryQuartersTable">
-              <thead>
-                <tr>
-                  <th>Quarter</th>
-                  <th class="num">JVS Vacancies</th>
-                  <th class="num">JVS Index (2023=100)</th>
-                  <th class="num">JVS YoY %</th>
-                  <th class="num">OJA Vol. Chain Index (2023Q=100)</th>
-                  <th class="num">OJA Share % (oja1)</th>
-                  <th class="num">OJA Share Index (2023=100)</th>
-                  <th class="num">OJA YoY % (oja3)</th>
-                  <th class="num">Gap (pp)</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 7: OFFICIAL STATISTICS -->
-      <section class="page" id="page-official">
-        <header class="page-header">
-          <div>
-            <div class="eyebrow">Phase 1 · Official History (2023–Present)</div>
-            <h1>Page 7 — Official Statistics</h1>
-            <p class="subtitle">
-              Official quarterly &amp; monthly labour market series from Statistics Denmark, SCB, SSB, StatFin, Hagstofa Íslands, and Eurostat.
-              Every series break from <code>breaks.yaml</code> is marked vertically and never spliced.
-            </p>
-          </div>
-          <div class="header-meta" id="officialLastUpdated">Loading...</div>
-        </header>
-
-        <div class="jump-banner">
-          <div>
-            <strong>Iteration 4 Comparative Windows:</strong> Inspect dedicated side-by-side quarterly windows without cross-country aggregation:
-          </div>
-          <div class="badge-group">
-            <button type="button" class="jump-btn" data-jump-page="official-quarterly">Official Quarterly (SCB · SSB · DST — Rate &amp; Counts) →</button>
-            <button type="button" class="jump-btn" data-jump-page="jvs-oja">Eurostat JVS vs. OJA (Index &amp; YoY %) →</button>
-          </div>
-        </div>
-
-        <div class="cards-grid five-col" id="countrySummaryCards"></div>
-
-        <!-- Chart 1: Harmonized Eurostat NACE J Index -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Harmonized Nordic ICT Job Vacancy Index (Base 2023 = 100)</h2>
-              <p class="panel-sub">
-                Cross-country comparison on a common index scale (2023 quarterly mean = 100). Source: Eurostat <code>jvs_q_nace2</code>, NACE Rev. 2 Section J, NSA.
-              </p>
-            </div>
-            <div class="badge-group">
-              <span class="badge tier1">Tier 1</span>
-              <span class="badge break">Break: SE 2024-Q2 (KV → LOR)</span>
-            </div>
-          </div>
-          <div class="chart-wrap tall">
-            <canvas id="chartEurostatIndex"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteEurostatIndex"></div>
-        </div>
-
-        <!-- Chart 2: National Statistical Series (Un-spliced) -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>National Official IT / ICT Vacancy Series (Un-spliced)</h2>
-              <p class="panel-sub">
-                Select a country to inspect its native statistical table, methodological breaks from <code>breaks.yaml</code>, and YoY changes.
-              </p>
-            </div>
-            <div class="tab-bar" id="nationalCountryTabs">
-              <button class="tab-btn active" data-country="DK">Denmark (DST)</button>
-              <button class="tab-btn" data-country="SE">Sweden (SCB)</button>
-              <button class="tab-btn" data-country="NO">Norway (SSB)</button>
-            </div>
-          </div>
-          <div class="break-banner" id="nationalBreakBanner" style="display:none;"></div>
-          <div class="chart-wrap tall">
-            <canvas id="chartNationalSeries"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteNationalSeries"></div>
-        </div>
-
-        <!-- Chart 3: Eurostat Experimental OJA -->
-        <div class="panel experimental-panel">
-          <div class="panel-header">
-            <div>
-              <h2>
-                Eurostat Online Job Advertisements — ICT Specialists
-                <span class="badge tier2">Tier 2 · Experimental</span>
-              </h2>
-              <p class="panel-sub">
-                Rolling 4-quarter ICT share (<code>isoc_sk_oja1</code>) and YoY % change (<code>isoc_sk_oja3</code>). Visually dashed to mark experimental status.
-              </p>
-            </div>
-            <div class="tab-bar" id="ojaModeTabs">
-              <button class="tab-btn active" data-mode="yoy">YoY % Change (isoc_sk_oja3)</button>
-              <button class="tab-btn" data-mode="share">ICT Share % (isoc_sk_oja1)</button>
-            </div>
-          </div>
-          <div class="chart-wrap">
-            <canvas id="chartEurostatOja"></canvas>
-          </div>
-          <div class="source-footnote" id="footnoteEurostatOja"></div>
-        </div>
-
-        <!-- Labor Market Tightness (Denmark) -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Market Tightness — Denmark IT (DB25 K) <span class="badge tier1">Tier 1</span></h2>
-              <p class="panel-sub">Vacancies per 1,000 IT employees (<code>LSK15 K SA</code> ÷ quarterly mean <code>LBESK103 K</code>).</p>
-            </div>
-          </div>
-          <div class="chart-wrap"><canvas id="chartDkTightness"></canvas></div>
-          <div class="source-footnote">Source: Statistics Denmark (DST) LSK15 &amp; LBESK103 · DB25 Section K</div>
-        </div>
-
-        <!-- Official Series Registry -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Official Series Registry &amp; Provenance</h2>
-              <p class="panel-sub">Every ingested official series with tier, classification version, latest period, YoY change, license, and fetch timestamp.</p>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table id="officialRegistryTable">
-              <thead>
-                <tr>
-                  <th>Country</th>
-                  <th>Tier</th>
-                  <th>Series</th>
-                  <th>Classification</th>
-                  <th>Latest</th>
-                  <th class="num">Value</th>
-                  <th class="num">YoY %</th>
-                  <th>Source &amp; License</th>
-                  <th>Fetched (UTC)</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- METHODOLOGY & BLIND SPOTS -->
-      <section class="page" id="page-methodology">
-        <header class="page-header">
-          <div>
-            <div class="eyebrow">Reproducibility, Series Breaks &amp; Known Blind Spots</div>
-            <h1>Methodology, Breaks &amp; Blind Spots</h1>
-            <p class="subtitle">Taxonomy versions, documented series breaks (<code>breaks.yaml</code>), explicit blind-spot inventory, and changelog.</p>
-          </div>
-        </header>
-
-        <div class="cards-grid three-col" id="methodologyVersions"></div>
-
-        <div class="panel">
-          <h2>Documented Series Breaks (<code>breaks.yaml</code> — Never Spliced)</h2>
-          <div class="table-wrap">
-            <table id="breaksTable">
-              <thead>
-                <tr>
-                  <th>Country</th>
-                  <th>Source</th>
-                  <th>Break Period</th>
-                  <th>Label</th>
-                  <th>Verified</th>
-                  <th>Description</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2>Blind Spots Inventory (Iteration 2, Section 5.6)</h2>
-          <div class="table-wrap">
-            <table id="blindSpotsTable">
-              <thead>
-                <tr>
-                  <th>Blind Spot Category</th>
-                  <th>Current Measure</th>
-                  <th>Methodological Note</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2>Methodology Changelog</h2>
-          <div class="table-wrap">
-            <table id="changelogTable">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Component</th>
-                  <th>Version</th>
-                  <th>Summary</th>
-                  <th>Rationale</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2>Required Source Attributions &amp; Licenses</h2>
-          <ul class="method-list" id="attributionsList"></ul>
-        </div>
+        <div id="aboutContent" class="about-stack"></div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-meta" id="footerUpdated">Loading…</span>
+        <button type="button" class="footer-link" data-page="about">About this data</button>
+      </div>
+    </footer>
   </div>
+
   <script src="./js/common.js"></script>
-  <script src="./js/volume.js"></script>
-  <script src="./js/overview.js"></script>
-  <script src="./js/official-quarterly.js"></script>
-  <script src="./js/jvs-oja.js"></script>
-  <script src="./js/official-stats.js"></script>
-  <script src="./js/methodology.js"></script>
+  <script src="./js/cards.js"></script>
+  <script src="./js/history.js"></script>
+  <script src="./js/now.js"></script>
+  <script src="./js/about.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

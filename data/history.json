@@ -1,0 +1,1598 @@
+{
+  "generatedAtUtc" : "2026-12-05T10:22:21.568772240Z",
+  "generatedAtCopenhagen" : "2026-12-05 11:22 CET",
+  "whatWeKnowNow" : {
+    "headline" : "In the latest break-free official records, Sweden and Norway are falling; Denmark is stable.",
+    "stableThresholdPct" : 10.0,
+    "cards" : [ {
+      "country" : "SE",
+      "name" : "Sweden",
+      "source" : "SCB (LOR)",
+      "unit" : "unfilled openings",
+      "available" : true,
+      "fromPeriod" : "2024-Q2",
+      "toPeriod" : "2026-Q3",
+      "periodLabel" : "2024-Q2 → 2026-Q3",
+      "fromValue" : 13100,
+      "toValue" : 9000,
+      "changePct" : -31.3,
+      "status" : "falling",
+      "statusLabel" : "Falling",
+      "jobAds" : {
+        "source" : "JobTech counted IT ads",
+        "fromValue" : 5004,
+        "toValue" : 3758,
+        "changePct" : -24.9,
+        "status" : "falling",
+        "statusLabel" : "Falling",
+        "agree" : true,
+        "agreementLabel" : "Job ads agree"
+      }
+    }, {
+      "country" : "NO",
+      "name" : "Norway",
+      "source" : "SSB (Table 08771)",
+      "unit" : "vacancies",
+      "available" : true,
+      "fromPeriod" : "2023-Q1",
+      "toPeriod" : "2026-Q3",
+      "periodLabel" : "2023-Q1 → 2026-Q3",
+      "fromValue" : 7400,
+      "toValue" : 4100,
+      "changePct" : -44.6,
+      "status" : "falling",
+      "statusLabel" : "Falling",
+      "jobAds" : {
+        "source" : "NAV Ikt-yrker monthly",
+        "fromValue" : 3869,
+        "toValue" : 2834,
+        "changePct" : -26.8,
+        "status" : "falling",
+        "statusLabel" : "Falling",
+        "agree" : true,
+        "agreementLabel" : "Job ads agree"
+      }
+    }, {
+      "country" : "DK",
+      "name" : "Denmark",
+      "source" : "DST (LSK15)",
+      "unit" : "vacancies",
+      "available" : true,
+      "fromPeriod" : "2023-Q1",
+      "toPeriod" : "2025-Q4",
+      "periodLabel" : "2023-Q1 → 2025-Q4",
+      "fromValue" : 3252,
+      "toValue" : 3409,
+      "changePct" : 4.8,
+      "status" : "stable",
+      "statusLabel" : "Stable"
+    } ]
+  },
+  "sharedOfficialQuarterlyYMax" : 14000,
+  "countries" : [ {
+    "code" : "SE",
+    "name" : "Sweden",
+    "officialQuarterly" : {
+      "title" : "Sweden — Official IT vacancies (SCB, quarterly)",
+      "source" : "SCB",
+      "unit" : "unfilled openings",
+      "breaks" : [ {
+        "period" : "2024-Q2",
+        "label" : "SCB survey change (KV -> LOR)"
+      } ],
+      "segments" : [ {
+        "id" : "se_kv",
+        "label" : "SCB KV (until 2024-Q1)",
+        "points" : [ {
+          "period" : "2023-Q1",
+          "value" : 9934
+        }, {
+          "period" : "2023-Q2",
+          "value" : 9834
+        }, {
+          "period" : "2023-Q3",
+          "value" : 7949
+        }, {
+          "period" : "2023-Q4",
+          "value" : 7700
+        }, {
+          "period" : "2024-Q1",
+          "value" : 6927
+        } ]
+      }, {
+        "id" : "se_lor",
+        "label" : "SCB LOR (from 2024-Q2)",
+        "points" : [ {
+          "period" : "2024-Q2",
+          "value" : 13100
+        }, {
+          "period" : "2024-Q3",
+          "value" : 10200
+        }, {
+          "period" : "2024-Q4",
+          "value" : 11600
+        }, {
+          "period" : "2025-Q1",
+          "value" : 13200
+        }, {
+          "period" : "2025-Q2",
+          "value" : 8900
+        }, {
+          "period" : "2025-Q3",
+          "value" : 8100
+        }, {
+          "period" : "2025-Q4",
+          "value" : 7600
+        }, {
+          "period" : "2026-Q1",
+          "value" : 7900
+        }, {
+          "period" : "2026-Q2",
+          "value" : 8900
+        }, {
+          "period" : "2026-Q3",
+          "value" : 9000
+        } ]
+      } ],
+      "aboutChart" : "Statistics Sweden replaced the KV vacancy survey with LOR in 2024-Q2. The two surveys are shown as separate lines and never joined across the break."
+    },
+    "weeklyAds" : {
+      "title" : "Sweden — IT and Cyber-Physical job ads (JobTech, 4-week average)",
+      "source" : "JobTech historical archives",
+      "unit" : "ads / week (4-week average)",
+      "points" : [ {
+        "isoWeek" : "2023-W01",
+        "itAdded" : 460,
+        "cpAdded" : 51,
+        "it4wMa" : 460.0,
+        "cp4wMa" : 51.0
+      }, {
+        "isoWeek" : "2023-W02",
+        "itAdded" : 612,
+        "cpAdded" : 84,
+        "it4wMa" : 536.0,
+        "cp4wMa" : 67.5
+      }, {
+        "isoWeek" : "2023-W03",
+        "itAdded" : 608,
+        "cpAdded" : 94,
+        "it4wMa" : 560.0,
+        "cp4wMa" : 76.3
+      }, {
+        "isoWeek" : "2023-W04",
+        "itAdded" : 594,
+        "cpAdded" : 79,
+        "it4wMa" : 568.5,
+        "cp4wMa" : 77.0
+      }, {
+        "isoWeek" : "2023-W05",
+        "itAdded" : 599,
+        "cpAdded" : 85,
+        "it4wMa" : 603.3,
+        "cp4wMa" : 85.5
+      }, {
+        "isoWeek" : "2023-W06",
+        "itAdded" : 586,
+        "cpAdded" : 72,
+        "it4wMa" : 596.8,
+        "cp4wMa" : 82.5
+      }, {
+        "isoWeek" : "2023-W07",
+        "itAdded" : 553,
+        "cpAdded" : 78,
+        "it4wMa" : 583.0,
+        "cp4wMa" : 78.5
+      }, {
+        "isoWeek" : "2023-W08",
+        "itAdded" : 438,
+        "cpAdded" : 63,
+        "it4wMa" : 544.0,
+        "cp4wMa" : 74.5
+      }, {
+        "isoWeek" : "2023-W09",
+        "itAdded" : 729,
+        "cpAdded" : 109,
+        "it4wMa" : 576.5,
+        "cp4wMa" : 80.5
+      }, {
+        "isoWeek" : "2023-W10",
+        "itAdded" : 574,
+        "cpAdded" : 78,
+        "it4wMa" : 573.5,
+        "cp4wMa" : 82.0
+      }, {
+        "isoWeek" : "2023-W11",
+        "itAdded" : 625,
+        "cpAdded" : 68,
+        "it4wMa" : 591.5,
+        "cp4wMa" : 79.5
+      }, {
+        "isoWeek" : "2023-W12",
+        "itAdded" : 596,
+        "cpAdded" : 91,
+        "it4wMa" : 631.0,
+        "cp4wMa" : 86.5
+      }, {
+        "isoWeek" : "2023-W13",
+        "itAdded" : 573,
+        "cpAdded" : 76,
+        "it4wMa" : 592.0,
+        "cp4wMa" : 78.3
+      }, {
+        "isoWeek" : "2023-W14",
+        "itAdded" : 587,
+        "cpAdded" : 86,
+        "it4wMa" : 595.3,
+        "cp4wMa" : 80.3
+      }, {
+        "isoWeek" : "2023-W15",
+        "itAdded" : 501,
+        "cpAdded" : 63,
+        "it4wMa" : 564.3,
+        "cp4wMa" : 79.0
+      }, {
+        "isoWeek" : "2023-W16",
+        "itAdded" : 557,
+        "cpAdded" : 79,
+        "it4wMa" : 554.5,
+        "cp4wMa" : 76.0
+      }, {
+        "isoWeek" : "2023-W17",
+        "itAdded" : 418,
+        "cpAdded" : 51,
+        "it4wMa" : 515.8,
+        "cp4wMa" : 69.8
+      }, {
+        "isoWeek" : "2023-W18",
+        "itAdded" : 825,
+        "cpAdded" : 92,
+        "it4wMa" : 575.3,
+        "cp4wMa" : 71.3
+      }, {
+        "isoWeek" : "2023-W19",
+        "itAdded" : 631,
+        "cpAdded" : 104,
+        "it4wMa" : 607.8,
+        "cp4wMa" : 81.5
+      }, {
+        "isoWeek" : "2023-W20",
+        "itAdded" : 500,
+        "cpAdded" : 81,
+        "it4wMa" : 593.5,
+        "cp4wMa" : 82.0
+      }, {
+        "isoWeek" : "2023-W21",
+        "itAdded" : 514,
+        "cpAdded" : 76,
+        "it4wMa" : 617.5,
+        "cp4wMa" : 88.3
+      }, {
+        "isoWeek" : "2023-W22",
+        "itAdded" : 496,
+        "cpAdded" : 79,
+        "it4wMa" : 535.3,
+        "cp4wMa" : 85.0
+      }, {
+        "isoWeek" : "2023-W23",
+        "itAdded" : 353,
+        "cpAdded" : 57,
+        "it4wMa" : 465.8,
+        "cp4wMa" : 73.3
+      }, {
+        "isoWeek" : "2023-W24",
+        "itAdded" : 446,
+        "cpAdded" : 64,
+        "it4wMa" : 452.3,
+        "cp4wMa" : 69.0
+      }, {
+        "isoWeek" : "2023-W25",
+        "itAdded" : 446,
+        "cpAdded" : 61,
+        "it4wMa" : 435.3,
+        "cp4wMa" : 65.3
+      }, {
+        "isoWeek" : "2023-W26",
+        "itAdded" : 521,
+        "cpAdded" : 89,
+        "it4wMa" : 441.5,
+        "cp4wMa" : 67.8
+      }, {
+        "isoWeek" : "2023-W27",
+        "itAdded" : 582,
+        "cpAdded" : 100,
+        "it4wMa" : 498.8,
+        "cp4wMa" : 78.5
+      }, {
+        "isoWeek" : "2023-W28",
+        "itAdded" : 323,
+        "cpAdded" : 67,
+        "it4wMa" : 468.0,
+        "cp4wMa" : 79.3
+      }, {
+        "isoWeek" : "2023-W29",
+        "itAdded" : 185,
+        "cpAdded" : 29,
+        "it4wMa" : 402.8,
+        "cp4wMa" : 71.3
+      }, {
+        "isoWeek" : "2023-W30",
+        "itAdded" : 180,
+        "cpAdded" : 31,
+        "it4wMa" : 317.5,
+        "cp4wMa" : 56.8
+      }, {
+        "isoWeek" : "2023-W31",
+        "itAdded" : 212,
+        "cpAdded" : 19,
+        "it4wMa" : 225.0,
+        "cp4wMa" : 36.5
+      }, {
+        "isoWeek" : "2023-W32",
+        "itAdded" : 415,
+        "cpAdded" : 74,
+        "it4wMa" : 248.0,
+        "cp4wMa" : 38.3
+      }, {
+        "isoWeek" : "2023-W33",
+        "itAdded" : 505,
+        "cpAdded" : 78,
+        "it4wMa" : 328.0,
+        "cp4wMa" : 50.5
+      }, {
+        "isoWeek" : "2023-W34",
+        "itAdded" : 507,
+        "cpAdded" : 94,
+        "it4wMa" : 409.8,
+        "cp4wMa" : 66.3
+      }, {
+        "isoWeek" : "2023-W35",
+        "itAdded" : 508,
+        "cpAdded" : 91,
+        "it4wMa" : 483.8,
+        "cp4wMa" : 84.3
+      }, {
+        "isoWeek" : "2023-W36",
+        "itAdded" : 445,
+        "cpAdded" : 66,
+        "it4wMa" : 491.3,
+        "cp4wMa" : 82.3
+      }, {
+        "isoWeek" : "2023-W37",
+        "itAdded" : 474,
+        "cpAdded" : 63,
+        "it4wMa" : 483.5,
+        "cp4wMa" : 78.5
+      }, {
+        "isoWeek" : "2023-W38",
+        "itAdded" : 442,
+        "cpAdded" : 61,
+        "it4wMa" : 467.3,
+        "cp4wMa" : 70.3
+      }, {
+        "isoWeek" : "2023-W39",
+        "itAdded" : 408,
+        "cpAdded" : 56,
+        "it4wMa" : 442.3,
+        "cp4wMa" : 61.5
+      }, {
+        "isoWeek" : "2023-W40",
+        "itAdded" : 546,
+        "cpAdded" : 80,
+        "it4wMa" : 467.5,
+        "cp4wMa" : 65.0
+      }, {
+        "isoWeek" : "2023-W41",
+        "itAdded" : 427,
+        "cpAdded" : 72,
+        "it4wMa" : 455.8,
+        "cp4wMa" : 67.3
+      }, {
+        "isoWeek" : "2023-W42",
+        "itAdded" : 463,
+        "cpAdded" : 88,
+        "it4wMa" : 461.0,
+        "cp4wMa" : 74.0
+      }, {
+        "isoWeek" : "2023-W43",
+        "itAdded" : 455,
+        "cpAdded" : 75,
+        "it4wMa" : 472.8,
+        "cp4wMa" : 78.8
+      }, {
+        "isoWeek" : "2023-W44",
+        "itAdded" : 472,
+        "cpAdded" : 71,
+        "it4wMa" : 454.3,
+        "cp4wMa" : 76.5
+      }, {
+        "isoWeek" : "2023-W45",
+        "itAdded" : 414,
+        "cpAdded" : 52,
+        "it4wMa" : 451.0,
+        "cp4wMa" : 71.5
+      }, {
+        "isoWeek" : "2023-W46",
+        "itAdded" : 492,
+        "cpAdded" : 79,
+        "it4wMa" : 458.3,
+        "cp4wMa" : 69.3
+      }, {
+        "isoWeek" : "2023-W47",
+        "itAdded" : 455,
+        "cpAdded" : 70,
+        "it4wMa" : 458.3,
+        "cp4wMa" : 68.0
+      }, {
+        "isoWeek" : "2023-W48",
+        "itAdded" : 536,
+        "cpAdded" : 80,
+        "it4wMa" : 474.3,
+        "cp4wMa" : 70.3
+      }, {
+        "isoWeek" : "2023-W49",
+        "itAdded" : 421,
+        "cpAdded" : 61,
+        "it4wMa" : 476.0,
+        "cp4wMa" : 72.5
+      }, {
+        "isoWeek" : "2023-W50",
+        "itAdded" : 364,
+        "cpAdded" : 58,
+        "it4wMa" : 444.0,
+        "cp4wMa" : 67.3
+      }, {
+        "isoWeek" : "2023-W51",
+        "itAdded" : 703,
+        "cpAdded" : 156,
+        "it4wMa" : 506.0,
+        "cp4wMa" : 88.8
+      }, {
+        "isoWeek" : "2023-W52",
+        "itAdded" : 144,
+        "cpAdded" : 24,
+        "it4wMa" : 408.0,
+        "cp4wMa" : 74.8
+      }, {
+        "isoWeek" : "2024-W01",
+        "itAdded" : 218,
+        "cpAdded" : 24,
+        "it4wMa" : 357.3,
+        "cp4wMa" : 65.5
+      }, {
+        "isoWeek" : "2024-W02",
+        "itAdded" : 403,
+        "cpAdded" : 66,
+        "it4wMa" : 367.0,
+        "cp4wMa" : 67.5
+      }, {
+        "isoWeek" : "2024-W03",
+        "itAdded" : 481,
+        "cpAdded" : 80,
+        "it4wMa" : 311.5,
+        "cp4wMa" : 48.5
+      }, {
+        "isoWeek" : "2024-W04",
+        "itAdded" : 490,
+        "cpAdded" : 88,
+        "it4wMa" : 398.0,
+        "cp4wMa" : 64.5
+      }, {
+        "isoWeek" : "2024-W05",
+        "itAdded" : 421,
+        "cpAdded" : 69,
+        "it4wMa" : 448.8,
+        "cp4wMa" : 75.8
+      }, {
+        "isoWeek" : "2024-W06",
+        "itAdded" : 448,
+        "cpAdded" : 68,
+        "it4wMa" : 460.0,
+        "cp4wMa" : 76.3
+      }, {
+        "isoWeek" : "2024-W07",
+        "itAdded" : 398,
+        "cpAdded" : 57,
+        "it4wMa" : 439.3,
+        "cp4wMa" : 70.5
+      }, {
+        "isoWeek" : "2024-W08",
+        "itAdded" : 451,
+        "cpAdded" : 71,
+        "it4wMa" : 429.5,
+        "cp4wMa" : 66.3
+      }, {
+        "isoWeek" : "2024-W09",
+        "itAdded" : 420,
+        "cpAdded" : 78,
+        "it4wMa" : 429.3,
+        "cp4wMa" : 68.5
+      }, {
+        "isoWeek" : "2024-W10",
+        "itAdded" : 421,
+        "cpAdded" : 75,
+        "it4wMa" : 422.5,
+        "cp4wMa" : 70.3
+      }, {
+        "isoWeek" : "2024-W11",
+        "itAdded" : 492,
+        "cpAdded" : 64,
+        "it4wMa" : 446.0,
+        "cp4wMa" : 72.0
+      }, {
+        "isoWeek" : "2024-W12",
+        "itAdded" : 397,
+        "cpAdded" : 73,
+        "it4wMa" : 432.5,
+        "cp4wMa" : 72.5
+      }, {
+        "isoWeek" : "2024-W13",
+        "itAdded" : 379,
+        "cpAdded" : 51,
+        "it4wMa" : 422.3,
+        "cp4wMa" : 65.8
+      }, {
+        "isoWeek" : "2024-W14",
+        "itAdded" : 397,
+        "cpAdded" : 70,
+        "it4wMa" : 416.3,
+        "cp4wMa" : 64.5
+      }, {
+        "isoWeek" : "2024-W15",
+        "itAdded" : 440,
+        "cpAdded" : 72,
+        "it4wMa" : 403.3,
+        "cp4wMa" : 66.5
+      }, {
+        "isoWeek" : "2024-W16",
+        "itAdded" : 416,
+        "cpAdded" : 61,
+        "it4wMa" : 408.0,
+        "cp4wMa" : 63.5
+      }, {
+        "isoWeek" : "2024-W17",
+        "itAdded" : 431,
+        "cpAdded" : 44,
+        "it4wMa" : 421.0,
+        "cp4wMa" : 61.8
+      }, {
+        "isoWeek" : "2024-W18",
+        "itAdded" : 319,
+        "cpAdded" : 48,
+        "it4wMa" : 401.5,
+        "cp4wMa" : 56.3
+      }, {
+        "isoWeek" : "2024-W19",
+        "itAdded" : 379,
+        "cpAdded" : 75,
+        "it4wMa" : 386.3,
+        "cp4wMa" : 57.0
+      }, {
+        "isoWeek" : "2024-W20",
+        "itAdded" : 336,
+        "cpAdded" : 66,
+        "it4wMa" : 366.3,
+        "cp4wMa" : 58.3
+      }, {
+        "isoWeek" : "2024-W21",
+        "itAdded" : 379,
+        "cpAdded" : 62,
+        "it4wMa" : 353.3,
+        "cp4wMa" : 62.8
+      }, {
+        "isoWeek" : "2024-W22",
+        "itAdded" : 427,
+        "cpAdded" : 58,
+        "it4wMa" : 380.3,
+        "cp4wMa" : 65.3
+      }, {
+        "isoWeek" : "2024-W23",
+        "itAdded" : 337,
+        "cpAdded" : 59,
+        "it4wMa" : 369.8,
+        "cp4wMa" : 61.3
+      }, {
+        "isoWeek" : "2024-W24",
+        "itAdded" : 385,
+        "cpAdded" : 66,
+        "it4wMa" : 382.0,
+        "cp4wMa" : 61.3
+      }, {
+        "isoWeek" : "2024-W25",
+        "itAdded" : 335,
+        "cpAdded" : 58,
+        "it4wMa" : 371.0,
+        "cp4wMa" : 60.3
+      }, {
+        "isoWeek" : "2024-W26",
+        "itAdded" : 423,
+        "cpAdded" : 66,
+        "it4wMa" : 370.0,
+        "cp4wMa" : 62.3
+      }, {
+        "isoWeek" : "2024-W27",
+        "itAdded" : 525,
+        "cpAdded" : 81,
+        "it4wMa" : 417.0,
+        "cp4wMa" : 67.8
+      }, {
+        "isoWeek" : "2024-W28",
+        "itAdded" : 270,
+        "cpAdded" : 33,
+        "it4wMa" : 388.3,
+        "cp4wMa" : 59.5
+      }, {
+        "isoWeek" : "2024-W29",
+        "itAdded" : 174,
+        "cpAdded" : 24,
+        "it4wMa" : 348.0,
+        "cp4wMa" : 51.0
+      }, {
+        "isoWeek" : "2024-W30",
+        "itAdded" : 142,
+        "cpAdded" : 27,
+        "it4wMa" : 277.8,
+        "cp4wMa" : 41.3
+      }, {
+        "isoWeek" : "2024-W31",
+        "itAdded" : 138,
+        "cpAdded" : 19,
+        "it4wMa" : 181.0,
+        "cp4wMa" : 25.8
+      }, {
+        "isoWeek" : "2024-W32",
+        "itAdded" : 262,
+        "cpAdded" : 33,
+        "it4wMa" : 179.0,
+        "cp4wMa" : 25.8
+      }, {
+        "isoWeek" : "2024-W33",
+        "itAdded" : 405,
+        "cpAdded" : 52,
+        "it4wMa" : 236.8,
+        "cp4wMa" : 32.8
+      }, {
+        "isoWeek" : "2024-W34",
+        "itAdded" : 427,
+        "cpAdded" : 64,
+        "it4wMa" : 308.0,
+        "cp4wMa" : 42.0
+      }, {
+        "isoWeek" : "2024-W35",
+        "itAdded" : 387,
+        "cpAdded" : 64,
+        "it4wMa" : 370.3,
+        "cp4wMa" : 53.3
+      }, {
+        "isoWeek" : "2024-W36",
+        "itAdded" : 430,
+        "cpAdded" : 59,
+        "it4wMa" : 412.3,
+        "cp4wMa" : 59.8
+      }, {
+        "isoWeek" : "2024-W37",
+        "itAdded" : 417,
+        "cpAdded" : 58,
+        "it4wMa" : 415.3,
+        "cp4wMa" : 61.3
+      }, {
+        "isoWeek" : "2024-W38",
+        "itAdded" : 417,
+        "cpAdded" : 74,
+        "it4wMa" : 412.8,
+        "cp4wMa" : 63.8
+      }, {
+        "isoWeek" : "2024-W39",
+        "itAdded" : 459,
+        "cpAdded" : 72,
+        "it4wMa" : 430.8,
+        "cp4wMa" : 65.8
+      }, {
+        "isoWeek" : "2024-W40",
+        "itAdded" : 477,
+        "cpAdded" : 93,
+        "it4wMa" : 442.5,
+        "cp4wMa" : 74.3
+      }, {
+        "isoWeek" : "2024-W41",
+        "itAdded" : 446,
+        "cpAdded" : 77,
+        "it4wMa" : 449.8,
+        "cp4wMa" : 79.0
+      }, {
+        "isoWeek" : "2024-W42",
+        "itAdded" : 411,
+        "cpAdded" : 62,
+        "it4wMa" : 448.3,
+        "cp4wMa" : 76.0
+      }, {
+        "isoWeek" : "2024-W43",
+        "itAdded" : 400,
+        "cpAdded" : 63,
+        "it4wMa" : 433.5,
+        "cp4wMa" : 73.8
+      }, {
+        "isoWeek" : "2024-W44",
+        "itAdded" : 416,
+        "cpAdded" : 56,
+        "it4wMa" : 418.3,
+        "cp4wMa" : 64.5
+      }, {
+        "isoWeek" : "2024-W45",
+        "itAdded" : 426,
+        "cpAdded" : 62,
+        "it4wMa" : 413.3,
+        "cp4wMa" : 60.8
+      }, {
+        "isoWeek" : "2024-W46",
+        "itAdded" : 453,
+        "cpAdded" : 53,
+        "it4wMa" : 423.8,
+        "cp4wMa" : 58.5
+      }, {
+        "isoWeek" : "2024-W47",
+        "itAdded" : 445,
+        "cpAdded" : 93,
+        "it4wMa" : 435.0,
+        "cp4wMa" : 66.0
+      }, {
+        "isoWeek" : "2024-W48",
+        "itAdded" : 420,
+        "cpAdded" : 59,
+        "it4wMa" : 436.0,
+        "cp4wMa" : 66.8
+      }, {
+        "isoWeek" : "2024-W49",
+        "itAdded" : 380,
+        "cpAdded" : 60,
+        "it4wMa" : 424.5,
+        "cp4wMa" : 66.3
+      }, {
+        "isoWeek" : "2024-W50",
+        "itAdded" : 411,
+        "cpAdded" : 62,
+        "it4wMa" : 414.0,
+        "cp4wMa" : 68.5
+      }, {
+        "isoWeek" : "2024-W51",
+        "itAdded" : 716,
+        "cpAdded" : 107,
+        "it4wMa" : 481.8,
+        "cp4wMa" : 72.0
+      }, {
+        "isoWeek" : "2024-W52",
+        "itAdded" : 146,
+        "cpAdded" : 17,
+        "it4wMa" : 413.3,
+        "cp4wMa" : 61.5
+      }, {
+        "isoWeek" : "2025-W01",
+        "itAdded" : 113,
+        "cpAdded" : 6,
+        "it4wMa" : 346.5,
+        "cp4wMa" : 48.0
+      }, {
+        "isoWeek" : "2025-W02",
+        "itAdded" : 371,
+        "cpAdded" : 75,
+        "it4wMa" : 336.5,
+        "cp4wMa" : 51.3
+      }, {
+        "isoWeek" : "2025-W03",
+        "itAdded" : 427,
+        "cpAdded" : 59,
+        "it4wMa" : 264.3,
+        "cp4wMa" : 39.3
+      }, {
+        "isoWeek" : "2025-W04",
+        "itAdded" : 509,
+        "cpAdded" : 79,
+        "it4wMa" : 355.0,
+        "cp4wMa" : 54.8
+      }, {
+        "isoWeek" : "2025-W05",
+        "itAdded" : 427,
+        "cpAdded" : 66,
+        "it4wMa" : 433.5,
+        "cp4wMa" : 69.8
+      }, {
+        "isoWeek" : "2025-W06",
+        "itAdded" : 402,
+        "cpAdded" : 60,
+        "it4wMa" : 441.3,
+        "cp4wMa" : 66.0
+      }, {
+        "isoWeek" : "2025-W07",
+        "itAdded" : 447,
+        "cpAdded" : 79,
+        "it4wMa" : 446.3,
+        "cp4wMa" : 71.0
+      }, {
+        "isoWeek" : "2025-W08",
+        "itAdded" : 422,
+        "cpAdded" : 68,
+        "it4wMa" : 424.5,
+        "cp4wMa" : 68.3
+      }, {
+        "isoWeek" : "2025-W09",
+        "itAdded" : 406,
+        "cpAdded" : 52,
+        "it4wMa" : 419.3,
+        "cp4wMa" : 64.8
+      }, {
+        "isoWeek" : "2025-W10",
+        "itAdded" : 296,
+        "cpAdded" : 47,
+        "it4wMa" : 392.8,
+        "cp4wMa" : 61.5
+      }, {
+        "isoWeek" : "2025-W11",
+        "itAdded" : 463,
+        "cpAdded" : 67,
+        "it4wMa" : 396.8,
+        "cp4wMa" : 58.5
+      }, {
+        "isoWeek" : "2025-W12",
+        "itAdded" : 452,
+        "cpAdded" : 75,
+        "it4wMa" : 404.3,
+        "cp4wMa" : 60.3
+      }, {
+        "isoWeek" : "2025-W13",
+        "itAdded" : 385,
+        "cpAdded" : 66,
+        "it4wMa" : 399.0,
+        "cp4wMa" : 63.8
+      }, {
+        "isoWeek" : "2025-W14",
+        "itAdded" : 456,
+        "cpAdded" : 66,
+        "it4wMa" : 439.0,
+        "cp4wMa" : 68.5
+      }, {
+        "isoWeek" : "2025-W15",
+        "itAdded" : 431,
+        "cpAdded" : 67,
+        "it4wMa" : 431.0,
+        "cp4wMa" : 68.5
+      }, {
+        "isoWeek" : "2025-W16",
+        "itAdded" : 340,
+        "cpAdded" : 44,
+        "it4wMa" : 403.0,
+        "cp4wMa" : 60.8
+      }, {
+        "isoWeek" : "2025-W17",
+        "itAdded" : 321,
+        "cpAdded" : 62,
+        "it4wMa" : 387.0,
+        "cp4wMa" : 59.8
+      }, {
+        "isoWeek" : "2025-W18",
+        "itAdded" : 377,
+        "cpAdded" : 53,
+        "it4wMa" : 367.3,
+        "cp4wMa" : 56.5
+      }, {
+        "isoWeek" : "2025-W19",
+        "itAdded" : 474,
+        "cpAdded" : 58,
+        "it4wMa" : 378.0,
+        "cp4wMa" : 54.3
+      }, {
+        "isoWeek" : "2025-W20",
+        "itAdded" : 472,
+        "cpAdded" : 72,
+        "it4wMa" : 411.0,
+        "cp4wMa" : 61.3
+      }, {
+        "isoWeek" : "2025-W21",
+        "itAdded" : 434,
+        "cpAdded" : 74,
+        "it4wMa" : 439.3,
+        "cp4wMa" : 64.3
+      }, {
+        "isoWeek" : "2025-W22",
+        "itAdded" : 357,
+        "cpAdded" : 55,
+        "it4wMa" : 434.3,
+        "cp4wMa" : 64.8
+      }, {
+        "isoWeek" : "2025-W23",
+        "itAdded" : 322,
+        "cpAdded" : 36,
+        "it4wMa" : 396.3,
+        "cp4wMa" : 59.3
+      }, {
+        "isoWeek" : "2025-W24",
+        "itAdded" : 315,
+        "cpAdded" : 60,
+        "it4wMa" : 357.0,
+        "cp4wMa" : 56.3
+      }, {
+        "isoWeek" : "2025-W25",
+        "itAdded" : 194,
+        "cpAdded" : 30,
+        "it4wMa" : 297.0,
+        "cp4wMa" : 45.3
+      }, {
+        "isoWeek" : "2025-W26",
+        "itAdded" : 384,
+        "cpAdded" : 70,
+        "it4wMa" : 303.8,
+        "cp4wMa" : 49.0
+      }, {
+        "isoWeek" : "2025-W27",
+        "itAdded" : 423,
+        "cpAdded" : 75,
+        "it4wMa" : 329.0,
+        "cp4wMa" : 58.8
+      }, {
+        "isoWeek" : "2025-W28",
+        "itAdded" : 287,
+        "cpAdded" : 49,
+        "it4wMa" : 322.0,
+        "cp4wMa" : 56.0
+      }, {
+        "isoWeek" : "2025-W29",
+        "itAdded" : 145,
+        "cpAdded" : 30,
+        "it4wMa" : 309.8,
+        "cp4wMa" : 56.0
+      }, {
+        "isoWeek" : "2025-W30",
+        "itAdded" : 97,
+        "cpAdded" : 13,
+        "it4wMa" : 238.0,
+        "cp4wMa" : 41.8
+      }, {
+        "isoWeek" : "2025-W31",
+        "itAdded" : 128,
+        "cpAdded" : 20,
+        "it4wMa" : 164.3,
+        "cp4wMa" : 28.0
+      }, {
+        "isoWeek" : "2025-W32",
+        "itAdded" : 184,
+        "cpAdded" : 26,
+        "it4wMa" : 138.5,
+        "cp4wMa" : 22.3
+      }, {
+        "isoWeek" : "2025-W33",
+        "itAdded" : 308,
+        "cpAdded" : 44,
+        "it4wMa" : 179.3,
+        "cp4wMa" : 25.8
+      }, {
+        "isoWeek" : "2025-W34",
+        "itAdded" : 359,
+        "cpAdded" : 57,
+        "it4wMa" : 244.8,
+        "cp4wMa" : 36.8
+      }, {
+        "isoWeek" : "2025-W35",
+        "itAdded" : 344,
+        "cpAdded" : 60,
+        "it4wMa" : 298.8,
+        "cp4wMa" : 46.8
+      }, {
+        "isoWeek" : "2025-W36",
+        "itAdded" : 395,
+        "cpAdded" : 75,
+        "it4wMa" : 351.5,
+        "cp4wMa" : 59.0
+      }, {
+        "isoWeek" : "2025-W37",
+        "itAdded" : 324,
+        "cpAdded" : 49,
+        "it4wMa" : 355.5,
+        "cp4wMa" : 60.3
+      }, {
+        "isoWeek" : "2025-W38",
+        "itAdded" : 436,
+        "cpAdded" : 60,
+        "it4wMa" : 374.8,
+        "cp4wMa" : 61.0
+      }, {
+        "isoWeek" : "2025-W39",
+        "itAdded" : 409,
+        "cpAdded" : 49,
+        "it4wMa" : 391.0,
+        "cp4wMa" : 58.3
+      }, {
+        "isoWeek" : "2025-W40",
+        "itAdded" : 448,
+        "cpAdded" : 78,
+        "it4wMa" : 404.3,
+        "cp4wMa" : 59.0
+      }, {
+        "isoWeek" : "2025-W41",
+        "itAdded" : 416,
+        "cpAdded" : 59,
+        "it4wMa" : 427.3,
+        "cp4wMa" : 61.5
+      }, {
+        "isoWeek" : "2025-W42",
+        "itAdded" : 415,
+        "cpAdded" : 65,
+        "it4wMa" : 422.0,
+        "cp4wMa" : 62.8
+      }, {
+        "isoWeek" : "2025-W43",
+        "itAdded" : 330,
+        "cpAdded" : 46,
+        "it4wMa" : 402.3,
+        "cp4wMa" : 62.0
+      }, {
+        "isoWeek" : "2025-W44",
+        "itAdded" : 334,
+        "cpAdded" : 46,
+        "it4wMa" : 373.8,
+        "cp4wMa" : 54.0
+      }, {
+        "isoWeek" : "2025-W45",
+        "itAdded" : 372,
+        "cpAdded" : 66,
+        "it4wMa" : 362.8,
+        "cp4wMa" : 55.8
+      }, {
+        "isoWeek" : "2025-W46",
+        "itAdded" : 381,
+        "cpAdded" : 46,
+        "it4wMa" : 354.3,
+        "cp4wMa" : 51.0
+      }, {
+        "isoWeek" : "2025-W47",
+        "itAdded" : 431,
+        "cpAdded" : 66,
+        "it4wMa" : 379.5,
+        "cp4wMa" : 56.0
+      }, {
+        "isoWeek" : "2025-W48",
+        "itAdded" : 391,
+        "cpAdded" : 59,
+        "it4wMa" : 393.8,
+        "cp4wMa" : 59.3
+      }, {
+        "isoWeek" : "2025-W49",
+        "itAdded" : 340,
+        "cpAdded" : 61,
+        "it4wMa" : 385.8,
+        "cp4wMa" : 58.0
+      }, {
+        "isoWeek" : "2025-W50",
+        "itAdded" : 392,
+        "cpAdded" : 68,
+        "it4wMa" : 388.5,
+        "cp4wMa" : 63.5
+      }, {
+        "isoWeek" : "2025-W51",
+        "itAdded" : 505,
+        "cpAdded" : 73,
+        "it4wMa" : 407.0,
+        "cp4wMa" : 65.3
+      }, {
+        "isoWeek" : "2025-W52",
+        "itAdded" : 185,
+        "cpAdded" : 16,
+        "it4wMa" : 355.5,
+        "cp4wMa" : 54.5
+      }, {
+        "isoWeek" : "2026-W01",
+        "itAdded" : 94,
+        "cpAdded" : 21,
+        "it4wMa" : 294.0,
+        "cp4wMa" : 44.5
+      }, {
+        "isoWeek" : "2026-W02",
+        "itAdded" : 220,
+        "cpAdded" : 43,
+        "it4wMa" : 251.0,
+        "cp4wMa" : 38.3
+      }, {
+        "isoWeek" : "2026-W03",
+        "itAdded" : 461,
+        "cpAdded" : 75,
+        "it4wMa" : 240.0,
+        "cp4wMa" : 38.8
+      }, {
+        "isoWeek" : "2026-W04",
+        "itAdded" : 352,
+        "cpAdded" : 47,
+        "it4wMa" : 281.8,
+        "cp4wMa" : 46.5
+      }, {
+        "isoWeek" : "2026-W05",
+        "itAdded" : 253,
+        "cpAdded" : 47,
+        "it4wMa" : 321.5,
+        "cp4wMa" : 53.0
+      }, {
+        "isoWeek" : "2026-W06",
+        "itAdded" : 416,
+        "cpAdded" : 70,
+        "it4wMa" : 370.5,
+        "cp4wMa" : 59.8
+      }, {
+        "isoWeek" : "2026-W07",
+        "itAdded" : 453,
+        "cpAdded" : 70,
+        "it4wMa" : 368.5,
+        "cp4wMa" : 58.5
+      }, {
+        "isoWeek" : "2026-W08",
+        "itAdded" : 440,
+        "cpAdded" : 75,
+        "it4wMa" : 390.5,
+        "cp4wMa" : 65.5
+      }, {
+        "isoWeek" : "2026-W09",
+        "itAdded" : 351,
+        "cpAdded" : 54,
+        "it4wMa" : 415.0,
+        "cp4wMa" : 67.3
+      }, {
+        "isoWeek" : "2026-W10",
+        "itAdded" : 270,
+        "cpAdded" : 53,
+        "it4wMa" : 378.5,
+        "cp4wMa" : 63.0
+      }, {
+        "isoWeek" : "2026-W11",
+        "itAdded" : 496,
+        "cpAdded" : 71,
+        "it4wMa" : 389.3,
+        "cp4wMa" : 63.3
+      }, {
+        "isoWeek" : "2026-W12",
+        "itAdded" : 470,
+        "cpAdded" : 77,
+        "it4wMa" : 396.8,
+        "cp4wMa" : 63.8
+      }, {
+        "isoWeek" : "2026-W13",
+        "itAdded" : 395,
+        "cpAdded" : 58,
+        "it4wMa" : 407.8,
+        "cp4wMa" : 64.8
+      }, {
+        "isoWeek" : "2026-W14",
+        "itAdded" : 152,
+        "cpAdded" : 19,
+        "it4wMa" : 378.3,
+        "cp4wMa" : 56.3
+      }, {
+        "isoWeek" : "2026-W15",
+        "itAdded" : 259,
+        "cpAdded" : 42,
+        "it4wMa" : 319.0,
+        "cp4wMa" : 49.0
+      }, {
+        "isoWeek" : "2026-W16",
+        "itAdded" : 391,
+        "cpAdded" : 52,
+        "it4wMa" : 299.3,
+        "cp4wMa" : 42.8
+      }, {
+        "isoWeek" : "2026-W17",
+        "itAdded" : 461,
+        "cpAdded" : 44,
+        "it4wMa" : 315.8,
+        "cp4wMa" : 39.3
+      }, {
+        "isoWeek" : "2026-W18",
+        "itAdded" : 112,
+        "cpAdded" : 11,
+        "it4wMa" : 305.8,
+        "cp4wMa" : 37.3
+      }, {
+        "isoWeek" : "2026-W19",
+        "itAdded" : 421,
+        "cpAdded" : 74,
+        "it4wMa" : 346.3,
+        "cp4wMa" : 45.3
+      }, {
+        "isoWeek" : "2026-W20",
+        "itAdded" : 296,
+        "cpAdded" : 47,
+        "it4wMa" : 322.5,
+        "cp4wMa" : 44.0
+      }, {
+        "isoWeek" : "2026-W21",
+        "itAdded" : 413,
+        "cpAdded" : 59,
+        "it4wMa" : 310.5,
+        "cp4wMa" : 47.8
+      }, {
+        "isoWeek" : "2026-W22",
+        "itAdded" : 352,
+        "cpAdded" : 46,
+        "it4wMa" : 370.5,
+        "cp4wMa" : 56.5
+      }, {
+        "isoWeek" : "2026-W23",
+        "itAdded" : 345,
+        "cpAdded" : 53,
+        "it4wMa" : 351.5,
+        "cp4wMa" : 51.3
+      }, {
+        "isoWeek" : "2026-W24",
+        "itAdded" : 352,
+        "cpAdded" : 71,
+        "it4wMa" : 365.5,
+        "cp4wMa" : 57.3
+      }, {
+        "isoWeek" : "2026-W25",
+        "itAdded" : 257,
+        "cpAdded" : 38,
+        "it4wMa" : 326.5,
+        "cp4wMa" : 52.0
+      }, {
+        "isoWeek" : "2026-W26",
+        "itAdded" : 331,
+        "cpAdded" : 55,
+        "it4wMa" : 321.3,
+        "cp4wMa" : 54.3
+      }, {
+        "isoWeek" : "2026-W27",
+        "itAdded" : 383,
+        "cpAdded" : 77,
+        "it4wMa" : 330.8,
+        "cp4wMa" : 60.3
+      }, {
+        "isoWeek" : "2026-W28",
+        "itAdded" : 242,
+        "cpAdded" : 38,
+        "it4wMa" : 303.3,
+        "cp4wMa" : 52.0
+      }, {
+        "isoWeek" : "2026-W29",
+        "itAdded" : 144,
+        "cpAdded" : 22,
+        "it4wMa" : 275.0,
+        "cp4wMa" : 48.0
+      }, {
+        "isoWeek" : "2026-W30",
+        "itAdded" : 121,
+        "cpAdded" : 8,
+        "it4wMa" : 222.5,
+        "cp4wMa" : 36.3
+      }, {
+        "isoWeek" : "2026-W31",
+        "itAdded" : 171,
+        "cpAdded" : 11,
+        "it4wMa" : 169.5,
+        "cp4wMa" : 19.8
+      }, {
+        "isoWeek" : "2026-W32",
+        "itAdded" : 170,
+        "cpAdded" : 19,
+        "it4wMa" : 151.5,
+        "cp4wMa" : 15.0
+      }, {
+        "isoWeek" : "2026-W33",
+        "itAdded" : 293,
+        "cpAdded" : 51,
+        "it4wMa" : 188.8,
+        "cp4wMa" : 22.3
+      }, {
+        "isoWeek" : "2026-W34",
+        "itAdded" : 360,
+        "cpAdded" : 56,
+        "it4wMa" : 248.5,
+        "cp4wMa" : 34.3
+      }, {
+        "isoWeek" : "2026-W35",
+        "itAdded" : 344,
+        "cpAdded" : 45,
+        "it4wMa" : 291.8,
+        "cp4wMa" : 42.8
+      }, {
+        "isoWeek" : "2026-W36",
+        "itAdded" : 412,
+        "cpAdded" : 63,
+        "it4wMa" : 352.3,
+        "cp4wMa" : 53.8
+      }, {
+        "isoWeek" : "2026-W37",
+        "itAdded" : 377,
+        "cpAdded" : 67,
+        "it4wMa" : 373.3,
+        "cp4wMa" : 57.8
+      }, {
+        "isoWeek" : "2026-W38",
+        "itAdded" : 396,
+        "cpAdded" : 64,
+        "it4wMa" : 382.3,
+        "cp4wMa" : 59.8
+      }, {
+        "isoWeek" : "2026-W39",
+        "itAdded" : 345,
+        "cpAdded" : 63,
+        "it4wMa" : 382.5,
+        "cp4wMa" : 64.3
+      }, {
+        "isoWeek" : "2026-W40",
+        "itAdded" : 201,
+        "cpAdded" : 34,
+        "it4wMa" : 329.8,
+        "cp4wMa" : 57.0
+      } ],
+      "aboutChart" : "Weekly counted IT and Cyber-Physical job ads in Sweden (2023–2026), smoothed with a 4-week rolling average. Reposts within 30 days are counted once."
+    }
+  }, {
+    "code" : "NO",
+    "name" : "Norway",
+    "officialQuarterly" : {
+      "title" : "Norway — Official IT vacancies (SSB, quarterly)",
+      "source" : "SSB Table 08771",
+      "unit" : "vacancies",
+      "breaks" : [ ],
+      "segments" : [ {
+        "id" : "no_ssb",
+        "label" : "SSB Table 08771 (IT & communication)",
+        "points" : [ {
+          "period" : "2023-Q1",
+          "value" : 7400
+        }, {
+          "period" : "2023-Q2",
+          "value" : 6600
+        }, {
+          "period" : "2023-Q3",
+          "value" : 5000
+        }, {
+          "period" : "2023-Q4",
+          "value" : 4800
+        }, {
+          "period" : "2024-Q1",
+          "value" : 4400
+        }, {
+          "period" : "2024-Q2",
+          "value" : 4200
+        }, {
+          "period" : "2024-Q3",
+          "value" : 4800
+        }, {
+          "period" : "2024-Q4",
+          "value" : 4800
+        }, {
+          "period" : "2025-Q1",
+          "value" : 5600
+        }, {
+          "period" : "2025-Q2",
+          "value" : 4000
+        }, {
+          "period" : "2025-Q3",
+          "value" : 3800
+        }, {
+          "period" : "2025-Q4",
+          "value" : 3600
+        }, {
+          "period" : "2026-Q1",
+          "value" : 4400
+        }, {
+          "period" : "2026-Q2",
+          "value" : 4200
+        }, {
+          "period" : "2026-Q3",
+          "value" : 4100
+        } ]
+      } ],
+      "aboutChart" : "Statistics Norway quarterly employer survey of vacant positions in information and communication companies (SIC2007 58–63)."
+    },
+    "monthlyAds" : {
+      "title" : "Norway — New IT job vacancies (NAV, monthly)",
+      "source" : "NAV STIL040 (Ikt-yrker, includes FINN.no)",
+      "unit" : "new vacancies / month",
+      "points" : [ {
+        "period" : "2023-01",
+        "value" : 1689
+      }, {
+        "period" : "2023-02",
+        "value" : 1293
+      }, {
+        "period" : "2023-03",
+        "value" : 887
+      }, {
+        "period" : "2023-04",
+        "value" : 736
+      }, {
+        "period" : "2023-05",
+        "value" : 799
+      }, {
+        "period" : "2023-06",
+        "value" : 577
+      }, {
+        "period" : "2023-07",
+        "value" : 671
+      }, {
+        "period" : "2023-08",
+        "value" : 874
+      }, {
+        "period" : "2023-09",
+        "value" : 736
+      }, {
+        "period" : "2023-10",
+        "value" : 1004
+      }, {
+        "period" : "2023-11",
+        "value" : 976
+      }, {
+        "period" : "2023-12",
+        "value" : 589
+      }, {
+        "period" : "2024-01",
+        "value" : 1839
+      }, {
+        "period" : "2024-02",
+        "value" : 1498
+      }, {
+        "period" : "2024-03",
+        "value" : 1257
+      }, {
+        "period" : "2024-04",
+        "value" : 1778
+      }, {
+        "period" : "2024-05",
+        "value" : 838
+      }, {
+        "period" : "2024-06",
+        "value" : 862
+      }, {
+        "period" : "2024-07",
+        "value" : 952
+      }, {
+        "period" : "2024-08",
+        "value" : 703
+      }, {
+        "period" : "2024-09",
+        "value" : 1167
+      }, {
+        "period" : "2024-10",
+        "value" : 1251
+      }, {
+        "period" : "2024-11",
+        "value" : 735
+      }, {
+        "period" : "2024-12",
+        "value" : 656
+      }, {
+        "period" : "2025-01",
+        "value" : 1360
+      }, {
+        "period" : "2025-02",
+        "value" : 1075
+      }, {
+        "period" : "2025-03",
+        "value" : 1057
+      }, {
+        "period" : "2025-04",
+        "value" : 1676
+      }, {
+        "period" : "2025-05",
+        "value" : 1018
+      }, {
+        "period" : "2025-06",
+        "value" : 639
+      }, {
+        "period" : "2025-07",
+        "value" : 1146
+      }, {
+        "period" : "2025-08",
+        "value" : 722
+      }, {
+        "period" : "2025-09",
+        "value" : 1245
+      }, {
+        "period" : "2025-10",
+        "value" : 969
+      }, {
+        "period" : "2025-11",
+        "value" : 1000
+      }, {
+        "period" : "2025-12",
+        "value" : 748
+      }, {
+        "period" : "2026-01",
+        "value" : 1342
+      }, {
+        "period" : "2026-02",
+        "value" : 1022
+      }, {
+        "period" : "2026-03",
+        "value" : 1268
+      }, {
+        "period" : "2026-04",
+        "value" : 1344
+      }, {
+        "period" : "2026-05",
+        "value" : 1286
+      }, {
+        "period" : "2026-06",
+        "value" : 1000
+      }, {
+        "period" : "2026-07",
+        "value" : 812
+      }, {
+        "period" : "2026-08",
+        "value" : 657
+      }, {
+        "period" : "2026-09",
+        "value" : 1365
+      }, {
+        "period" : "2026-10",
+        "value" : 1171
+      }, {
+        "period" : "2026-11",
+        "value" : 1005
+      } ],
+      "aboutChart" : "Monthly inflow of IT occupation vacancies (Ikt-yrker) published by NAV, including FINN.no listings."
+    }
+  }, {
+    "code" : "DK",
+    "name" : "Denmark",
+    "officialQuarterly" : {
+      "title" : "Denmark — Official IT vacancies (DST, quarterly)",
+      "source" : "DST LSK15",
+      "unit" : "vacancies",
+      "breaks" : [ {
+        "period" : "2026-Q1",
+        "label" : "Classification change (DB07 -> DB25)"
+      } ],
+      "segments" : [ {
+        "id" : "dk_pre",
+        "label" : "DST DB07 (until 2025-Q4)",
+        "points" : [ {
+          "period" : "2023-Q1",
+          "value" : 3252
+        }, {
+          "period" : "2023-Q2",
+          "value" : 2858
+        }, {
+          "period" : "2023-Q3",
+          "value" : 2879
+        }, {
+          "period" : "2023-Q4",
+          "value" : 2675
+        }, {
+          "period" : "2024-Q1",
+          "value" : 3133
+        }, {
+          "period" : "2024-Q2",
+          "value" : 3142
+        }, {
+          "period" : "2024-Q3",
+          "value" : 3526
+        }, {
+          "period" : "2024-Q4",
+          "value" : 3182
+        }, {
+          "period" : "2025-Q1",
+          "value" : 3216
+        }, {
+          "period" : "2025-Q2",
+          "value" : 2977
+        }, {
+          "period" : "2025-Q3",
+          "value" : 4285
+        }, {
+          "period" : "2025-Q4",
+          "value" : 3409
+        } ]
+      }, {
+        "id" : "dk_post",
+        "label" : "DST DB25 (from 2026-Q1)",
+        "points" : [ {
+          "period" : "2026-Q1",
+          "value" : 2712
+        }, {
+          "period" : "2026-Q2",
+          "value" : 2923
+        }, {
+          "period" : "2026-Q3",
+          "value" : 2934
+        } ]
+      } ],
+      "aboutChart" : "Statistics Denmark switched industry classification from DB07 to DB25 in 2026-Q1. The two periods are shown separately and not joined across the break."
+    }
+  } ]
+}

@@ -1,0 +1,123 @@
+{
+  "generatedAtUtc" : "2026-12-05T10:22:21.568772240Z",
+  "generatedAtCopenhagen" : "2026-12-05 11:22 CET",
+  "startsOn" : "2027-01-01",
+  "preStartMessage" : "Live weekly data starts 1 January 2027",
+  "hasLive2027Data" : false,
+  "seLiveWeeks" : 0,
+  "showWhatWeKnowNow" : true,
+  "whatWeKnowNow" : {
+    "headline" : "In the latest break-free official records, Sweden and Norway are falling; Denmark is stable.",
+    "stableThresholdPct" : 10.0,
+    "cards" : [ {
+      "country" : "SE",
+      "name" : "Sweden",
+      "source" : "SCB (LOR)",
+      "unit" : "unfilled openings",
+      "available" : true,
+      "fromPeriod" : "2024-Q2",
+      "toPeriod" : "2026-Q3",
+      "periodLabel" : "2024-Q2 → 2026-Q3",
+      "fromValue" : 13100,
+      "toValue" : 9000,
+      "changePct" : -31.3,
+      "status" : "falling",
+      "statusLabel" : "Falling",
+      "jobAds" : {
+        "source" : "JobTech counted IT ads",
+        "fromValue" : 5004,
+        "toValue" : 3758,
+        "changePct" : -24.9,
+        "status" : "falling",
+        "statusLabel" : "Falling",
+        "agree" : true,
+        "agreementLabel" : "Job ads agree"
+      }
+    }, {
+      "country" : "NO",
+      "name" : "Norway",
+      "source" : "SSB (Table 08771)",
+      "unit" : "vacancies",
+      "available" : true,
+      "fromPeriod" : "2023-Q1",
+      "toPeriod" : "2026-Q3",
+      "periodLabel" : "2023-Q1 → 2026-Q3",
+      "fromValue" : 7400,
+      "toValue" : 4100,
+      "changePct" : -44.6,
+      "status" : "falling",
+      "statusLabel" : "Falling",
+      "jobAds" : {
+        "source" : "NAV Ikt-yrker monthly",
+        "fromValue" : 3869,
+        "toValue" : 2834,
+        "changePct" : -26.8,
+        "status" : "falling",
+        "statusLabel" : "Falling",
+        "agree" : true,
+        "agreementLabel" : "Job ads agree"
+      }
+    }, {
+      "country" : "DK",
+      "name" : "Denmark",
+      "source" : "DST (LSK15)",
+      "unit" : "vacancies",
+      "available" : true,
+      "fromPeriod" : "2023-Q1",
+      "toPeriod" : "2025-Q4",
+      "periodLabel" : "2023-Q1 → 2025-Q4",
+      "fromValue" : 3252,
+      "toValue" : 3409,
+      "changePct" : 4.8,
+      "status" : "stable",
+      "statusLabel" : "Stable"
+    } ]
+  },
+  "sweden" : {
+    "country" : "SE",
+    "name" : "Sweden",
+    "source" : "JobTech JobStream",
+    "weeksAvailable" : 0,
+    "it" : {
+      "weeksAvailable" : 0,
+      "latestActiveStock" : null,
+      "last4wAdded" : null,
+      "prev4wAdded" : null,
+      "last4wVsPrev4wPct" : null,
+      "weekly" : [ ]
+    },
+    "cp" : {
+      "weeksAvailable" : 0,
+      "latestActiveStock" : null,
+      "last4wAdded" : null,
+      "prev4wAdded" : null,
+      "last4wVsPrev4wPct" : null,
+      "weekly" : [ ]
+    },
+    "cards" : [ {
+      "title" : "IT overall",
+      "weeksAvailable" : 0,
+      "latestActiveStock" : null,
+      "last4wAdded" : null,
+      "prev4wAdded" : null,
+      "changePct" : null,
+      "status" : "unavailable",
+      "statusLabel" : "Building baseline"
+    }, {
+      "title" : "Cyber-Physical (part of IT)",
+      "weeksAvailable" : 0,
+      "latestActiveStock" : null,
+      "last4wAdded" : null,
+      "prev4wAdded" : null,
+      "changePct" : null,
+      "status" : "unavailable",
+      "statusLabel" : "Building baseline"
+    } ]
+  },
+  "denmark" : {
+    "country" : "DK",
+    "name" : "Denmark",
+    "enabled" : false,
+    "statusMessage" : "Waiting for data access"
+  }
+}
