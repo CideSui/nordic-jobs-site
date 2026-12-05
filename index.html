@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nordic IT Jobs — Sweden, Norway, Denmark</title>
+  <title>Tech Tide — Nordic IT Jobs</title>
   <link rel="stylesheet" href="./styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -11,29 +11,26 @@
   <div class="site-wrap">
     <header class="site-header">
       <div class="header-inner">
-        <div class="site-brand">
-          <a href="#now" class="brand-link" data-page="now">Nordic IT Jobs</a>
-          <span class="brand-countries">Sweden · Norway · Denmark</span>
-        </div>
         <nav class="top-nav" aria-label="Main navigation">
-          <button type="button" class="nav-link active" data-page="now">Now</button>
-          <button type="button" class="nav-link" data-page="history">History 2023–2026</button>
+          <button type="button" class="nav-btn active" data-page="now">Now</button>
+          <button type="button" class="nav-btn" data-page="history">History 2023–2026</button>
         </nav>
+        <div class="site-brand">
+          <a href="#now" class="brand-link" data-page="now" id="siteTitleLink">Tech Tide</a>
+          <span class="brand-sub" id="siteSubtitleText">Nordic IT Jobs</span>
+        </div>
       </div>
     </header>
 
     <main class="main-wrap">
-      <!-- PAGE 1: NOW (2027+ live weekly data) -->
+      <!-- PAGE 1: NOW -->
       <section class="page active" id="page-now">
         <div class="page-intro">
-          <h1>Now — Live IT &amp; Cyber-Physical Job Ads</h1>
-          <p class="page-lead">
-            Weekly tracking of IT and Cyber-Physical job advertisements starting 1 January 2027, kept strictly separate from the 2023–2026 historical record.
-          </p>
+          <h1>What we know now</h1>
         </div>
 
         <div id="nowNoticeBanner" class="notice-banner" style="display:none;"></div>
-        <section id="nowWhatWeKnow" class="section-block" style="display:none;"></section>
+        <section id="nowSummaryAndCountries" class="section-block"></section>
         <section id="nowLiveContent" class="section-block"></section>
       </section>
 

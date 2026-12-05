@@ -1,37 +1,82 @@
-// Now (2027+ live weekly data) page renderer (C6)
+// Now page renderer (C6 / C.1)
 function renderNowPage(nowData) {
   const banner = document.getElementById('nowNoticeBanner');
+  const summarySection = document.getElementById('nowSummaryAndCountries');
   const liveContainer = document.getElementById('nowLiveContent');
-
-  if (nowData.showWhatWeKnowNow && nowData.whatWeKnowNow) {
-    renderWhatWeKnowNow('nowWhatWeKnow', nowData.whatWeKnowNow);
-  } else {
-    renderWhatWeKnowNow('nowWhatWeKnow', null);
-  }
 
   if (!nowData.hasLive2027Data) {
     banner.style.display = '';
     banner.innerHTML = `
       <strong>${escapeHtml(nowData.preStartMessage || 'Live weekly data starts 1 January 2027')}</strong>
-      <p>Until live 2027 weekly data arrives, the summary above shows the latest break-free official records.</p>
+      <p>Until live 2027 weekly data arrives, the cards and charts below show the latest official records.</p>
     `;
+  } else {
+    banner.style.display = 'none';
+  }
+
+  if (nowData.showWhatWeKnowNow && nowData.whatWeKnowNow) {
+    summarySection.style.display = '';
+    const cards = Array.isArray(nowData.whatWeKnowNow.cards) ? nowData.whatWeKnowNow.cards : [];
+    const chartsByCountry = nowData.officialCharts || {};
+    const sharedYMax = nowData.sharedOfficialQuarterlyYMax || null;
+
+    const rowsHtml = cards.map(c => {
+      const code = escapeHtml(c.country);
+      const chart = chartsByCountry[c.country];
+      return `
+        <div class="country-row">
+          ${renderCountryCardHtml(c)}
+          ${chart ? `
+          <article class="chart-panel">
+            <div class="chart-head">
+              <h3>${escapeHtml(chart.title)}</h3>
+              <span class="chart-unit">${escapeHtml(chart.unit)}</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-now-official-${code}"></canvas>
+            </div>
+            ${renderFreshnessLine(chart.freshness)}
+            ${renderAboutDetails(chart.aboutChart)}
+          </article>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    summarySection.innerHTML = `
+      ${renderSummaryParagraphHtml(nowData.whatWeKnowNow)}
+      ${rowsHtml}
+    `;
+
+    cards.forEach(c => {
+      const chart = chartsByCountry[c.country];
+      if (chart) {
+        renderOfficialQuarterlyChart('chart-now-official-' + c.country, chart, sharedYMax, c.country);
+      }
+    });
+  } else {
+    summarySection.style.display = 'none';
+    summarySection.innerHTML = '';
+  }
+
+  if (!nowData.hasLive2027Data) {
     liveContainer.innerHTML = renderDenmarkStatusPanel(nowData.denmark);
     return;
   }
 
-  banner.style.display = 'none';
   const se = nowData.sweden || {};
   const cards = Array.isArray(se.cards) ? se.cards : [];
   const cardsHtml = cards.map(c => {
     const statusCls = escapeHtml(c.status || 'stable');
+    const arrow = statusArrow(c.status);
+    const badgeText = arrow ? `${arrow} ${c.statusLabel}` : c.statusLabel;
     const detail = c.changePct !== null && c.changePct !== undefined
       ? `Last 4 weeks: ${fmtNum(c.last4wAdded)} vs previous 4 weeks: ${fmtNum(c.prev4wAdded)}`
       : `Weeks collected: ${fmtNum(c.weeksAvailable)} (8 weeks needed for 4w comparison)`;
     return `
-      <article class="stat-card">
+      <article class="stat-card country-SE">
         <div class="card-top">
           <span class="card-country">${escapeHtml(c.title)}</span>
-          <span class="status-pill ${statusCls}">${escapeHtml(c.statusLabel)}</span>
+          <span class="status-pill ${statusCls}">${escapeHtml(badgeText)}</span>
         </div>
         <div class="big-pct ${statusCls}">${escapeHtml(fmtSignedPct(c.changePct))}</div>
         <div class="card-values">Active stock: ${fmtNum(c.latestActiveStock)} ads</div>
@@ -51,6 +96,7 @@ function renderNowPage(nowData) {
             <span class="chart-unit">ads added / week</span>
           </div>
           <div class="chart-box"><canvas id="chart-now-se-added"></canvas></div>
+          ${renderFreshnessLine(se.freshness)}
           ${renderAboutDetails('Weekly new job ads in Sweden from JobTech JobStream, starting 1 January 2027. Reposts within 30 days are counted once.')}
         </article>
         <article class="chart-panel">
@@ -59,6 +105,7 @@ function renderNowPage(nowData) {
             <span class="chart-unit">active ads</span>
           </div>
           <div class="chart-box"><canvas id="chart-now-se-stock"></canvas></div>
+          ${renderFreshnessLine(se.freshness)}
           ${renderAboutDetails('Number of active IT and Cyber-Physical job ads open at the end of each week in Sweden.')}
         </article>
       </div>
@@ -73,8 +120,8 @@ function renderDenmarkStatusPanel(dk) {
   const msg = dk && dk.statusMessage ? dk.statusMessage : 'Waiting for data access';
   return `
     <section class="country-section">
-      <h2>Denmark</h2>
-      <div class="stat-card">
+      <h2>Denmark (live weekly feed)</h2>
+      <div class="stat-card country-DK">
         <div class="card-top">
           <span class="card-country">Denmark (Jobnet)</span>
           <span class="status-pill unavailable">${escapeHtml(msg)}</span>
@@ -102,17 +149,17 @@ function renderSwedenLiveCharts(se) {
           {
             label: 'IT overall (added / week)',
             data: itWeekly.map(p => p.added),
-            borderColor: INK_DARK,
-            backgroundColor: INK_DARK,
-            borderWidth: 2,
+            borderColor: COUNTRY_COLORS.SE,
+            backgroundColor: COUNTRY_COLORS.SE,
+            borderWidth: 2.2,
             pointRadius: 2,
             tension: 0.15
           },
           {
             label: 'Cyber-Physical, part of IT (added / week)',
             data: labels.map(w => (cpByWeek.has(w) ? cpByWeek.get(w).added : null)),
-            borderColor: ACCENT_CLAY,
-            backgroundColor: ACCENT_CLAY,
+            borderColor: ACCENT_TERRACOTTA,
+            backgroundColor: ACCENT_TERRACOTTA,
             borderWidth: 2,
             pointRadius: 2,
             tension: 0.15
@@ -134,17 +181,17 @@ function renderSwedenLiveCharts(se) {
           {
             label: 'IT overall (active stock)',
             data: itWeekly.map(p => p.activeStock),
-            borderColor: INK_DARK,
-            backgroundColor: INK_DARK,
-            borderWidth: 2,
+            borderColor: COUNTRY_COLORS.SE,
+            backgroundColor: COUNTRY_COLORS.SE,
+            borderWidth: 2.2,
             pointRadius: 2,
             tension: 0.15
           },
           {
             label: 'Cyber-Physical, part of IT (active stock)',
             data: labels.map(w => (cpByWeek.has(w) ? cpByWeek.get(w).activeStock : null)),
-            borderColor: ACCENT_CLAY,
-            backgroundColor: ACCENT_CLAY,
+            borderColor: ACCENT_TERRACOTTA,
+            backgroundColor: ACCENT_TERRACOTTA,
             borderWidth: 2,
             pointRadius: 2,
             tension: 0.15

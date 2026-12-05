@@ -1,13 +1,16 @@
 {
-  "generatedAtUtc" : "2026-12-05T10:22:21.568772240Z",
-  "generatedAtCopenhagen" : "2026-12-05 11:22 CET",
+  "siteTitle" : "Tech Tide",
+  "siteSubtitle" : "Nordic IT Jobs",
+  "generatedAtUtc" : "2026-12-05T15:34:51.969049588Z",
+  "generatedAtCopenhagen" : "2026-12-05 16:34 CET",
   "startsOn" : "2027-01-01",
   "preStartMessage" : "Live weekly data starts 1 January 2027",
   "hasLive2027Data" : false,
   "seLiveWeeks" : 0,
   "showWhatWeKnowNow" : true,
   "whatWeKnowNow" : {
-    "headline" : "In the latest break-free official records, Sweden and Norway are falling; Denmark is stable.",
+    "headline" : "Sweden's official IT vacancies are falling (-30.6%, 2024-Q2–2025-Q1 vs 2025-Q4–2026-Q3). Norway's official IT vacancies are falling (-31.5%, 2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3). Denmark's official IT vacancies are rising (+19.1%, 2023-Q1–2023-Q4 vs 2025-Q1–2025-Q4). Job ads agree with the official survey in Sweden, but show a different trend in Norway.",
+    "summarySentences" : [ "Sweden's official IT vacancies are falling (-30.6%, 2024-Q2–2025-Q1 vs 2025-Q4–2026-Q3).", "Norway's official IT vacancies are falling (-31.5%, 2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3).", "Denmark's official IT vacancies are rising (+19.1%, 2023-Q1–2023-Q4 vs 2025-Q1–2025-Q4).", "Job ads agree with the official survey in Sweden, but show a different trend in Norway." ],
     "stableThresholdPct" : 10.0,
     "cards" : [ {
       "country" : "SE",
@@ -15,19 +18,25 @@
       "source" : "SCB (LOR)",
       "unit" : "unfilled openings",
       "available" : true,
+      "comparisonMethod" : "four_quarter_avg",
+      "comparisonLabel" : "4-quarter average",
       "fromPeriod" : "2024-Q2",
       "toPeriod" : "2026-Q3",
-      "periodLabel" : "2024-Q2 → 2026-Q3",
-      "fromValue" : 13100,
-      "toValue" : 9000,
-      "changePct" : -31.3,
+      "fromPeriodLabel" : "2024-Q2–2025-Q1",
+      "toPeriodLabel" : "2025-Q4–2026-Q3",
+      "periodLabel" : "2024-Q2–2025-Q1 vs 2025-Q4–2026-Q3",
+      "fromValue" : 12025,
+      "toValue" : 8350,
+      "changePct" : -30.6,
       "status" : "falling",
       "statusLabel" : "Falling",
       "jobAds" : {
         "source" : "JobTech counted IT ads",
-        "fromValue" : 5004,
-        "toValue" : 3758,
-        "changePct" : -24.9,
+        "fromPeriodLabel" : "2024-Q2–2025-Q1",
+        "toPeriodLabel" : "2025-Q4–2026-Q3",
+        "fromValue" : 5031,
+        "toValue" : 4378,
+        "changePct" : -13.0,
         "status" : "falling",
         "statusLabel" : "Falling",
         "agree" : true,
@@ -39,23 +48,30 @@
       "source" : "SSB (Table 08771)",
       "unit" : "vacancies",
       "available" : true,
+      "comparisonMethod" : "four_quarter_avg",
+      "comparisonLabel" : "4-quarter average",
       "fromPeriod" : "2023-Q1",
       "toPeriod" : "2026-Q3",
-      "periodLabel" : "2023-Q1 → 2026-Q3",
-      "fromValue" : 7400,
-      "toValue" : 4100,
-      "changePct" : -44.6,
+      "fromPeriodLabel" : "2023-Q1–2023-Q4",
+      "toPeriodLabel" : "2025-Q4–2026-Q3",
+      "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
+      "fromValue" : 5950,
+      "toValue" : 4075,
+      "changePct" : -31.5,
       "status" : "falling",
       "statusLabel" : "Falling",
       "jobAds" : {
         "source" : "NAV Ikt-yrker monthly",
-        "fromValue" : 3869,
-        "toValue" : 2834,
-        "changePct" : -26.8,
-        "status" : "falling",
-        "statusLabel" : "Falling",
-        "agree" : true,
-        "agreementLabel" : "Job ads agree"
+        "fromPeriodLabel" : "2023-Q1–2023-Q4",
+        "toPeriodLabel" : "2025-Q4–2026-Q3",
+        "fromValue" : 2708,
+        "toValue" : 3203,
+        "changePct" : 18.3,
+        "status" : "rising",
+        "statusLabel" : "Rising",
+        "agree" : false,
+        "agreementLabel" : "Job ads show a different trend",
+        "differenceNote" : "Official statistics (SSB) measure vacancies in IT companies at a date; NAV counts new IT vacancies in all industries during the month."
       }
     }, {
       "country" : "DK",
@@ -63,21 +79,217 @@
       "source" : "DST (LSK15)",
       "unit" : "vacancies",
       "available" : true,
+      "comparisonMethod" : "four_quarter_avg",
+      "comparisonLabel" : "4-quarter average",
       "fromPeriod" : "2023-Q1",
       "toPeriod" : "2025-Q4",
-      "periodLabel" : "2023-Q1 → 2025-Q4",
-      "fromValue" : 3252,
-      "toValue" : 3409,
-      "changePct" : 4.8,
-      "status" : "stable",
-      "statusLabel" : "Stable"
+      "fromPeriodLabel" : "2023-Q1–2023-Q4",
+      "toPeriodLabel" : "2025-Q1–2025-Q4",
+      "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q1–2025-Q4",
+      "fromValue" : 2916,
+      "toValue" : 3472,
+      "changePct" : 19.1,
+      "status" : "rising",
+      "statusLabel" : "Rising"
     } ]
+  },
+  "sharedOfficialQuarterlyYMax" : 14000,
+  "officialCharts" : {
+    "SE" : {
+      "title" : "Sweden — Official IT vacancies (SCB, quarterly)",
+      "source" : "SCB",
+      "unit" : "unfilled openings",
+      "breaks" : [ {
+        "label" : "SCB KV → LOR",
+        "period" : "2024-Q2"
+      } ],
+      "segments" : [ {
+        "id" : "se_kv",
+        "label" : "SCB KV (until 2024-Q1)",
+        "points" : [ {
+          "period" : "2023-Q1",
+          "value" : 9934
+        }, {
+          "period" : "2023-Q2",
+          "value" : 9834
+        }, {
+          "period" : "2023-Q3",
+          "value" : 7949
+        }, {
+          "period" : "2023-Q4",
+          "value" : 7700
+        }, {
+          "period" : "2024-Q1",
+          "value" : 6927
+        } ]
+      }, {
+        "id" : "se_lor",
+        "label" : "SCB LOR (from 2024-Q2)",
+        "points" : [ {
+          "period" : "2024-Q2",
+          "value" : 13100
+        }, {
+          "period" : "2024-Q3",
+          "value" : 10200
+        }, {
+          "period" : "2024-Q4",
+          "value" : 11600
+        }, {
+          "period" : "2025-Q1",
+          "value" : 13200
+        }, {
+          "period" : "2025-Q2",
+          "value" : 8900
+        }, {
+          "period" : "2025-Q3",
+          "value" : 8100
+        }, {
+          "period" : "2025-Q4",
+          "value" : 7600
+        }, {
+          "period" : "2026-Q1",
+          "value" : 7900
+        }, {
+          "period" : "2026-Q2",
+          "value" : 8900
+        }, {
+          "period" : "2026-Q3",
+          "value" : 9000
+        } ]
+      } ],
+      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "aboutChart" : "Statistics Sweden replaced the KV vacancy survey with LOR in 2024-Q2. A dotted line marks the method break between the two surveys."
+    },
+    "NO" : {
+      "title" : "Norway — Official IT vacancies (SSB, quarterly)",
+      "source" : "SSB Table 08771",
+      "unit" : "vacancies",
+      "breaks" : [ ],
+      "segments" : [ {
+        "id" : "no_ssb",
+        "label" : "SSB Table 08771 (IT & communication)",
+        "points" : [ {
+          "period" : "2023-Q1",
+          "value" : 7400
+        }, {
+          "period" : "2023-Q2",
+          "value" : 6600
+        }, {
+          "period" : "2023-Q3",
+          "value" : 5000
+        }, {
+          "period" : "2023-Q4",
+          "value" : 4800
+        }, {
+          "period" : "2024-Q1",
+          "value" : 4400
+        }, {
+          "period" : "2024-Q2",
+          "value" : 4200
+        }, {
+          "period" : "2024-Q3",
+          "value" : 4800
+        }, {
+          "period" : "2024-Q4",
+          "value" : 4800
+        }, {
+          "period" : "2025-Q1",
+          "value" : 5600
+        }, {
+          "period" : "2025-Q2",
+          "value" : 4000
+        }, {
+          "period" : "2025-Q3",
+          "value" : 3800
+        }, {
+          "period" : "2025-Q4",
+          "value" : 3600
+        }, {
+          "period" : "2026-Q1",
+          "value" : 4400
+        }, {
+          "period" : "2026-Q2",
+          "value" : 4200
+        }, {
+          "period" : "2026-Q3",
+          "value" : 4100
+        } ]
+      } ],
+      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "aboutChart" : "Statistics Norway quarterly employer survey of vacant positions in information and communication companies (SIC2007 58–63)."
+    },
+    "DK" : {
+      "title" : "Denmark — Official IT vacancies (DST, quarterly)",
+      "source" : "DST LSK15",
+      "unit" : "vacancies",
+      "breaks" : [ {
+        "label" : "DST DB07 → DB25",
+        "period" : "2026-Q1"
+      } ],
+      "segments" : [ {
+        "id" : "dk_pre",
+        "label" : "DST DB07 (until 2025-Q4)",
+        "points" : [ {
+          "period" : "2023-Q1",
+          "value" : 3252
+        }, {
+          "period" : "2023-Q2",
+          "value" : 2858
+        }, {
+          "period" : "2023-Q3",
+          "value" : 2879
+        }, {
+          "period" : "2023-Q4",
+          "value" : 2675
+        }, {
+          "period" : "2024-Q1",
+          "value" : 3133
+        }, {
+          "period" : "2024-Q2",
+          "value" : 3142
+        }, {
+          "period" : "2024-Q3",
+          "value" : 3526
+        }, {
+          "period" : "2024-Q4",
+          "value" : 3182
+        }, {
+          "period" : "2025-Q1",
+          "value" : 3216
+        }, {
+          "period" : "2025-Q2",
+          "value" : 2977
+        }, {
+          "period" : "2025-Q3",
+          "value" : 4285
+        }, {
+          "period" : "2025-Q4",
+          "value" : 3409
+        } ]
+      }, {
+        "id" : "dk_post",
+        "label" : "DST DB25 (from 2026-Q1)",
+        "points" : [ {
+          "period" : "2026-Q1",
+          "value" : 2712
+        }, {
+          "period" : "2026-Q2",
+          "value" : 2923
+        }, {
+          "period" : "2026-Q3",
+          "value" : 2934
+        } ]
+      } ],
+      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "aboutChart" : "Statistics Denmark switched industry classification from DB07 to DB25 in 2026-Q1. A dotted line marks the classification break."
+    }
   },
   "sweden" : {
     "country" : "SE",
     "name" : "Sweden",
     "source" : "JobTech JobStream",
     "weeksAvailable" : 0,
+    "freshness" : "Starts 1 January 2027 · updated weekly on Mondays",
     "it" : {
       "weeksAvailable" : 0,
       "latestActiveStock" : null,

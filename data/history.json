@@ -1,8 +1,11 @@
 {
-  "generatedAtUtc" : "2026-12-05T10:22:21.568772240Z",
-  "generatedAtCopenhagen" : "2026-12-05 11:22 CET",
+  "siteTitle" : "Tech Tide",
+  "siteSubtitle" : "Nordic IT Jobs",
+  "generatedAtUtc" : "2026-12-05T15:34:51.969049588Z",
+  "generatedAtCopenhagen" : "2026-12-05 16:34 CET",
   "whatWeKnowNow" : {
-    "headline" : "In the latest break-free official records, Sweden and Norway are falling; Denmark is stable.",
+    "headline" : "Sweden's official IT vacancies are falling (-30.6%, 2024-Q2–2025-Q1 vs 2025-Q4–2026-Q3). Norway's official IT vacancies are falling (-31.5%, 2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3). Denmark's official IT vacancies are rising (+19.1%, 2023-Q1–2023-Q4 vs 2025-Q1–2025-Q4). Job ads agree with the official survey in Sweden, but show a different trend in Norway.",
+    "summarySentences" : [ "Sweden's official IT vacancies are falling (-30.6%, 2024-Q2–2025-Q1 vs 2025-Q4–2026-Q3).", "Norway's official IT vacancies are falling (-31.5%, 2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3).", "Denmark's official IT vacancies are rising (+19.1%, 2023-Q1–2023-Q4 vs 2025-Q1–2025-Q4).", "Job ads agree with the official survey in Sweden, but show a different trend in Norway." ],
     "stableThresholdPct" : 10.0,
     "cards" : [ {
       "country" : "SE",
@@ -10,19 +13,25 @@
       "source" : "SCB (LOR)",
       "unit" : "unfilled openings",
       "available" : true,
+      "comparisonMethod" : "four_quarter_avg",
+      "comparisonLabel" : "4-quarter average",
       "fromPeriod" : "2024-Q2",
       "toPeriod" : "2026-Q3",
-      "periodLabel" : "2024-Q2 → 2026-Q3",
-      "fromValue" : 13100,
-      "toValue" : 9000,
-      "changePct" : -31.3,
+      "fromPeriodLabel" : "2024-Q2–2025-Q1",
+      "toPeriodLabel" : "2025-Q4–2026-Q3",
+      "periodLabel" : "2024-Q2–2025-Q1 vs 2025-Q4–2026-Q3",
+      "fromValue" : 12025,
+      "toValue" : 8350,
+      "changePct" : -30.6,
       "status" : "falling",
       "statusLabel" : "Falling",
       "jobAds" : {
         "source" : "JobTech counted IT ads",
-        "fromValue" : 5004,
-        "toValue" : 3758,
-        "changePct" : -24.9,
+        "fromPeriodLabel" : "2024-Q2–2025-Q1",
+        "toPeriodLabel" : "2025-Q4–2026-Q3",
+        "fromValue" : 5031,
+        "toValue" : 4378,
+        "changePct" : -13.0,
         "status" : "falling",
         "statusLabel" : "Falling",
         "agree" : true,
@@ -34,23 +43,30 @@
       "source" : "SSB (Table 08771)",
       "unit" : "vacancies",
       "available" : true,
+      "comparisonMethod" : "four_quarter_avg",
+      "comparisonLabel" : "4-quarter average",
       "fromPeriod" : "2023-Q1",
       "toPeriod" : "2026-Q3",
-      "periodLabel" : "2023-Q1 → 2026-Q3",
-      "fromValue" : 7400,
-      "toValue" : 4100,
-      "changePct" : -44.6,
+      "fromPeriodLabel" : "2023-Q1–2023-Q4",
+      "toPeriodLabel" : "2025-Q4–2026-Q3",
+      "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
+      "fromValue" : 5950,
+      "toValue" : 4075,
+      "changePct" : -31.5,
       "status" : "falling",
       "statusLabel" : "Falling",
       "jobAds" : {
         "source" : "NAV Ikt-yrker monthly",
-        "fromValue" : 3869,
-        "toValue" : 2834,
-        "changePct" : -26.8,
-        "status" : "falling",
-        "statusLabel" : "Falling",
-        "agree" : true,
-        "agreementLabel" : "Job ads agree"
+        "fromPeriodLabel" : "2023-Q1–2023-Q4",
+        "toPeriodLabel" : "2025-Q4–2026-Q3",
+        "fromValue" : 2708,
+        "toValue" : 3203,
+        "changePct" : 18.3,
+        "status" : "rising",
+        "statusLabel" : "Rising",
+        "agree" : false,
+        "agreementLabel" : "Job ads show a different trend",
+        "differenceNote" : "Official statistics (SSB) measure vacancies in IT companies at a date; NAV counts new IT vacancies in all industries during the month."
       }
     }, {
       "country" : "DK",
@@ -58,14 +74,18 @@
       "source" : "DST (LSK15)",
       "unit" : "vacancies",
       "available" : true,
+      "comparisonMethod" : "four_quarter_avg",
+      "comparisonLabel" : "4-quarter average",
       "fromPeriod" : "2023-Q1",
       "toPeriod" : "2025-Q4",
-      "periodLabel" : "2023-Q1 → 2025-Q4",
-      "fromValue" : 3252,
-      "toValue" : 3409,
-      "changePct" : 4.8,
-      "status" : "stable",
-      "statusLabel" : "Stable"
+      "fromPeriodLabel" : "2023-Q1–2023-Q4",
+      "toPeriodLabel" : "2025-Q1–2025-Q4",
+      "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q1–2025-Q4",
+      "fromValue" : 2916,
+      "toValue" : 3472,
+      "changePct" : 19.1,
+      "status" : "rising",
+      "statusLabel" : "Rising"
     } ]
   },
   "sharedOfficialQuarterlyYMax" : 14000,
@@ -77,8 +97,8 @@
       "source" : "SCB",
       "unit" : "unfilled openings",
       "breaks" : [ {
-        "period" : "2024-Q2",
-        "label" : "SCB survey change (KV -> LOR)"
+        "label" : "SCB KV → LOR",
+        "period" : "2024-Q2"
       } ],
       "segments" : [ {
         "id" : "se_kv",
@@ -134,7 +154,8 @@
           "value" : 9000
         } ]
       } ],
-      "aboutChart" : "Statistics Sweden replaced the KV vacancy survey with LOR in 2024-Q2. The two surveys are shown as separate lines and never joined across the break."
+      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "aboutChart" : "Statistics Sweden replaced the KV vacancy survey with LOR in 2024-Q2. A dotted line marks the method break between the two surveys."
     },
     "weeklyAds" : {
       "title" : "Sweden — IT and Cyber-Physical job ads (JobTech, 4-week average)",
@@ -1317,7 +1338,38 @@
         "it4wMa" : 329.8,
         "cp4wMa" : 57.0
       } ],
+      "freshness" : "Latest: 2026-W40 · 2023–2026 archive",
       "aboutChart" : "Weekly counted IT and Cyber-Physical job ads in Sweden (2023–2026), smoothed with a 4-week rolling average. Reposts within 30 days are counted once."
+    },
+    "itShare" : {
+      "title" : "Is IT falling faster than the job market as a whole? (Sweden, annual)",
+      "source" : "JobTech historical archives",
+      "unit" : "% of all counted ads",
+      "latestPeriod" : "2026",
+      "latestSharePct" : 3.72,
+      "freshness" : "Latest: 2026 · from 2023–2026 backfill",
+      "aboutChart" : "Counted IT job ads divided by all counted job ads in Sweden per year. Reposts within 30 days are excluded from both.",
+      "points" : [ {
+        "period" : "2023",
+        "sharePct" : 4.26,
+        "itCounted" : 25524,
+        "allCounted" : 598907
+      }, {
+        "period" : "2024",
+        "sharePct" : 4.24,
+        "itCounted" : 20484,
+        "allCounted" : 482984
+      }, {
+        "period" : "2025",
+        "sharePct" : 4.12,
+        "itCounted" : 18867,
+        "allCounted" : 457860
+      }, {
+        "period" : "2026",
+        "sharePct" : 3.72,
+        "itCounted" : 12722,
+        "allCounted" : 342267
+      } ]
     }
   }, {
     "code" : "NO",
@@ -1377,6 +1429,7 @@
           "value" : 4100
         } ]
       } ],
+      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
       "aboutChart" : "Statistics Norway quarterly employer survey of vacant positions in information and communication companies (SIC2007 58–63)."
     },
     "monthlyAds" : {
@@ -1385,147 +1438,393 @@
       "unit" : "new vacancies / month",
       "points" : [ {
         "period" : "2023-01",
-        "value" : 1689
+        "value" : 1689,
+        "ma3m" : 1689
       }, {
         "period" : "2023-02",
-        "value" : 1293
+        "value" : 1293,
+        "ma3m" : 1491
       }, {
         "period" : "2023-03",
-        "value" : 887
+        "value" : 887,
+        "ma3m" : 1290
       }, {
         "period" : "2023-04",
-        "value" : 736
+        "value" : 736,
+        "ma3m" : 972
       }, {
         "period" : "2023-05",
-        "value" : 799
+        "value" : 799,
+        "ma3m" : 807
       }, {
         "period" : "2023-06",
-        "value" : 577
+        "value" : 577,
+        "ma3m" : 704
       }, {
         "period" : "2023-07",
-        "value" : 671
+        "value" : 671,
+        "ma3m" : 682
       }, {
         "period" : "2023-08",
-        "value" : 874
+        "value" : 874,
+        "ma3m" : 707
       }, {
         "period" : "2023-09",
-        "value" : 736
+        "value" : 736,
+        "ma3m" : 760
       }, {
         "period" : "2023-10",
-        "value" : 1004
+        "value" : 1004,
+        "ma3m" : 871
       }, {
         "period" : "2023-11",
-        "value" : 976
+        "value" : 976,
+        "ma3m" : 905
       }, {
         "period" : "2023-12",
-        "value" : 589
+        "value" : 589,
+        "ma3m" : 856
       }, {
         "period" : "2024-01",
-        "value" : 1839
+        "value" : 1839,
+        "ma3m" : 1135
       }, {
         "period" : "2024-02",
-        "value" : 1498
+        "value" : 1498,
+        "ma3m" : 1309
       }, {
         "period" : "2024-03",
-        "value" : 1257
+        "value" : 1257,
+        "ma3m" : 1531
       }, {
         "period" : "2024-04",
-        "value" : 1778
+        "value" : 1778,
+        "ma3m" : 1511
       }, {
         "period" : "2024-05",
-        "value" : 838
+        "value" : 838,
+        "ma3m" : 1291
       }, {
         "period" : "2024-06",
-        "value" : 862
+        "value" : 862,
+        "ma3m" : 1159
       }, {
         "period" : "2024-07",
-        "value" : 952
+        "value" : 952,
+        "ma3m" : 884
       }, {
         "period" : "2024-08",
-        "value" : 703
+        "value" : 703,
+        "ma3m" : 839
       }, {
         "period" : "2024-09",
-        "value" : 1167
+        "value" : 1167,
+        "ma3m" : 941
       }, {
         "period" : "2024-10",
-        "value" : 1251
+        "value" : 1251,
+        "ma3m" : 1040
       }, {
         "period" : "2024-11",
-        "value" : 735
+        "value" : 735,
+        "ma3m" : 1051
       }, {
         "period" : "2024-12",
-        "value" : 656
+        "value" : 656,
+        "ma3m" : 881
       }, {
         "period" : "2025-01",
-        "value" : 1360
+        "value" : 1360,
+        "ma3m" : 917
       }, {
         "period" : "2025-02",
-        "value" : 1075
+        "value" : 1075,
+        "ma3m" : 1030
       }, {
         "period" : "2025-03",
-        "value" : 1057
+        "value" : 1057,
+        "ma3m" : 1164
       }, {
         "period" : "2025-04",
-        "value" : 1676
+        "value" : 1676,
+        "ma3m" : 1269
       }, {
         "period" : "2025-05",
-        "value" : 1018
+        "value" : 1018,
+        "ma3m" : 1250
       }, {
         "period" : "2025-06",
-        "value" : 639
+        "value" : 639,
+        "ma3m" : 1111
       }, {
         "period" : "2025-07",
-        "value" : 1146
+        "value" : 1146,
+        "ma3m" : 934
       }, {
         "period" : "2025-08",
-        "value" : 722
+        "value" : 722,
+        "ma3m" : 836
       }, {
         "period" : "2025-09",
-        "value" : 1245
+        "value" : 1245,
+        "ma3m" : 1038
       }, {
         "period" : "2025-10",
-        "value" : 969
+        "value" : 969,
+        "ma3m" : 979
       }, {
         "period" : "2025-11",
-        "value" : 1000
+        "value" : 1000,
+        "ma3m" : 1071
       }, {
         "period" : "2025-12",
-        "value" : 748
+        "value" : 748,
+        "ma3m" : 906
       }, {
         "period" : "2026-01",
-        "value" : 1342
+        "value" : 1342,
+        "ma3m" : 1030
       }, {
         "period" : "2026-02",
-        "value" : 1022
+        "value" : 1022,
+        "ma3m" : 1037
       }, {
         "period" : "2026-03",
-        "value" : 1268
+        "value" : 1268,
+        "ma3m" : 1211
       }, {
         "period" : "2026-04",
-        "value" : 1344
+        "value" : 1344,
+        "ma3m" : 1211
       }, {
         "period" : "2026-05",
-        "value" : 1286
+        "value" : 1286,
+        "ma3m" : 1299
       }, {
         "period" : "2026-06",
-        "value" : 1000
+        "value" : 1000,
+        "ma3m" : 1210
       }, {
         "period" : "2026-07",
-        "value" : 812
+        "value" : 812,
+        "ma3m" : 1033
       }, {
         "period" : "2026-08",
-        "value" : 657
+        "value" : 657,
+        "ma3m" : 823
       }, {
         "period" : "2026-09",
-        "value" : 1365
+        "value" : 1365,
+        "ma3m" : 945
       }, {
         "period" : "2026-10",
-        "value" : 1171
+        "value" : 1171,
+        "ma3m" : 1064
       }, {
         "period" : "2026-11",
-        "value" : 1005
+        "value" : 1005,
+        "ma3m" : 1180
       } ],
-      "aboutChart" : "Monthly inflow of IT occupation vacancies (Ikt-yrker) published by NAV, including FINN.no listings."
+      "freshness" : "Latest: 2026-11 · next release around December 2026",
+      "aboutChart" : "Monthly inflow of IT occupation vacancies (Ikt-yrker) published by NAV, including FINN.no listings, shown with a 3-month moving average. Official statistics (SSB) measure vacancies in IT companies at a date; NAV counts new IT vacancies in all industries during the month."
+    },
+    "itShare" : {
+      "title" : "Is IT falling faster than the job market as a whole? (Norway, monthly)",
+      "source" : "NAV STIL040 (Ikt-yrker / I alt)",
+      "unit" : "% of all new vacancies",
+      "latestPeriod" : "2026-11",
+      "latestSharePct" : 3.14,
+      "freshness" : "Latest: 2026-11 · next release around December 2026",
+      "aboutChart" : "Monthly new IT vacancies (Ikt-yrker) divided by all new vacancies across all occupations in NAV STIL040, shown with a 3-month moving average.",
+      "points" : [ {
+        "period" : "2023-01",
+        "sharePct" : 2.73,
+        "ma3m" : 2.73
+      }, {
+        "period" : "2023-02",
+        "sharePct" : 2.6,
+        "ma3m" : 2.67
+      }, {
+        "period" : "2023-03",
+        "sharePct" : 2.0,
+        "ma3m" : 2.44
+      }, {
+        "period" : "2023-04",
+        "sharePct" : 2.09,
+        "ma3m" : 2.23
+      }, {
+        "period" : "2023-05",
+        "sharePct" : 1.74,
+        "ma3m" : 1.94
+      }, {
+        "period" : "2023-06",
+        "sharePct" : 1.67,
+        "ma3m" : 1.83
+      }, {
+        "period" : "2023-07",
+        "sharePct" : 2.49,
+        "ma3m" : 1.97
+      }, {
+        "period" : "2023-08",
+        "sharePct" : 2.45,
+        "ma3m" : 2.2
+      }, {
+        "period" : "2023-09",
+        "sharePct" : 2.16,
+        "ma3m" : 2.37
+      }, {
+        "period" : "2023-10",
+        "sharePct" : 2.53,
+        "ma3m" : 2.38
+      }, {
+        "period" : "2023-11",
+        "sharePct" : 2.81,
+        "ma3m" : 2.5
+      }, {
+        "period" : "2023-12",
+        "sharePct" : 2.32,
+        "ma3m" : 2.55
+      }, {
+        "period" : "2024-01",
+        "sharePct" : 2.91,
+        "ma3m" : 2.68
+      }, {
+        "period" : "2024-02",
+        "sharePct" : 2.75,
+        "ma3m" : 2.66
+      }, {
+        "period" : "2024-03",
+        "sharePct" : 3.38,
+        "ma3m" : 3.01
+      }, {
+        "period" : "2024-04",
+        "sharePct" : 2.77,
+        "ma3m" : 2.97
+      }, {
+        "period" : "2024-05",
+        "sharePct" : 2.22,
+        "ma3m" : 2.79
+      }, {
+        "period" : "2024-06",
+        "sharePct" : 2.35,
+        "ma3m" : 2.45
+      }, {
+        "period" : "2024-07",
+        "sharePct" : 3.03,
+        "ma3m" : 2.53
+      }, {
+        "period" : "2024-08",
+        "sharePct" : 2.3,
+        "ma3m" : 2.56
+      }, {
+        "period" : "2024-09",
+        "sharePct" : 2.99,
+        "ma3m" : 2.77
+      }, {
+        "period" : "2024-10",
+        "sharePct" : 2.99,
+        "ma3m" : 2.76
+      }, {
+        "period" : "2024-11",
+        "sharePct" : 2.36,
+        "ma3m" : 2.78
+      }, {
+        "period" : "2024-12",
+        "sharePct" : 2.73,
+        "ma3m" : 2.69
+      }, {
+        "period" : "2025-01",
+        "sharePct" : 2.32,
+        "ma3m" : 2.47
+      }, {
+        "period" : "2025-02",
+        "sharePct" : 2.09,
+        "ma3m" : 2.38
+      }, {
+        "period" : "2025-03",
+        "sharePct" : 2.37,
+        "ma3m" : 2.26
+      }, {
+        "period" : "2025-04",
+        "sharePct" : 2.9,
+        "ma3m" : 2.45
+      }, {
+        "period" : "2025-05",
+        "sharePct" : 2.47,
+        "ma3m" : 2.58
+      }, {
+        "period" : "2025-06",
+        "sharePct" : 1.99,
+        "ma3m" : 2.45
+      }, {
+        "period" : "2025-07",
+        "sharePct" : 3.1,
+        "ma3m" : 2.52
+      }, {
+        "period" : "2025-08",
+        "sharePct" : 2.32,
+        "ma3m" : 2.47
+      }, {
+        "period" : "2025-09",
+        "sharePct" : 2.88,
+        "ma3m" : 2.77
+      }, {
+        "period" : "2025-10",
+        "sharePct" : 3.1,
+        "ma3m" : 2.77
+      }, {
+        "period" : "2025-11",
+        "sharePct" : 2.98,
+        "ma3m" : 2.99
+      }, {
+        "period" : "2025-12",
+        "sharePct" : 3.14,
+        "ma3m" : 3.07
+      }, {
+        "period" : "2026-01",
+        "sharePct" : 2.36,
+        "ma3m" : 2.83
+      }, {
+        "period" : "2026-02",
+        "sharePct" : 2.05,
+        "ma3m" : 2.52
+      }, {
+        "period" : "2026-03",
+        "sharePct" : 2.33,
+        "ma3m" : 2.25
+      }, {
+        "period" : "2026-04",
+        "sharePct" : 2.58,
+        "ma3m" : 2.32
+      }, {
+        "period" : "2026-05",
+        "sharePct" : 2.62,
+        "ma3m" : 2.51
+      }, {
+        "period" : "2026-06",
+        "sharePct" : 2.24,
+        "ma3m" : 2.48
+      }, {
+        "period" : "2026-07",
+        "sharePct" : 3.2,
+        "ma3m" : 2.69
+      }, {
+        "period" : "2026-08",
+        "sharePct" : 2.15,
+        "ma3m" : 2.53
+      }, {
+        "period" : "2026-09",
+        "sharePct" : 3.06,
+        "ma3m" : 2.8
+      }, {
+        "period" : "2026-10",
+        "sharePct" : 3.42,
+        "ma3m" : 2.88
+      }, {
+        "period" : "2026-11",
+        "sharePct" : 3.14,
+        "ma3m" : 3.21
+      } ]
     }
   }, {
     "code" : "DK",
@@ -1535,8 +1834,8 @@
       "source" : "DST LSK15",
       "unit" : "vacancies",
       "breaks" : [ {
-        "period" : "2026-Q1",
-        "label" : "Classification change (DB07 -> DB25)"
+        "label" : "DST DB07 → DB25",
+        "period" : "2026-Q1"
       } ],
       "segments" : [ {
         "id" : "dk_pre",
@@ -1592,7 +1891,8 @@
           "value" : 2934
         } ]
       } ],
-      "aboutChart" : "Statistics Denmark switched industry classification from DB07 to DB25 in 2026-Q1. The two periods are shown separately and not joined across the break."
+      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "aboutChart" : "Statistics Denmark switched industry classification from DB07 to DB25 in 2026-Q1. A dotted line marks the classification break."
     }
   } ]
 }

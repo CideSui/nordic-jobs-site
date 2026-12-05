@@ -1,8 +1,10 @@
 {
+  "siteTitle" : "Tech Tide",
+  "siteSubtitle" : "Nordic IT Jobs",
   "officialSources" : [ {
     "name" : "SCB — Statistics Sweden (KV & LOR)",
     "country" : "Sweden",
-    "description" : "SCB measures unfilled job openings in Swedish information and communication companies (SNI J) on a reference date each quarter. In 2024-Q2 SCB replaced the legacy KV survey with LOR, creating a method break that is never spliced across."
+    "description" : "SCB measures unfilled job openings in Swedish information and communication companies (SNI J) on a reference date each quarter. In 2024-Q2 SCB replaced the legacy KV survey with LOR, creating a method break that is marked and connected with a dotted bridge."
   }, {
     "name" : "SSB — Statistics Norway (Table 08771)",
     "country" : "Norway",
@@ -10,7 +12,7 @@
   }, {
     "name" : "DST — Statistics Denmark (Table LSK15)",
     "country" : "Denmark",
-    "description" : "Statistics Denmark surveys vacant positions in Danish information and communication companies each quarter. In 2026-Q1 Denmark transitioned from DB07 to DB25 (Section K), so values before and after 2026-Q1 are plotted as separate series."
+    "description" : "Statistics Denmark surveys vacant positions in Danish information and communication companies each quarter. In 2026-Q1 Denmark transitioned from DB07 to DB25 (Section K), so values before and after 2026-Q1 are plotted as separate series connected by a dotted break bridge."
   }, {
     "name" : "NAV — Monthly Vacancy Statistics (STIL040, Ikt-yrker)",
     "country" : "Norway",
@@ -36,6 +38,6 @@
     "label" : "Planned JobTech Taxonomy Update (Dec 2026)",
     "description" : "UNVERIFIED: Planned December 2026 JobTech taxonomy update noted in Iteration 1; exact effective week and taxonomy version will be recorded when published."
   } ],
-  "limits" : [ "2023–2026 historical data and 2027+ live weekly data are never mixed on the same chart line.", "Denmark live weekly data is paused until Jobnet access is approved.", "Norway's live NAV feed is kept in the background only because it does not include FINN.no.", "LinkedIn postings and roles filled internally or via referrals are not observed in public ad counts." ],
+  "limits" : [ "This site tracks changes in job demand, but it does not measure their causes (such as AI, interest rates, or hiring cycles).", "2023–2026 historical data and 2027+ live weekly data are never mixed on the same chart line.", "Denmark live weekly data is paused until Jobnet access is approved.", "Norway's live NAV feed is kept in the background only because it does not include FINN.no.", "LinkedIn postings and roles filled internally or via referrals are not observed in public ad counts." ],
   "attributions" : [ "Arbetsförmedlingen JobTech — Historical & Stream APIs (CC0 1.0)", "Statistics Sweden (SCB) — KV & LOR (CC0 1.0)", "Statistics Norway (SSB) — Table 08771 (NLOD 2.0)", "NAV — Monthly Vacancy Statistics STIL040 (NLOD)", "Statistics Denmark (Danmarks Statistik) — LSK15" ]
 }
