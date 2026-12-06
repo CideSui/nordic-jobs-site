@@ -1,14 +1,16 @@
-// History 2023-2026 page renderer (C5 / C.1)
-function renderHistoryPage(history) {
-  renderWhatWeKnowNow('historyWhatWeKnow', history.whatWeKnowNow);
+// History 2023-2026 page renderer (Items 3, 4, 5, 6)
+function renderHistoryPage(history, copy) {
+  const titles = (copy && copy.chartTitles) || {};
+  const abouts = (copy && copy.aboutCharts) || {};
+  renderWhatWeKnowNow('historyWhatWeKnow', history.whatWeKnowNow, copy);
 
   const root = document.getElementById('historyCountries');
   if (!root) return;
   const countries = Array.isArray(history.countries) ? history.countries : [];
-  const sharedYMax = history.sharedOfficialQuarterlyYMax || null;
 
   root.innerHTML = countries.map(c => {
     const code = escapeHtml(c.code);
+    const off = c.officialQuarterly;
     const hasWeekly = Boolean(c.weeklyAds && Array.isArray(c.weeklyAds.points) && c.weeklyAds.points.length);
     const hasMonthly = Boolean(c.monthlyAds && Array.isArray(c.monthlyAds.points) && c.monthlyAds.points.length);
     const hasShare = Boolean(c.itShare && Array.isArray(c.itShare.points) && c.itShare.points.length);
@@ -19,50 +21,50 @@ function renderHistoryPage(history) {
         <div class="chart-stack">
           <article class="chart-panel">
             <div class="chart-head">
-              <h3>${escapeHtml(c.officialQuarterly.title)}</h3>
-              <span class="chart-unit">${escapeHtml(c.officialQuarterly.unit)}</span>
+              <h3>${escapeHtml(titles[off.copyKey] || off.copyKey)}</h3>
             </div>
+            ${renderHistoryMiniCardHtml(off.card, copy, 0)}
             <div class="chart-box">
               <canvas id="chart-official-${code}"></canvas>
             </div>
-            ${renderFreshnessLine(c.officialQuarterly.freshness)}
-            ${renderAboutDetails(c.officialQuarterly.aboutChart)}
+            ${renderFreshnessLine(off.freshness)}
+            ${renderAboutDetails(abouts[off.copyKey])}
           </article>
           ${hasWeekly ? `
           <article class="chart-panel">
             <div class="chart-head">
-              <h3>${escapeHtml(c.weeklyAds.title)}</h3>
-              <span class="chart-unit">${escapeHtml(c.weeklyAds.unit)}</span>
+              <h3>${escapeHtml(titles[c.weeklyAds.copyKey] || c.weeklyAds.copyKey)}</h3>
             </div>
+            ${renderHistoryMiniCardHtml(c.weeklyAds.card, copy, 0)}
             <div class="chart-box">
               <canvas id="chart-ads-weekly-${code}"></canvas>
             </div>
             ${renderFreshnessLine(c.weeklyAds.freshness)}
-            ${renderAboutDetails(c.weeklyAds.aboutChart)}
+            ${renderAboutDetails(abouts[c.weeklyAds.copyKey])}
           </article>` : ''}
           ${hasMonthly ? `
           <article class="chart-panel">
             <div class="chart-head">
-              <h3>${escapeHtml(c.monthlyAds.title)}</h3>
-              <span class="chart-unit">${escapeHtml(c.monthlyAds.unit)}</span>
+              <h3>${escapeHtml(titles[c.monthlyAds.copyKey] || c.monthlyAds.copyKey)}</h3>
             </div>
+            ${renderHistoryMiniCardHtml(c.monthlyAds.card, copy, 0)}
             <div class="chart-box">
               <canvas id="chart-ads-monthly-${code}"></canvas>
             </div>
             ${renderFreshnessLine(c.monthlyAds.freshness)}
-            ${renderAboutDetails(c.monthlyAds.aboutChart)}
+            ${renderAboutDetails(abouts[c.monthlyAds.copyKey])}
           </article>` : ''}
           ${hasShare ? `
           <article class="chart-panel">
             <div class="chart-head">
-              <h3>${escapeHtml(c.itShare.title)}</h3>
-              <span class="chart-unit">${escapeHtml(c.itShare.unit)}</span>
+              <h3>${escapeHtml(titles[c.itShare.copyKey] || 'Is IT falling faster than the job market as a whole?')}</h3>
             </div>
+            ${renderHistoryMiniCardHtml(c.itShare.card, copy, 1)}
             <div class="chart-box">
               <canvas id="chart-it-share-${code}"></canvas>
             </div>
             ${renderFreshnessLine(c.itShare.freshness)}
-            ${renderAboutDetails(c.itShare.aboutChart)}
+            ${renderAboutDetails(abouts[c.itShare.copyKey])}
           </article>` : ''}
         </div>
       </section>
@@ -70,7 +72,7 @@ function renderHistoryPage(history) {
   }).join('');
 
   countries.forEach(c => {
-    renderOfficialQuarterlyChart('chart-official-' + c.code, c.officialQuarterly, sharedYMax, c.code);
+    renderOfficialQuarterlyChart('chart-official-' + c.code, c.officialQuarterly, c.code);
     if (c.weeklyAds && Array.isArray(c.weeklyAds.points) && c.weeklyAds.points.length) {
       renderWeeklyHistoryChart(c.code, c.weeklyAds);
     }
@@ -90,35 +92,47 @@ function renderWeeklyHistoryChart(code, weeklyAds) {
   destroyChart(canvasId);
 
   const pts = weeklyAds.points || [];
-  const color = COUNTRY_COLORS[code] || INK_DARK;
+  const itVals = pts.map(p => p.it4wMa);
+  const cpVals = pts.map(p => p.cp4wMa);
+  const lastPt = pts[pts.length - 1];
+
   charts[canvasId] = new Chart(canvas.getContext('2d'), {
     type: 'line',
     data: {
       labels: pts.map(p => p.isoWeek),
       datasets: [
         {
-          label: 'IT overall (4-week average)',
-          data: pts.map(p => p.it4wMa),
-          borderColor: color,
-          backgroundColor: color,
-          borderWidth: 2.2,
-          pointRadius: 0,
+          label: 'IT overall',
+          data: itVals,
+          borderColor: COUNTRY_COLORS.SE,
+          backgroundColor: COUNTRY_COLORS.SE,
+          borderWidth: 2,
+          pointRadius: emphasizeLastPoint(itVals, 0),
           pointHoverRadius: 4,
           tension: 0.2
         },
         {
-          label: 'Cyber-Physical, part of IT (4-week average)',
-          data: pts.map(p => p.cp4wMa),
-          borderColor: ACCENT_TERRACOTTA,
-          backgroundColor: ACCENT_TERRACOTTA,
+          label: 'Cyber-Physical',
+          data: cpVals,
+          borderColor: COUNTRY_COLORS.SE_CP, // second shade of Sweden's blue
+          backgroundColor: COUNTRY_COLORS.SE_CP,
           borderWidth: 2,
-          pointRadius: 0,
+          pointRadius: emphasizeLastPoint(cpVals, 0),
           pointHoverRadius: 4,
           tension: 0.2
         }
       ]
     },
-    options: baseChartOptions({ unit: weeklyAds.unit })
+    options: baseChartOptions({
+      unit: weeklyAds.unit,
+      yMax: niceYMax(maxFromValues(itVals)),
+      showLegend: false,
+      endLabels: lastPt ? [
+        { datasetIndex: 0, text: `IT ${fmtNum(lastPt.it4wMa)}`, color: COUNTRY_COLORS.SE },
+        { datasetIndex: 1, text: `CP ${fmtNum(lastPt.cp4wMa)}`, color: COUNTRY_COLORS.SE_CP }
+      ] : [],
+      rightPad: 82
+    })
   });
 }
 
@@ -129,36 +143,47 @@ function renderMonthlyHistoryChart(code, monthlyAds) {
   destroyChart(canvasId);
 
   const pts = monthlyAds.points || [];
-  const color = COUNTRY_COLORS[code] || INK_DARK;
+  const rawVals = pts.map(p => p.value);
+  const maVals = pts.map(p => p.ma3m);
+  const lastPt = pts[pts.length - 1];
+
   charts[canvasId] = new Chart(canvas.getContext('2d'), {
     type: 'line',
     data: {
       labels: pts.map(p => p.period),
       datasets: [
         {
-          label: 'NAV Ikt-yrker (monthly)',
-          data: pts.map(p => p.value),
-          borderColor: color,
-          backgroundColor: color,
-          borderWidth: 1.8,
-          pointRadius: 2,
+          label: 'Monthly',
+          data: rawVals,
+          borderColor: COUNTRY_COLORS.NO_RAW, // lighter raw monthly line
+          backgroundColor: COUNTRY_COLORS.NO_RAW,
+          borderWidth: 1.6,
+          pointRadius: 0,
           pointHoverRadius: 4,
           tension: 0.15
         },
         {
-          label: '3-month moving average',
-          data: pts.map(p => p.ma3m),
-          borderColor: INK_DARK,
-          backgroundColor: INK_DARK,
-          borderWidth: 1.5,
-          borderDash: [4, 3],
-          pointRadius: 0,
-          pointHoverRadius: 3,
+          label: '3-month avg',
+          data: maVals,
+          borderColor: COUNTRY_COLORS.NO_MA, // thin solid darker shade of country colour
+          backgroundColor: COUNTRY_COLORS.NO_MA,
+          borderWidth: 2,
+          borderDash: [],
+          pointRadius: emphasizeLastPoint(maVals, 0),
+          pointHoverRadius: 4,
           tension: 0.2
         }
       ]
     },
-    options: baseChartOptions({ unit: monthlyAds.unit })
+    options: baseChartOptions({
+      unit: monthlyAds.unit,
+      yMax: niceYMax(maxFromValues(rawVals)),
+      showLegend: false,
+      endLabels: lastPt ? [
+        { datasetIndex: 1, text: `3m avg ${fmtNum(lastPt.ma3m)} · ${lastPt.period}`, color: COUNTRY_COLORS.NO_MA }
+      ] : [],
+      rightPad: 132
+    })
   });
 }
 
@@ -169,36 +194,36 @@ function renderItShareChart(code, itShare) {
   destroyChart(canvasId);
 
   const pts = itShare.points || [];
+  const vals = pts.map(p => p.sharePct);
   const color = COUNTRY_COLORS[code] || ACCENT_TERRACOTTA;
-  const datasets = [
-    {
-      label: 'IT share of all job ads (%)',
-      data: pts.map(p => p.sharePct),
-      borderColor: color,
-      backgroundColor: color,
-      borderWidth: 2.2,
-      pointRadius: pts.length <= 10 ? 4 : 1.5,
-      pointHoverRadius: 5,
-      tension: 0.15
-    }
-  ];
-  if (pts.some(p => p.ma3m !== undefined && p.ma3m !== null)) {
-    datasets.push({
-      label: '3-month moving average (%)',
-      data: pts.map(p => p.ma3m),
-      borderColor: INK_DARK,
-      backgroundColor: INK_DARK,
-      borderWidth: 1.5,
-      borderDash: [4, 3],
-      pointRadius: 0,
-      pointHoverRadius: 3,
-      tension: 0.2
-    });
-  }
+  const lastPt = pts[pts.length - 1];
 
   charts[canvasId] = new Chart(canvas.getContext('2d'), {
     type: 'line',
-    data: { labels: pts.map(p => p.period), datasets },
-    options: baseChartOptions({ unit: '%', valueDecimals: 1 })
+    data: {
+      labels: pts.map(p => p.period),
+      datasets: [
+        {
+          label: 'IT share',
+          data: vals,
+          borderColor: color,
+          backgroundColor: color,
+          borderWidth: 2,
+          pointRadius: emphasizeLastPoint(vals, 2.5),
+          pointHoverRadius: 5,
+          tension: 0.15
+        }
+      ]
+    },
+    options: baseChartOptions({
+      unit: itShare.unit,
+      yMax: niceYMax(maxFromValues(vals)),
+      valueDecimals: 1,
+      showLegend: false,
+      endLabels: lastPt ? [
+        { datasetIndex: 0, text: `${fmtNum(lastPt.sharePct, 1)}% · ${lastPt.period}`, color }
+      ] : [],
+      rightPad: 108
+    })
   });
 }

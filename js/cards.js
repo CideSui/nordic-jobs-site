@@ -1,29 +1,47 @@
-// Renders seasonal-fair country comparison cards and 3-4 sentence summary (C4 / C.1)
-function renderCountryCardHtml(c) {
+// Shared card renderers for Now main cards and History chart mini-cards (Items 2, 3, 4, 7)
+function renderCountryCardHtml(c, copy) {
   const code = escapeHtml(c.country || '');
+  const labels = (copy && copy.cardLabels) || {};
+
   if (!c.available) {
+    const naText = c.unavailableReason || labels.notAvailable || 'Not available for this window';
     return `
       <article class="stat-card country-${code}">
         <div class="card-top">
           <span class="card-country">${escapeHtml(c.name)}</span>
           <span class="status-pill unavailable">Unavailable</span>
         </div>
+        <div class="card-meta">${escapeHtml(naText)}</div>
         <div class="card-meta">${escapeHtml(c.source || '')}</div>
       </article>
     `;
   }
 
   const statusCls = escapeHtml(c.status || 'stable');
-  const arrow = statusArrow(c.status);
-  const badgeText = `${arrow} ${c.statusLabel}`.trim();
-  const methodNote = c.comparisonLabel ? ` (${c.comparisonLabel})` : '';
-  const jobAdsHtml = c.jobAds ? `
-    <div class="card-ads-line">
-      <strong>Job ads: ${escapeHtml(fmtSignedPct(c.jobAds.changePct))}</strong>
-      <span class="card-meta">${fmtNum(c.jobAds.fromValue)} → ${fmtNum(c.jobAds.toValue)} · ${escapeHtml(c.jobAds.source)}</span>
-      <span class="ads-agree">${escapeHtml(c.jobAds.agreementLabel)}</span>
-    </div>
-  ` : '';
+  const badgeText = `${statusArrow(c.status)} ${c.statusLabel}`.trim();
+
+  let secondLineHtml = '';
+  if (c.secondaryLine && c.secondaryLine.available) {
+    const s = c.secondaryLine;
+    const note = labels[s.noteKey] || s.note || '';
+    secondLineHtml = `
+      <div class="card-ads-line">
+        <strong>${escapeHtml(s.source)}: <span class="num">${escapeHtml(fmtSignedPct(s.changePct))}</span></strong>
+        <div class="card-meta"><span class="num">${fmtNum(s.fromValue)} → ${fmtNum(s.toValue)}</span> (${escapeHtml(s.periodLabel)})</div>
+        <span class="ads-agree">${escapeHtml(note)}</span>
+      </div>
+    `;
+  } else if (c.jobAds && c.jobAds.available) {
+    const a = c.jobAds;
+    const agreeText = a.agree ? (labels.adsAgree || a.agreementLabel) : (labels.adsDifferent || a.agreementLabel);
+    secondLineHtml = `
+      <div class="card-ads-line">
+        <strong>Job ads: <span class="num">${escapeHtml(fmtSignedPct(a.changePct))}</span></strong>
+        <div class="card-meta"><span class="num">${fmtNum(a.fromValue)} → ${fmtNum(a.toValue)}</span> · ${escapeHtml(a.source)}</div>
+        <span class="ads-agree">${escapeHtml(agreeText)}</span>
+      </div>
+    `;
+  }
 
   return `
     <article class="stat-card country-${code}">
@@ -32,22 +50,54 @@ function renderCountryCardHtml(c) {
         <span class="status-pill ${statusCls}">${escapeHtml(badgeText)}</span>
       </div>
       <div class="big-pct ${statusCls}">${escapeHtml(fmtSignedPct(c.changePct))}</div>
-      <div class="card-values">${fmtNum(c.fromValue)} → ${fmtNum(c.toValue)} ${escapeHtml(c.unit || '')}</div>
-      <div class="card-meta">${escapeHtml(c.periodLabel)}${escapeHtml(methodNote)} · ${escapeHtml(c.source)}</div>
-      ${jobAdsHtml}
+      <div class="card-values"><span class="num">${fmtNum(c.fromValue)} → ${fmtNum(c.toValue)}</span> ${escapeHtml(c.unit || '')}</div>
+      <div class="card-meta">${escapeHtml(c.periodLabel)} · ${escapeHtml(c.source)}</div>
+      ${secondLineHtml}
     </article>
   `;
 }
 
-function renderSummaryParagraphHtml(block) {
-  if (!block) return '';
-  const sentences = Array.isArray(block.summarySentences) && block.summarySentences.length
-    ? block.summarySentences.join(' ')
-    : (block.headline || '');
-  return `<p class="summary-prose">${escapeHtml(sentences)}</p>`;
+function renderHistoryMiniCardHtml(card, copy, decimals = 0) {
+  if (!card) return '';
+  const labels = (copy && copy.cardLabels) || {};
+  const latestStr = (card.latestValue !== null && card.latestValue !== undefined && card.latestPeriod)
+    ? `Latest: <span class="num">${fmtNum(card.latestValue, decimals)}</span> ${escapeHtml(card.unit || '')} (${escapeHtml(card.latestPeriod)})`
+    : '';
+
+  if (!card.available) {
+    const naText = card.unavailableReason || labels.notAvailable || 'Not available for this window';
+    return `
+      <div class="history-mini-card">
+        <div class="mini-card-left">
+          <span class="status-pill unavailable">Unavailable</span>
+          <span class="card-meta">${escapeHtml(naText)}</span>
+        </div>
+        <div class="card-meta">${latestStr}</div>
+      </div>
+    `;
+  }
+
+  const statusCls = escapeHtml(card.status || 'stable');
+  const badgeText = `${statusArrow(card.status)} ${card.statusLabel}`.trim();
+  return `
+    <div class="history-mini-card">
+      <div class="mini-card-left">
+        <span class="mini-pct ${statusCls}">${escapeHtml(fmtSignedPct(card.changePct))}</span>
+        <span class="status-pill ${statusCls}">${escapeHtml(badgeText)}</span>
+        <span class="card-meta"><span class="num">${fmtNum(card.fromValue, decimals)} → ${fmtNum(card.toValue, decimals)}</span></span>
+      </div>
+      <div class="card-meta">${latestStr}</div>
+    </div>
+  `;
 }
 
-function renderWhatWeKnowNow(containerId, block) {
+function renderManualHeadlineHtml(copy) {
+  const headline = copy && typeof copy.headline === 'string' ? copy.headline.trim() : '';
+  if (!headline) return '';
+  return `<p class="manual-headline">${escapeHtml(headline)}</p>`;
+}
+
+function renderWhatWeKnowNow(containerId, block, copy) {
   const container = document.getElementById(containerId);
   if (!container) return;
   if (!block || !Array.isArray(block.cards)) {
@@ -57,10 +107,11 @@ function renderWhatWeKnowNow(containerId, block) {
   }
 
   container.style.display = '';
-  const cardsHtml = block.cards.map(renderCountryCardHtml).join('');
+  const cardsHtml = block.cards.map(c => renderCountryCardHtml(c, copy)).join('');
   container.innerHTML = `
     <h2>What we know now</h2>
-    ${renderSummaryParagraphHtml(block)}
+    ${renderManualHeadlineHtml(copy)}
+    <p class="window-label">${escapeHtml(block.windowLabel || '')}</p>
     <div class="cards-grid">${cardsHtml}</div>
   `;
 }

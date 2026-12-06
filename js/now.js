@@ -1,56 +1,58 @@
-// Now page renderer (C6 / C.1)
-function renderNowPage(nowData) {
-  const banner = document.getElementById('nowNoticeBanner');
+// Now page renderer (Items 2, 4, 5, 7)
+function renderNowPage(nowData, copy) {
+  const nowCopy = (copy && copy.nowPage) || {};
+  const titles = (copy && copy.chartTitles) || {};
+  const abouts = (copy && copy.aboutCharts) || {};
+  const preNoteEl = document.getElementById('nowPreStartNote');
   const summarySection = document.getElementById('nowSummaryAndCountries');
   const liveContainer = document.getElementById('nowLiveContent');
 
-  if (!nowData.hasLive2027Data) {
-    banner.style.display = '';
-    banner.innerHTML = `
-      <strong>${escapeHtml(nowData.preStartMessage || 'Live weekly data starts 1 January 2027')}</strong>
-      <p>Until live 2027 weekly data arrives, the cards and charts below show the latest official records.</p>
-    `;
-  } else {
-    banner.style.display = 'none';
+  if (preNoteEl) {
+    if (!nowData.hasLive2027Data) {
+      preNoteEl.style.display = '';
+      preNoteEl.textContent = nowCopy.preStartNote || nowData.preStartMessage || 'Live weekly data starts 1 January 2027.';
+    } else {
+      preNoteEl.style.display = 'none';
+    }
   }
 
   if (nowData.showWhatWeKnowNow && nowData.whatWeKnowNow) {
     summarySection.style.display = '';
     const cards = Array.isArray(nowData.whatWeKnowNow.cards) ? nowData.whatWeKnowNow.cards : [];
     const chartsByCountry = nowData.officialCharts || {};
-    const sharedYMax = nowData.sharedOfficialQuarterlyYMax || null;
 
     const rowsHtml = cards.map(c => {
       const code = escapeHtml(c.country);
       const chart = chartsByCountry[c.country];
+      const title = chart ? (titles[chart.copyKey] || chart.copyKey) : '';
       return `
         <div class="country-row">
-          ${renderCountryCardHtml(c)}
+          ${renderCountryCardHtml(c, copy)}
           ${chart ? `
           <article class="chart-panel">
             <div class="chart-head">
-              <h3>${escapeHtml(chart.title)}</h3>
-              <span class="chart-unit">${escapeHtml(chart.unit)}</span>
+              <h3>${escapeHtml(title)}</h3>
             </div>
             <div class="chart-box">
               <canvas id="chart-now-official-${code}"></canvas>
             </div>
             ${renderFreshnessLine(chart.freshness)}
-            ${renderAboutDetails(chart.aboutChart)}
+            ${renderAboutDetails(abouts[chart.copyKey])}
           </article>` : ''}
         </div>
       `;
     }).join('');
 
     summarySection.innerHTML = `
-      ${renderSummaryParagraphHtml(nowData.whatWeKnowNow)}
+      ${renderManualHeadlineHtml(copy)}
+      <p class="window-label">${escapeHtml(nowData.whatWeKnowNow.windowLabel || '')}</p>
       ${rowsHtml}
     `;
 
     cards.forEach(c => {
       const chart = chartsByCountry[c.country];
       if (chart) {
-        renderOfficialQuarterlyChart('chart-now-official-' + c.country, chart, sharedYMax, c.country);
+        renderOfficialQuarterlyChart('chart-now-official-' + c.country, chart, c.country);
       }
     });
   } else {
@@ -59,7 +61,7 @@ function renderNowPage(nowData) {
   }
 
   if (!nowData.hasLive2027Data) {
-    liveContainer.innerHTML = renderDenmarkStatusPanel(nowData.denmark);
+    liveContainer.innerHTML = renderDenmarkStatusPanel(nowData.denmark, copy);
     return;
   }
 
@@ -79,7 +81,7 @@ function renderNowPage(nowData) {
           <span class="status-pill ${statusCls}">${escapeHtml(badgeText)}</span>
         </div>
         <div class="big-pct ${statusCls}">${escapeHtml(fmtSignedPct(c.changePct))}</div>
-        <div class="card-values">Active stock: ${fmtNum(c.latestActiveStock)} ads</div>
+        <div class="card-values">Active stock: <span class="num">${fmtNum(c.latestActiveStock)}</span> ads</div>
         <div class="card-meta">${escapeHtml(detail)}</div>
       </article>
     `;
@@ -93,7 +95,6 @@ function renderNowPage(nowData) {
         <article class="chart-panel">
           <div class="chart-head">
             <h3>New IT and Cyber-Physical job ads added per week</h3>
-            <span class="chart-unit">ads added / week</span>
           </div>
           <div class="chart-box"><canvas id="chart-now-se-added"></canvas></div>
           ${renderFreshnessLine(se.freshness)}
@@ -102,7 +103,6 @@ function renderNowPage(nowData) {
         <article class="chart-panel">
           <div class="chart-head">
             <h3>Active IT and Cyber-Physical job ads (weekly stock)</h3>
-            <span class="chart-unit">active ads</span>
           </div>
           <div class="chart-box"><canvas id="chart-now-se-stock"></canvas></div>
           ${renderFreshnessLine(se.freshness)}
@@ -110,23 +110,25 @@ function renderNowPage(nowData) {
         </article>
       </div>
     </section>
-    ${renderDenmarkStatusPanel(nowData.denmark)}
+    ${renderDenmarkStatusPanel(nowData.denmark, copy)}
   `;
 
   renderSwedenLiveCharts(se);
 }
 
-function renderDenmarkStatusPanel(dk) {
-  const msg = dk && dk.statusMessage ? dk.statusMessage : 'Waiting for data access';
+function renderDenmarkStatusPanel(dk, copy) {
+  const nowCopy = (copy && copy.nowPage) || {};
+  const title = nowCopy.denmarkWaitingTitle || 'Denmark (Jobnet)';
+  const msg = (dk && dk.statusMessage) || nowCopy.denmarkWaitingStatus || 'Waiting for data access';
+  const text = nowCopy.denmarkWaitingText || 'Live weekly collection for Denmark will appear here once Jobnet access is enabled.';
   return `
     <section class="country-section">
-      <h2>Denmark (live weekly feed)</h2>
       <div class="stat-card country-DK">
         <div class="card-top">
-          <span class="card-country">Denmark (Jobnet)</span>
+          <span class="card-country">${escapeHtml(title)}</span>
           <span class="status-pill unavailable">${escapeHtml(msg)}</span>
         </div>
-        <p class="card-meta" style="margin:0;">Live weekly collection for Denmark will appear here once Jobnet access is enabled.</p>
+        <p class="card-meta" style="margin:0;">${escapeHtml(text)}</p>
       </div>
     </section>
   `;
@@ -138,6 +140,11 @@ function renderSwedenLiveCharts(se) {
   const cpByWeek = new Map(cpWeekly.map(p => [p.isoWeek, p]));
   const labels = itWeekly.map(p => p.isoWeek);
 
+  const addedIt = itWeekly.map(p => p.added);
+  const addedCp = labels.map(w => (cpByWeek.has(w) ? cpByWeek.get(w).added : null));
+  const lastAddedIt = itWeekly.length ? itWeekly[itWeekly.length - 1].added : null;
+  const lastAddedCp = labels.length && cpByWeek.has(labels[labels.length - 1]) ? cpByWeek.get(labels[labels.length - 1]).added : null;
+
   const addedCanvas = document.getElementById('chart-now-se-added');
   if (addedCanvas) {
     destroyChart('chart-now-se-added');
@@ -147,28 +154,42 @@ function renderSwedenLiveCharts(se) {
         labels,
         datasets: [
           {
-            label: 'IT overall (added / week)',
-            data: itWeekly.map(p => p.added),
+            label: 'IT overall',
+            data: addedIt,
             borderColor: COUNTRY_COLORS.SE,
             backgroundColor: COUNTRY_COLORS.SE,
-            borderWidth: 2.2,
-            pointRadius: 2,
+            borderWidth: 2,
+            pointRadius: emphasizeLastPoint(addedIt, 2),
             tension: 0.15
           },
           {
-            label: 'Cyber-Physical, part of IT (added / week)',
-            data: labels.map(w => (cpByWeek.has(w) ? cpByWeek.get(w).added : null)),
-            borderColor: ACCENT_TERRACOTTA,
-            backgroundColor: ACCENT_TERRACOTTA,
+            label: 'Cyber-Physical',
+            data: addedCp,
+            borderColor: COUNTRY_COLORS.SE_CP,
+            backgroundColor: COUNTRY_COLORS.SE_CP,
             borderWidth: 2,
-            pointRadius: 2,
+            pointRadius: emphasizeLastPoint(addedCp, 2),
             tension: 0.15
           }
         ]
       },
-      options: baseChartOptions({ unit: 'ads / week' })
+      options: baseChartOptions({
+        unit: 'ads / week',
+        yMax: niceYMax(maxFromValues(addedIt)),
+        showLegend: false,
+        endLabels: lastAddedIt !== null ? [
+          { datasetIndex: 0, text: `IT ${fmtNum(lastAddedIt)}`, color: COUNTRY_COLORS.SE },
+          ...(lastAddedCp !== null ? [{ datasetIndex: 1, text: `CP ${fmtNum(lastAddedCp)}`, color: COUNTRY_COLORS.SE_CP }] : [])
+        ] : [],
+        rightPad: 82
+      })
     });
   }
+
+  const stockIt = itWeekly.map(p => p.activeStock);
+  const stockCp = labels.map(w => (cpByWeek.has(w) ? cpByWeek.get(w).activeStock : null));
+  const lastStockIt = itWeekly.length ? itWeekly[itWeekly.length - 1].activeStock : null;
+  const lastStockCp = labels.length && cpByWeek.has(labels[labels.length - 1]) ? cpByWeek.get(labels[labels.length - 1]).activeStock : null;
 
   const stockCanvas = document.getElementById('chart-now-se-stock');
   if (stockCanvas) {
@@ -179,26 +200,35 @@ function renderSwedenLiveCharts(se) {
         labels,
         datasets: [
           {
-            label: 'IT overall (active stock)',
-            data: itWeekly.map(p => p.activeStock),
+            label: 'IT overall',
+            data: stockIt,
             borderColor: COUNTRY_COLORS.SE,
             backgroundColor: COUNTRY_COLORS.SE,
-            borderWidth: 2.2,
-            pointRadius: 2,
+            borderWidth: 2,
+            pointRadius: emphasizeLastPoint(stockIt, 2),
             tension: 0.15
           },
           {
-            label: 'Cyber-Physical, part of IT (active stock)',
-            data: labels.map(w => (cpByWeek.has(w) ? cpByWeek.get(w).activeStock : null)),
-            borderColor: ACCENT_TERRACOTTA,
-            backgroundColor: ACCENT_TERRACOTTA,
+            label: 'Cyber-Physical',
+            data: stockCp,
+            borderColor: COUNTRY_COLORS.SE_CP,
+            backgroundColor: COUNTRY_COLORS.SE_CP,
             borderWidth: 2,
-            pointRadius: 2,
+            pointRadius: emphasizeLastPoint(stockCp, 2),
             tension: 0.15
           }
         ]
       },
-      options: baseChartOptions({ unit: 'active ads' })
+      options: baseChartOptions({
+        unit: 'active ads',
+        yMax: niceYMax(maxFromValues(stockIt)),
+        showLegend: false,
+        endLabels: lastStockIt !== null ? [
+          { datasetIndex: 0, text: `IT ${fmtNum(lastStockIt)}`, color: COUNTRY_COLORS.SE },
+          ...(lastStockCp !== null ? [{ datasetIndex: 1, text: `CP ${fmtNum(lastStockCp)}`, color: COUNTRY_COLORS.SE_CP }] : [])
+        ] : [],
+        rightPad: 82
+      })
     });
   }
 }

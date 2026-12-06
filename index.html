@@ -12,8 +12,8 @@
     <header class="site-header">
       <div class="header-inner">
         <nav class="top-nav" aria-label="Main navigation">
-          <button type="button" class="nav-btn active" data-page="now">Now</button>
-          <button type="button" class="nav-btn" data-page="history">History 2023–2026</button>
+          <button type="button" class="nav-btn active" data-page="now" id="navNowBtn">Now</button>
+          <button type="button" class="nav-btn" data-page="history" id="navHistoryBtn">History 2023–2026</button>
         </nav>
         <div class="site-brand">
           <a href="#now" class="brand-link" data-page="now" id="siteTitleLink">Tech Tide</a>
@@ -26,10 +26,10 @@
       <!-- PAGE 1: NOW -->
       <section class="page active" id="page-now">
         <div class="page-intro">
-          <h1>What we know now</h1>
+          <h1 id="nowHeading">What we know now</h1>
+          <p id="nowPreStartNote" class="prestart-note" style="display:none;"></p>
         </div>
 
-        <div id="nowNoticeBanner" class="notice-banner" style="display:none;"></div>
         <section id="nowSummaryAndCountries" class="section-block"></section>
         <section id="nowLiveContent" class="section-block"></section>
       </section>
@@ -37,10 +37,8 @@
       <!-- PAGE 2: HISTORY 2023-2026 -->
       <section class="page" id="page-history">
         <div class="page-intro">
-          <h1>History 2023–2026</h1>
-          <p class="page-lead">
-            Official quarterly vacancy surveys across Sweden, Norway, and Denmark alongside historical job-ad counts, shown per source without mixing time steps.
-          </p>
+          <h1 id="historyHeading">History 2023–2026</h1>
+          <p class="page-lead" id="historyLead"></p>
         </div>
 
         <section id="historyWhatWeKnow" class="section-block"></section>
@@ -50,10 +48,8 @@
       <!-- FOOTER VIEW: ABOUT THIS DATA -->
       <section class="page" id="page-about">
         <div class="page-intro">
-          <h1>About this data</h1>
-          <p class="page-lead">
-            What each official survey and job-ad series measures, where methods changed, and what is outside the data.
-          </p>
+          <h1 id="aboutHeading">About this data</h1>
+          <p class="page-lead" id="aboutLead"></p>
         </div>
         <div id="aboutContent" class="about-stack"></div>
       </section>
@@ -62,7 +58,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <span class="footer-meta" id="footerUpdated">Loading…</span>
-        <button type="button" class="footer-link" data-page="about">About this data</button>
+        <button type="button" class="footer-link" data-page="about" id="navAboutBtn">About this data</button>
       </div>
     </footer>
   </div>

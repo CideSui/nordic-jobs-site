@@ -1,0 +1,73 @@
+{
+  "siteTitle": "Tech Tide",
+  "siteSubtitle": "Nordic IT Jobs",
+  "headline": "",
+  "nav": {
+    "now": "Now",
+    "history": "History 2023–2026",
+    "about": "About this data"
+  },
+  "nowPage": {
+    "heading": "What we know now",
+    "preStartNote": "Live weekly data starts 1 January 2027.",
+    "denmarkWaitingTitle": "Denmark (Jobnet)",
+    "denmarkWaitingStatus": "Waiting for data access",
+    "denmarkWaitingText": "Live weekly collection for Denmark will appear here once Jobnet access is enabled."
+  },
+  "historyPage": {
+    "heading": "History 2023–2026",
+    "lead": "Official quarterly vacancy surveys across Sweden, Norway, and Denmark alongside historical job-ad counts, shown per source without mixing time steps."
+  },
+  "cardLabels": {
+    "notAvailable": "Not available for this window",
+    "seOfficialNote": "Official survey: only from 2024-Q2 (new survey)",
+    "adsAgree": "Job ads agree",
+    "adsDifferent": "Job ads show a different trend",
+    "last4wLabel": "Last 4 weeks vs previous 4 weeks"
+  },
+  "chartTitles": {
+    "seOfficial": "Sweden — Official IT vacancies (SCB, quarterly)",
+    "seWeeklyAds": "Sweden — IT and Cyber-Physical job ads (JobTech, 4-week average)",
+    "seItShare": "Is IT falling faster than the job market as a whole?",
+    "noOfficial": "Norway — Official IT vacancies (SSB, quarterly)",
+    "noMonthlyAds": "Norway — New IT job vacancies (NAV, monthly)",
+    "noItShare": "Is IT falling faster than the job market as a whole?",
+    "dkOfficial": "Denmark — Official IT vacancies (DST, quarterly)"
+  },
+  "aboutCharts": {
+    "seOfficial": "Statistics Sweden replaced the KV vacancy survey with LOR in 2024-Q2 and has not recalculated earlier years. A dotted line marks the method break between KV and LOR.",
+    "seWeeklyAds": "Weekly counted IT and Cyber-Physical job ads in Sweden (2023–2026), smoothed with a 4-week moving average. Reposts within 30 days are counted once.",
+    "seItShare": "Counted IT job ads divided by all counted job ads in Sweden. Reposts within 30 days are excluded from both.",
+    "noOfficial": "Statistics Norway quarterly employer survey of vacant positions in information and communication companies (SIC2007 58–63).",
+    "noMonthlyAds": "Monthly inflow of IT occupation vacancies (Ikt-yrker) published by NAV, including FINN.no listings, shown with a 3-month moving average.",
+    "noItShare": "Quarterly share of new IT vacancies (Ikt-yrker) out of all new vacancies across all occupations in NAV STIL040.",
+    "dkOfficial": "Quarterly job vacancies in IT and telecom (DB25 Section K) from Statistics Denmark (LSK14). Statistics Denmark recalculated earlier years to DB25, so the line is continuous."
+  },
+  "aboutPage": {
+    "heading": "About this data",
+    "lead": "What each official survey and job-ad series measures, where methods changed, and what this site does not measure.",
+    "officialSources": [
+      {
+        "name": "SCB — Statistics Sweden (KV & LOR)",
+        "description": "SCB changed its survey in 2024-Q2 and has not recalculated earlier years. KV and LOR measure unfilled openings in Swedish IT and communication companies (SNI J) on a reference date each quarter."
+      },
+      {
+        "name": "DST — Statistics Denmark (LSK14, DB25)",
+        "description": "From 2026 a new industry list in which \"IT and telecom\" excludes publishing and broadcasting; Statistics Denmark recalculated earlier years, so the line is comparable."
+      },
+      {
+        "name": "SSB & NAV — Norway (Table 08771 & STIL040)",
+        "description": "NAV new vacancies and SSB open vacancies are different measures and can move differently (official example: 2024→2025 NAV new vacancies -1.1% vs SSB average open vacancies -11.5%, NOU 2026:5)."
+      }
+    ],
+    "adCountingTitle": "How job ads are counted",
+    "adCountingSummary": "Job ads from Sweden (JobTech 2023–2026 archives and 2027+ JobStream) are classified from normalized job titles into IT overall and Cyber-Physical (embedded, firmware, hardware-near, PLC/SCADA, robotics) as a subset of IT. Reposts by the same employer with the same normalized title within 30 days are counted once; 2023–2026 and 2027+ layers are kept strictly separate.",
+    "limits": [
+      "The site shows changes in demand, not their causes (e.g. AI).",
+      "2023–2026 historical data and 2027+ live weekly data are never mixed on the same chart line.",
+      "Denmark live weekly data is paused until Jobnet access is approved.",
+      "Norway's live NAV feed is kept in the background only because it does not include FINN.no.",
+      "LinkedIn postings and roles filled internally or via referrals are not observed in public ad counts."
+    ]
+  }
+}

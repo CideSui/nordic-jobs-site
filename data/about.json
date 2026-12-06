@@ -1,43 +1,21 @@
 {
   "siteTitle" : "Tech Tide",
   "siteSubtitle" : "Nordic IT Jobs",
-  "officialSources" : [ {
-    "name" : "SCB — Statistics Sweden (KV & LOR)",
-    "country" : "Sweden",
-    "description" : "SCB measures unfilled job openings in Swedish information and communication companies (SNI J) on a reference date each quarter. In 2024-Q2 SCB replaced the legacy KV survey with LOR, creating a method break that is marked and connected with a dotted bridge."
-  }, {
-    "name" : "SSB — Statistics Norway (Table 08771)",
-    "country" : "Norway",
-    "description" : "SSB measures vacant positions in Norwegian information and communication companies (SIC2007 58–63) on a reference date each quarter. It reflects employer-reported openings within IT-sector companies rather than IT roles across all industries."
-  }, {
-    "name" : "DST — Statistics Denmark (Table LSK15)",
-    "country" : "Denmark",
-    "description" : "Statistics Denmark surveys vacant positions in Danish information and communication companies each quarter. In 2026-Q1 Denmark transitioned from DB07 to DB25 (Section K), so values before and after 2026-Q1 are plotted as separate series connected by a dotted break bridge."
-  }, {
-    "name" : "NAV — Monthly Vacancy Statistics (STIL040, Ikt-yrker)",
-    "country" : "Norway",
-    "description" : "NAV publishes monthly inflows of new job vacancies by occupation across all Norwegian industries, including listings from FINN.no. Because it counts new monthly ads across all industries rather than point-in-time openings in IT companies, its trend can differ from SSB."
-  } ],
-  "adCounting" : {
-    "title" : "How job ads are counted",
-    "summary" : "Job ads from Sweden (JobTech 2023–2026 archives and 2027+ JobStream) are classified from normalized job titles into IT overall and Cyber-Physical (embedded, firmware, hardware-near, PLC/SCADA, robotics) as a subset of IT. Reposts by the same employer with the same normalized title within 30 days are counted once; evergreen postings and 2023–2026 vs 2027+ layers are kept strictly separate."
-  },
   "breaks" : [ {
-    "country" : "DK",
-    "period" : "2026-Q1",
-    "label" : "DB07 → DB25 Break",
-    "description" : "In 2026-Q1, Statistics Denmark transitioned from DB07 to DB25 (IT & telecom is now Section K). Pre-2026 values were only back-converted via an allocation key (uncertainty noted by DST), so YoY across 2026-Q1 is marked not comparable until 2027-Q1."
-  }, {
     "country" : "SE",
     "period" : "2024-Q2",
     "label" : "SCB Survey Break (KV ended → LOR started)",
     "description" : "Statistics Sweden discontinued the KV vacancy survey after 2024-Q1 and launched LOR in 2024-Q2. KV and LOR are plotted separately and NEVER spliced. LOR vs LOR YoY is valid from 2025-Q2 onwards."
   }, {
     "country" : "SE",
+    "period" : "2024-Q2",
+    "label" : "SE Survey Break (KV → LOR)",
+    "description" : "Eurostat jvs_q_nace2 reflects Sweden's underlying jump from KV to LOR starting 2024-Q2 (SE NACE J rose from 6,977 in 2024-Q1 to 12,400 in 2024-Q2 due to survey redesign). YoY suppressed for 2024-Q2 through 2025-Q1."
+  }, {
+    "country" : "SE",
     "period" : "2026-W49",
     "label" : "Planned JobTech Taxonomy Update (Dec 2026)",
     "description" : "UNVERIFIED: Planned December 2026 JobTech taxonomy update noted in Iteration 1; exact effective week and taxonomy version will be recorded when published."
   } ],
-  "limits" : [ "This site tracks changes in job demand, but it does not measure their causes (such as AI, interest rates, or hiring cycles).", "2023–2026 historical data and 2027+ live weekly data are never mixed on the same chart line.", "Denmark live weekly data is paused until Jobnet access is approved.", "Norway's live NAV feed is kept in the background only because it does not include FINN.no.", "LinkedIn postings and roles filled internally or via referrals are not observed in public ad counts." ],
-  "attributions" : [ "Arbetsförmedlingen JobTech — Historical & Stream APIs (CC0 1.0)", "Statistics Sweden (SCB) — KV & LOR (CC0 1.0)", "Statistics Norway (SSB) — Table 08771 (NLOD 2.0)", "NAV — Monthly Vacancy Statistics STIL040 (NLOD)", "Statistics Denmark (Danmarks Statistik) — LSK15" ]
+  "attributions" : [ "Arbetsförmedlingen JobTech — Historical & Stream APIs (CC0 1.0)", "Statistics Sweden (SCB) — KV & LOR (CC0 1.0)", "Statistics Norway (SSB) — Table 08771 (NLOD 2.0)", "NAV — Monthly Vacancy Statistics STIL040 (NLOD)", "Statistics Denmark (Danmarks Statistik) — LSK14 (DB25)" ]
 }

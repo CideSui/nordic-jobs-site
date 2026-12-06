@@ -1,4 +1,4 @@
-// Navigation, hash routing (/#now, /#history, /#about), and dataset bootstrap
+// Navigation, hash routing (/#now, /#history, /#about), site_copy.json loader, and bootstrap
 function resolvePageFromHash() {
   const raw = (window.location.hash || '#now').replace(/^#/, '').trim().toLowerCase();
   return document.getElementById('page-' + raw) ? raw : 'now';
@@ -29,27 +29,56 @@ window.addEventListener('hashchange', () => {
   showPage(resolvePageFromHash(), false);
 });
 
+function applyCopyLabels(copy) {
+  if (!copy) return;
+  if (copy.siteTitle) {
+    const el = document.getElementById('siteTitleLink');
+    if (el) el.textContent = copy.siteTitle;
+  }
+  if (copy.siteSubtitle) {
+    const el = document.getElementById('siteSubtitleText');
+    if (el) el.textContent = copy.siteSubtitle;
+  }
+  if (copy.nav) {
+    const nowBtn = document.getElementById('navNowBtn');
+    const histBtn = document.getElementById('navHistoryBtn');
+    const aboutBtn = document.getElementById('navAboutBtn');
+    if (nowBtn && copy.nav.now) nowBtn.textContent = copy.nav.now;
+    if (histBtn && copy.nav.history) histBtn.textContent = copy.nav.history;
+    if (aboutBtn && copy.nav.about) aboutBtn.textContent = copy.nav.about;
+  }
+  if (copy.nowPage && copy.nowPage.heading) {
+    const el = document.getElementById('nowHeading');
+    if (el) el.textContent = copy.nowPage.heading;
+  }
+  if (copy.historyPage) {
+    const h = document.getElementById('historyHeading');
+    const l = document.getElementById('historyLead');
+    if (h && copy.historyPage.heading) h.textContent = copy.historyPage.heading;
+    if (l && copy.historyPage.lead) l.textContent = copy.historyPage.lead;
+  }
+  if (copy.aboutPage) {
+    const h = document.getElementById('aboutHeading');
+    const l = document.getElementById('aboutLead');
+    if (h && copy.aboutPage.heading) h.textContent = copy.aboutPage.heading;
+    if (l && copy.aboutPage.lead) l.textContent = copy.aboutPage.lead;
+  }
+}
+
 async function bootstrap() {
   showPage(resolvePageFromHash(), false);
 
-  const [nowData, historyData, aboutData] = await Promise.all([
+  const [copyData, nowData, historyData, aboutData] = await Promise.all([
+    fetch('./site_copy.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
     fetchDataset('now'),
     fetchDataset('history'),
     fetchDataset('about')
   ]);
 
-  if (nowData.siteTitle) {
-    const titleEl = document.getElementById('siteTitleLink');
-    if (titleEl) titleEl.textContent = nowData.siteTitle;
-  }
-  if (nowData.siteSubtitle) {
-    const subEl = document.getElementById('siteSubtitleText');
-    if (subEl) subEl.textContent = nowData.siteSubtitle;
-  }
-
-  renderNowPage(nowData);
-  renderHistoryPage(historyData);
-  renderAboutPage(aboutData);
+  applyCopyLabels(copyData);
+  renderNowPage(nowData, copyData);
+  renderHistoryPage(historyData, copyData);
+  renderAboutPage(aboutData, copyData);
 
   const footerUpdated = document.getElementById('footerUpdated');
   if (footerUpdated) {
