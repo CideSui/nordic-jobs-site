@@ -1,4 +1,4 @@
-// Now page renderer (Items 2, 4, 5, 7)
+// Now page renderer (Round C.3)
 function renderNowPage(nowData, copy) {
   const nowCopy = (copy && copy.nowPage) || {};
   const titles = (copy && copy.chartTitles) || {};
@@ -118,9 +118,9 @@ function renderNowPage(nowData, copy) {
 
 function renderDenmarkStatusPanel(dk, copy) {
   const nowCopy = (copy && copy.nowPage) || {};
-  const title = nowCopy.denmarkWaitingTitle || 'Denmark (Jobnet)';
+  const title = nowCopy.denmarkWaitingTitle || 'Denmark: live weekly data';
   const msg = (dk && dk.statusMessage) || nowCopy.denmarkWaitingStatus || 'Waiting for data access';
-  const text = nowCopy.denmarkWaitingText || 'Live weekly collection for Denmark will appear here once Jobnet access is enabled.';
+  const text = nowCopy.denmarkWaitingText || 'Weekly job-ad data for Denmark will appear here once access to Jobnet is approved.';
   return `
     <section class="country-section">
       <div class="stat-card country-DK">
@@ -155,6 +155,7 @@ function renderSwedenLiveCharts(se) {
         datasets: [
           {
             label: 'IT overall',
+            yAxisID: 'y',
             data: addedIt,
             borderColor: COUNTRY_COLORS.SE,
             backgroundColor: COUNTRY_COLORS.SE,
@@ -164,6 +165,7 @@ function renderSwedenLiveCharts(se) {
           },
           {
             label: 'Cyber-Physical',
+            yAxisID: 'y',
             data: addedCp,
             borderColor: COUNTRY_COLORS.SE_CP,
             backgroundColor: COUNTRY_COLORS.SE_CP,
@@ -175,13 +177,13 @@ function renderSwedenLiveCharts(se) {
       },
       options: baseChartOptions({
         unit: 'ads / week',
-        yMax: niceYMax(maxFromValues(addedIt)),
+        maxVal: maxFromValues(addedIt),
         showLegend: false,
         endLabels: lastAddedIt !== null ? [
           { datasetIndex: 0, text: `IT ${fmtNum(lastAddedIt)}`, color: COUNTRY_COLORS.SE },
           ...(lastAddedCp !== null ? [{ datasetIndex: 1, text: `CP ${fmtNum(lastAddedCp)}`, color: COUNTRY_COLORS.SE_CP }] : [])
         ] : [],
-        rightPad: 82
+        rightPad: 110
       })
     });
   }
@@ -201,6 +203,7 @@ function renderSwedenLiveCharts(se) {
         datasets: [
           {
             label: 'IT overall',
+            yAxisID: 'y',
             data: stockIt,
             borderColor: COUNTRY_COLORS.SE,
             backgroundColor: COUNTRY_COLORS.SE,
@@ -210,6 +213,7 @@ function renderSwedenLiveCharts(se) {
           },
           {
             label: 'Cyber-Physical',
+            yAxisID: 'y',
             data: stockCp,
             borderColor: COUNTRY_COLORS.SE_CP,
             backgroundColor: COUNTRY_COLORS.SE_CP,
@@ -221,13 +225,13 @@ function renderSwedenLiveCharts(se) {
       },
       options: baseChartOptions({
         unit: 'active ads',
-        yMax: niceYMax(maxFromValues(stockIt)),
+        maxVal: maxFromValues(stockIt),
         showLegend: false,
         endLabels: lastStockIt !== null ? [
           { datasetIndex: 0, text: `IT ${fmtNum(lastStockIt)}`, color: COUNTRY_COLORS.SE },
           ...(lastStockCp !== null ? [{ datasetIndex: 1, text: `CP ${fmtNum(lastStockCp)}`, color: COUNTRY_COLORS.SE_CP }] : [])
         ] : [],
-        rightPad: 82
+        rightPad: 110
       })
     });
   }

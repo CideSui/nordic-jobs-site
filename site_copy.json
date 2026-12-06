@@ -1,7 +1,7 @@
 {
   "siteTitle": "Tech Tide",
   "siteSubtitle": "Nordic IT Jobs",
-  "headline": "",
+  "headline": "Compared with 2023, IT hiring is down by about a third in Sweden and Norway, while Denmark is holding steady. Norway is the exception to watch: open IT vacancies are falling, but new IT vacancies are rising.",
   "nav": {
     "now": "Now",
     "history": "History 2023–2026",
@@ -10,64 +10,67 @@
   "nowPage": {
     "heading": "What we know now",
     "preStartNote": "Live weekly data starts 1 January 2027.",
-    "denmarkWaitingTitle": "Denmark (Jobnet)",
+    "denmarkWaitingTitle": "Denmark: live weekly data",
     "denmarkWaitingStatus": "Waiting for data access",
-    "denmarkWaitingText": "Live weekly collection for Denmark will appear here once Jobnet access is enabled."
+    "denmarkWaitingText": "Weekly job-ad data for Denmark will appear here once access to Jobnet is approved."
   },
   "historyPage": {
     "heading": "History 2023–2026",
-    "lead": "Official quarterly vacancy surveys across Sweden, Norway, and Denmark alongside historical job-ad counts, shown per source without mixing time steps."
+    "lead": "Every series from 2023 to 2026, one chart per source. Official surveys are quarterly; job-ad counts are weekly for Sweden and monthly for Norway."
   },
   "cardLabels": {
-    "notAvailable": "Not available for this window",
-    "seOfficialNote": "Official survey: only from 2024-Q2 (new survey)",
+    "notAvailable": "Not available for this period",
+    "seMainSource": "New IT job ads (JobTech)",
+    "seOfficialNote": "Official survey only from 2024-Q2 (new survey)",
     "adsAgree": "Job ads agree",
     "adsDifferent": "Job ads show a different trend",
     "last4wLabel": "Last 4 weeks vs previous 4 weeks"
   },
   "chartTitles": {
-    "seOfficial": "Sweden — Official IT vacancies (SCB, quarterly)",
-    "seWeeklyAds": "Sweden — IT and Cyber-Physical job ads (JobTech, 4-week average)",
-    "seItShare": "Is IT falling faster than the job market as a whole?",
-    "noOfficial": "Norway — Official IT vacancies (SSB, quarterly)",
-    "noMonthlyAds": "Norway — New IT job vacancies (NAV, monthly)",
-    "noItShare": "Is IT falling faster than the job market as a whole?",
-    "dkOfficial": "Denmark — Official IT vacancies (DST, quarterly)"
+    "seQuarterlyAds": "Sweden — new IT job ads per quarter",
+    "seOfficial": "Sweden — open IT vacancies (official survey, quarterly)",
+    "seWeeklyAds": "Sweden — new IT and Cyber-Physical job ads per week",
+    "seItShare": "Sweden — is IT falling faster than the job market as a whole?",
+    "noOfficial": "Norway — open IT vacancies (official survey, quarterly)",
+    "noMonthlyAds": "Norway — new IT vacancies per month",
+    "noItShare": "Norway — is IT falling faster than the job market as a whole?",
+    "dkOfficial": "Denmark — open IT vacancies (official survey, quarterly)"
   },
   "aboutCharts": {
-    "seOfficial": "Statistics Sweden replaced the KV vacancy survey with LOR in 2024-Q2 and has not recalculated earlier years. A dotted line marks the method break between KV and LOR.",
-    "seWeeklyAds": "Weekly counted IT and Cyber-Physical job ads in Sweden (2023–2026), smoothed with a 4-week moving average. Reposts within 30 days are counted once.",
-    "seItShare": "Counted IT job ads divided by all counted job ads in Sweden. Reposts within 30 days are excluded from both.",
-    "noOfficial": "Statistics Norway quarterly employer survey of vacant positions in information and communication companies (SIC2007 58–63).",
-    "noMonthlyAds": "Monthly inflow of IT occupation vacancies (Ikt-yrker) published by NAV, including FINN.no listings, shown with a 3-month moving average.",
-    "noItShare": "Quarterly share of new IT vacancies (Ikt-yrker) out of all new vacancies across all occupations in NAV STIL040.",
-    "dkOfficial": "Quarterly job vacancies in IT and telecom (DB25 Section K) from Statistics Denmark (LSK14). Statistics Denmark recalculated earlier years to DB25, so the line is continuous."
+    "seQuarterlyAds": "New IT job ads published in Sweden each quarter, from the Swedish Public Employment Service's open ad archive (JobTech). Ads are sorted into IT by job title. The same ad re-posted by the same employer within 30 days is counted once.",
+    "seOfficial": "Open vacancies in Swedish information and communication companies (IT, telecom and media), from Statistics Sweden's quarterly employer survey, rounded to the nearest hundred. In 2024-Q2 Statistics Sweden replaced the old survey with a new one and did not recalculate earlier years, so the two parts are joined only by a dotted line.",
+    "seWeeklyAds": "The same ads per week, smoothed over 4 weeks. Cyber-Physical is a part of IT: embedded, firmware, electronics, automation and PLC, and robotics roles. Dips around Christmas and in July are holiday seasons, not market changes.",
+    "seItShare": "IT job ads as a share of all job ads in Sweden, per quarter. If IT fell only because the whole job market fell, this line would stay flat.",
+    "noOfficial": "Open vacancies in Norwegian information and communication companies (IT, telecom and media), from Statistics Norway's quarterly survey. From the first quarter of 2027 Statistics Norway switches to a new industry list and has said it will recalculate earlier years.",
+    "noMonthlyAds": "New vacancies in IT occupations reported to NAV each month, including ads first posted on FINN.no. The darker line is a 3-month average. This counts new vacancies, while the official survey counts vacancies open on a given day, so the two can move differently.",
+    "noItShare": "New IT vacancies as a share of all new vacancies reported to NAV, per quarter. A rising line means IT is gaining weight in the job market, even if totals fall.",
+    "dkOfficial": "Open vacancies in Danish IT and telecom companies, from Statistics Denmark's quarterly survey. Since 2026 Denmark uses a new industry list that leaves out publishing and broadcasting; Statistics Denmark recalculated earlier years on the new list, so the line is comparable throughout."
   },
   "aboutPage": {
     "heading": "About this data",
-    "lead": "What each official survey and job-ad series measures, where methods changed, and what this site does not measure.",
+    "lead": "Where the numbers come from, what they measure, and what they cannot tell you.",
     "officialSources": [
       {
-        "name": "SCB — Statistics Sweden (KV & LOR)",
-        "description": "SCB changed its survey in 2024-Q2 and has not recalculated earlier years. KV and LOR measure unfilled openings in Swedish IT and communication companies (SNI J) on a reference date each quarter."
+        "name": "Sweden — Statistics Sweden (SCB)",
+        "description": "A quarterly survey of employers: how many jobs are open and waiting to be filled. \"IT\" here means information and communication companies, which includes telecom and media. The survey was replaced in 2024-Q2 and earlier years were not recalculated, so official figures are compared only from 2024-Q2."
       },
       {
-        "name": "DST — Statistics Denmark (LSK14, DB25)",
-        "description": "From 2026 a new industry list in which \"IT and telecom\" excludes publishing and broadcasting; Statistics Denmark recalculated earlier years, so the line is comparable."
+        "name": "Norway — Statistics Norway (SSB) and NAV",
+        "description": "SSB counts vacancies open in information and communication companies on a given day each quarter. NAV counts new vacancies in IT occupations in all industries each month, including FINN.no ads. They measure different things and can move differently: from 2024 to 2025, NAV's new vacancies fell 1.1% while SSB's open vacancies fell 11.5% (NOU 2026:5)."
       },
       {
-        "name": "SSB & NAV — Norway (Table 08771 & STIL040)",
-        "description": "NAV new vacancies and SSB open vacancies are different measures and can move differently (official example: 2024→2025 NAV new vacancies -1.1% vs SSB average open vacancies -11.5%, NOU 2026:5)."
+        "name": "Denmark — Statistics Denmark (DST)",
+        "description": "A quarterly survey of open vacancies in IT and telecom companies. Since 2026 Denmark uses a new industry list that excludes publishing and broadcasting; earlier years were recalculated on the new list, so the series is comparable."
       }
     ],
     "adCountingTitle": "How job ads are counted",
-    "adCountingSummary": "Job ads from Sweden (JobTech 2023–2026 archives and 2027+ JobStream) are classified from normalized job titles into IT overall and Cyber-Physical (embedded, firmware, hardware-near, PLC/SCADA, robotics) as a subset of IT. Reposts by the same employer with the same normalized title within 30 days are counted once; 2023–2026 and 2027+ layers are kept strictly separate.",
+    "adCountingSummary": "Swedish job ads come from the Swedish Public Employment Service's open archive (JobTech). Each ad is sorted into IT, and into Cyber-Physical as a part of IT, by its job title. The same ad re-posted by the same employer within 30 days is counted once. The 2023–2026 archive and the live data from 2027 are never joined into one line.",
     "limits": [
-      "The site shows changes in demand, not their causes (e.g. AI).",
-      "2023–2026 historical data and 2027+ live weekly data are never mixed on the same chart line.",
-      "Denmark live weekly data is paused until Jobnet access is approved.",
-      "Norway's live NAV feed is kept in the background only because it does not include FINN.no.",
-      "LinkedIn postings and roles filled internally or via referrals are not observed in public ad counts."
+      "Compare changes between countries, not levels: each country defines \"IT\" a little differently.",
+      "The site shows how demand changes, not why. It does not measure the effect of AI or any other cause.",
+      "Live weekly data for Denmark is paused until access to Jobnet is approved.",
+      "Norway's weekly NAV feed is collected in the background but not shown, because it leaves out FINN.no ads.",
+      "Jobs filled without a public ad (internal moves, referrals, LinkedIn-only posts) are not counted."
     ]
   }
 }

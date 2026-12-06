@@ -1,4 +1,4 @@
-// Shared formatting, chart rules (Item 5), direct end labels, and break-line plugin
+// Shared formatting, chart rules (Round C.3), direct end labels, and break-line plugin
 const ACCENT_TERRACOTTA = '#D97757';
 const INK_DARK = '#141413';
 const INK_MUTED = '#5C5750';
@@ -80,24 +80,29 @@ function renderAboutDetails(text) {
   `;
 }
 
-// Compute next clean round ceiling ~10-20% above series maximum
-function niceYMax(maxVal) {
-  if (!maxVal || maxVal <= 0) return 100;
-  const target = maxVal * 1.15;
-  const mag = Math.pow(10, Math.floor(Math.log10(target)));
-  const norm = target / mag;
-  let step;
-  if (norm <= 1.2) step = 1.2;
-  else if (norm <= 1.5) step = 1.5;
-  else if (norm <= 2.0) step = 2.0;
-  else if (norm <= 2.5) step = 2.5;
-  else if (norm <= 3.0) step = 3.0;
-  else if (norm <= 4.0) step = 4.0;
-  else if (norm <= 5.0) step = 5.0;
-  else if (norm <= 6.0) step = 6.0;
-  else if (norm <= 8.0) step = 8.0;
-  else step = 10.0;
-  return step * mag;
+// Compute clean y-axis starting at 0 with 4 or 5 equal steps from {1, 2, 2.5, 5} * 10^n
+function computeNiceYAxis(maxVal) {
+  if (!maxVal || maxVal <= 0) return { min: 0, max: 100, step: 25 };
+  const minTop = maxVal * 1.08;
+  const mults = [1.0, 2.0, 2.5, 5.0];
+  let bestMax = Infinity;
+  let bestStep = 25;
+  const minExp = Math.floor(Math.log10(minTop)) - 2;
+  const maxExp = minExp + 3;
+  for (let exp = minExp; exp <= maxExp; exp++) {
+    const pow = Math.pow(10, exp);
+    for (const m of mults) {
+      const step = m * pow;
+      for (const k of [4, 5]) {
+        const top = k * step;
+        if (top + 1e-9 >= minTop && top < bestMax) {
+          bestMax = top;
+          bestStep = step;
+        }
+      }
+    }
+  }
+  return { min: 0, max: bestMax, step: bestStep };
 }
 
 function maxFromValues(arr) {
@@ -199,19 +204,23 @@ function emphasizeLastPoint(dataArr, baseRadius = 2) {
 
 function baseChartOptions({
   unit,
-  yMax = null,
+  yAxis = null,
+  maxVal = 0,
   breaks = [],
   valueDecimals = 0,
   showLegend = false,
   endLabels = [],
-  rightPad = 95
+  rightPad = 128
 }) {
   const isMobile = typeof window !== 'undefined' && window.innerWidth <= 500;
+  const axis = yAxis || computeNiceYAxis(maxVal);
+  const padRight = endLabels.length ? Math.max(rightPad, isMobile ? 108 : 136) : 12;
+
   return {
     responsive: true,
     maintainAspectRatio: false,
     layout: {
-      padding: { right: endLabels.length ? rightPad : 12, top: 8 }
+      padding: { right: padRight, top: 8 }
     },
     interaction: { mode: 'index', intersect: false },
     plugins: {
@@ -261,8 +270,8 @@ function baseChartOptions({
         }
       },
       y: {
-        beginAtZero: true,
-        max: yMax || undefined,
+        min: 0,
+        max: axis.max,
         grid: { color: RULE_LINE },
         title: {
           display: true,
@@ -271,8 +280,9 @@ function baseChartOptions({
           font: { family: '"Literata", Georgia, serif', size: 11 }
         },
         ticks: {
+          stepSize: axis.step,
+          autoSkip: false,
           color: INK_MUTED,
-          maxTicksLimit: 5,
           font: { family: '"DM Mono", monospace', size: 11 },
           callback: v => fmtNum(v, valueDecimals)
         }
@@ -309,6 +319,7 @@ function renderOfficialQuarterlyChart(canvasId, official, countryCode) {
     lastSeriesDatasetIndex = datasets.length;
     datasets.push({
       label: seg.label,
+      yAxisID: 'y',
       data: dataArr,
       borderColor: segColor,
       backgroundColor: segColor,
@@ -334,6 +345,7 @@ function renderOfficialQuarterlyChart(canvasId, official, countryCode) {
         const firstAfter = nextPts[0];
         datasets.push({
           label: '__bridge_' + idx,
+          yAxisID: 'y',
           data: labels.map(p => {
             if (p === lastBefore.period) return lastBefore.value;
             if (p === firstAfter.period) return firstAfter.value;
@@ -364,11 +376,12 @@ function renderOfficialQuarterlyChart(canvasId, official, countryCode) {
     data: { labels, datasets },
     options: baseChartOptions({
       unit: official.unit,
-      yMax: niceYMax(maxFromValues(allVals)),
+      yAxis: official.yAxis || null,
+      maxVal: maxFromValues(allVals),
       breaks: official.breaks || [],
       showLegend: false,
       endLabels,
-      rightPad: 118
+      rightPad: 132
     })
   });
 }

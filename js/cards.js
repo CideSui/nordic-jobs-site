@@ -1,10 +1,11 @@
-// Shared card renderers for Now main cards and History chart mini-cards (Items 2, 3, 4, 7)
+// Shared card renderers for Now main cards and History chart mini-cards (Round C.3)
 function renderCountryCardHtml(c, copy) {
   const code = escapeHtml(c.country || '');
   const labels = (copy && copy.cardLabels) || {};
+  const sourceText = (code === 'SE' && labels.seMainSource) ? labels.seMainSource : (c.source || '');
 
   if (!c.available) {
-    const naText = c.unavailableReason || labels.notAvailable || 'Not available for this window';
+    const naText = labels.notAvailable || c.unavailableReason || 'Not available for this period';
     return `
       <article class="stat-card country-${code}">
         <div class="card-top">
@@ -12,7 +13,7 @@ function renderCountryCardHtml(c, copy) {
           <span class="status-pill unavailable">Unavailable</span>
         </div>
         <div class="card-meta">${escapeHtml(naText)}</div>
-        <div class="card-meta">${escapeHtml(c.source || '')}</div>
+        <div class="card-meta">${escapeHtml(sourceText)}</div>
       </article>
     `;
   }
@@ -27,7 +28,7 @@ function renderCountryCardHtml(c, copy) {
     secondLineHtml = `
       <div class="card-ads-line">
         <strong>${escapeHtml(s.source)}: <span class="num">${escapeHtml(fmtSignedPct(s.changePct))}</span></strong>
-        <div class="card-meta"><span class="num">${fmtNum(s.fromValue)} → ${fmtNum(s.toValue)}</span> (${escapeHtml(s.periodLabel)})</div>
+        <div class="card-meta"><span class="num">${fmtNum(s.fromValue)} → ${fmtNum(s.toValue)}</span> ${escapeHtml(s.unit || '')}</div>
         <span class="ads-agree">${escapeHtml(note)}</span>
       </div>
     `;
@@ -36,13 +37,14 @@ function renderCountryCardHtml(c, copy) {
     const agreeText = a.agree ? (labels.adsAgree || a.agreementLabel) : (labels.adsDifferent || a.agreementLabel);
     secondLineHtml = `
       <div class="card-ads-line">
-        <strong>Job ads: <span class="num">${escapeHtml(fmtSignedPct(a.changePct))}</span></strong>
-        <div class="card-meta"><span class="num">${fmtNum(a.fromValue)} → ${fmtNum(a.toValue)}</span> · ${escapeHtml(a.source)}</div>
+        <strong>${escapeHtml(a.source)}: <span class="num">${escapeHtml(fmtSignedPct(a.changePct))}</span></strong>
+        <div class="card-meta"><span class="num">${fmtNum(a.fromValue)} → ${fmtNum(a.toValue)}</span> ${escapeHtml(a.unit || '')}</div>
         <span class="ads-agree">${escapeHtml(agreeText)}</span>
       </div>
     `;
   }
 
+  // Item 5: per-card period text removed; window is printed once above the cards.
   return `
     <article class="stat-card country-${code}">
       <div class="card-top">
@@ -51,7 +53,7 @@ function renderCountryCardHtml(c, copy) {
       </div>
       <div class="big-pct ${statusCls}">${escapeHtml(fmtSignedPct(c.changePct))}</div>
       <div class="card-values"><span class="num">${fmtNum(c.fromValue)} → ${fmtNum(c.toValue)}</span> ${escapeHtml(c.unit || '')}</div>
-      <div class="card-meta">${escapeHtml(c.periodLabel)} · ${escapeHtml(c.source)}</div>
+      <div class="card-meta">${escapeHtml(sourceText)}</div>
       ${secondLineHtml}
     </article>
   `;
@@ -65,7 +67,7 @@ function renderHistoryMiniCardHtml(card, copy, decimals = 0) {
     : '';
 
   if (!card.available) {
-    const naText = card.unavailableReason || labels.notAvailable || 'Not available for this window';
+    const naText = labels.notAvailable || card.unavailableReason || 'Not available for this period';
     return `
       <div class="history-mini-card">
         <div class="mini-card-left">
@@ -84,7 +86,7 @@ function renderHistoryMiniCardHtml(card, copy, decimals = 0) {
       <div class="mini-card-left">
         <span class="mini-pct ${statusCls}">${escapeHtml(fmtSignedPct(card.changePct))}</span>
         <span class="status-pill ${statusCls}">${escapeHtml(badgeText)}</span>
-        <span class="card-meta"><span class="num">${fmtNum(card.fromValue, decimals)} → ${fmtNum(card.toValue, decimals)}</span></span>
+        <span class="card-meta"><span class="num">${fmtNum(card.fromValue, decimals)} → ${fmtNum(card.toValue, decimals)}</span> ${escapeHtml(card.unit || '')}</span>
       </div>
       <div class="card-meta">${latestStr}</div>
     </div>

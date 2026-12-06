@@ -1,8 +1,8 @@
 {
   "siteTitle" : "Tech Tide",
   "siteSubtitle" : "Nordic IT Jobs",
-  "generatedAtUtc" : "2026-12-06T14:17:24.225418718Z",
-  "generatedAtCopenhagen" : "2026-12-06 15:17 CET",
+  "generatedAtUtc" : "2026-12-06T15:08:30.171589209Z",
+  "generatedAtCopenhagen" : "2026-12-06 16:08 CET",
   "whatWeKnowNow" : {
     "windowLabel" : "2023 average vs last 12 months (to 2026-Q3)",
     "commonEndQuarter" : "2026-Q3",
@@ -12,15 +12,15 @@
     "cards" : [ {
       "unit" : "ads / quarter",
       "latestPeriod" : "2026-Q3",
-      "latestValue" : 3758.0,
+      "latestValue" : 3759.0,
       "available" : true,
       "fromPeriod" : "2023-Q1",
       "toPeriod" : "2026-Q3",
       "fromPeriodLabel" : "2023-Q1–2023-Q4",
       "toPeriodLabel" : "2025-Q4–2026-Q3",
       "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-      "fromValue" : 6355.0,
-      "toValue" : 4378.0,
+      "fromValue" : 6358.0,
+      "toValue" : 4380.0,
       "changePct" : -31.1,
       "status" : "falling",
       "statusLabel" : "Falling",
@@ -65,7 +65,7 @@
       "name" : "Norway",
       "source" : "SSB (Table 08771)",
       "jobAds" : {
-        "unit" : "ads / quarter",
+        "unit" : "new vacancies / quarter",
         "latestPeriod" : "2026-Q3",
         "latestValue" : 2834.0,
         "available" : true,
@@ -79,7 +79,7 @@
         "changePct" : 18.3,
         "status" : "rising",
         "statusLabel" : "Rising",
-        "source" : "NAV Ikt-yrker monthly",
+        "source" : "NAV new IT vacancies",
         "agree" : false,
         "agreementLabel" : "Job ads show a different trend"
       }
@@ -111,8 +111,8 @@
       "source" : "SCB",
       "unit" : "unfilled openings",
       "breaks" : [ {
-        "label" : "SCB KV → LOR",
-        "period" : "2024-Q2"
+        "period" : "2024-Q2",
+        "label" : "SCB KV → LOR"
       } ],
       "segments" : [ {
         "id" : "se_kv",
@@ -169,6 +169,11 @@
         } ]
       } ],
       "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "yAxis" : {
+        "max" : 20000.0,
+        "min" : 0,
+        "step" : 5000.0
+      },
       "card" : {
         "unit" : "unfilled openings",
         "latestPeriod" : "2026-Q3",
@@ -203,43 +208,43 @@
         "cp4wMa" : 76.3
       }, {
         "isoWeek" : "2023-W04",
-        "itAdded" : 594,
+        "itAdded" : 595,
         "cpAdded" : 79,
-        "it4wMa" : 568.5,
+        "it4wMa" : 568.8,
         "cp4wMa" : 77.0
       }, {
         "isoWeek" : "2023-W05",
         "itAdded" : 599,
         "cpAdded" : 85,
-        "it4wMa" : 603.3,
+        "it4wMa" : 603.5,
         "cp4wMa" : 85.5
       }, {
         "isoWeek" : "2023-W06",
         "itAdded" : 586,
         "cpAdded" : 72,
-        "it4wMa" : 596.8,
+        "it4wMa" : 597.0,
         "cp4wMa" : 82.5
       }, {
         "isoWeek" : "2023-W07",
         "itAdded" : 553,
         "cpAdded" : 78,
-        "it4wMa" : 583.0,
+        "it4wMa" : 583.3,
         "cp4wMa" : 78.5
       }, {
         "isoWeek" : "2023-W08",
-        "itAdded" : 438,
+        "itAdded" : 437,
         "cpAdded" : 63,
-        "it4wMa" : 544.0,
+        "it4wMa" : 543.8,
         "cp4wMa" : 74.5
       }, {
         "isoWeek" : "2023-W09",
         "itAdded" : 729,
         "cpAdded" : 109,
-        "it4wMa" : 576.5,
+        "it4wMa" : 576.3,
         "cp4wMa" : 80.5
       }, {
         "isoWeek" : "2023-W10",
-        "itAdded" : 574,
+        "itAdded" : 575,
         "cpAdded" : 78,
         "it4wMa" : 573.5,
         "cp4wMa" : 82.0
@@ -251,33 +256,33 @@
         "cp4wMa" : 79.5
       }, {
         "isoWeek" : "2023-W12",
-        "itAdded" : 596,
+        "itAdded" : 597,
         "cpAdded" : 91,
-        "it4wMa" : 631.0,
+        "it4wMa" : 631.5,
         "cp4wMa" : 86.5
       }, {
         "isoWeek" : "2023-W13",
-        "itAdded" : 573,
+        "itAdded" : 574,
         "cpAdded" : 76,
-        "it4wMa" : 592.0,
+        "it4wMa" : 592.8,
         "cp4wMa" : 78.3
       }, {
         "isoWeek" : "2023-W14",
         "itAdded" : 587,
         "cpAdded" : 86,
-        "it4wMa" : 595.3,
+        "it4wMa" : 595.8,
         "cp4wMa" : 80.3
       }, {
         "isoWeek" : "2023-W15",
         "itAdded" : 501,
         "cpAdded" : 63,
-        "it4wMa" : 564.3,
+        "it4wMa" : 564.8,
         "cp4wMa" : 79.0
       }, {
         "isoWeek" : "2023-W16",
         "itAdded" : 557,
         "cpAdded" : 79,
-        "it4wMa" : 554.5,
+        "it4wMa" : 554.8,
         "cp4wMa" : 76.0
       }, {
         "isoWeek" : "2023-W17",
@@ -287,27 +292,27 @@
         "cp4wMa" : 69.8
       }, {
         "isoWeek" : "2023-W18",
-        "itAdded" : 825,
+        "itAdded" : 826,
         "cpAdded" : 92,
-        "it4wMa" : 575.3,
+        "it4wMa" : 575.5,
         "cp4wMa" : 71.3
       }, {
         "isoWeek" : "2023-W19",
         "itAdded" : 631,
         "cpAdded" : 104,
-        "it4wMa" : 607.8,
+        "it4wMa" : 608.0,
         "cp4wMa" : 81.5
       }, {
         "isoWeek" : "2023-W20",
         "itAdded" : 500,
         "cpAdded" : 81,
-        "it4wMa" : 593.5,
+        "it4wMa" : 593.8,
         "cp4wMa" : 82.0
       }, {
         "isoWeek" : "2023-W21",
         "itAdded" : 514,
         "cpAdded" : 76,
-        "it4wMa" : 617.5,
+        "it4wMa" : 617.8,
         "cp4wMa" : 88.3
       }, {
         "isoWeek" : "2023-W22",
@@ -353,27 +358,27 @@
         "cp4wMa" : 79.3
       }, {
         "isoWeek" : "2023-W29",
-        "itAdded" : 185,
+        "itAdded" : 186,
         "cpAdded" : 29,
-        "it4wMa" : 402.8,
+        "it4wMa" : 403.0,
         "cp4wMa" : 71.3
       }, {
         "isoWeek" : "2023-W30",
         "itAdded" : 180,
         "cpAdded" : 31,
-        "it4wMa" : 317.5,
+        "it4wMa" : 317.8,
         "cp4wMa" : 56.8
       }, {
         "isoWeek" : "2023-W31",
         "itAdded" : 212,
         "cpAdded" : 19,
-        "it4wMa" : 225.0,
+        "it4wMa" : 225.3,
         "cp4wMa" : 36.5
       }, {
         "isoWeek" : "2023-W32",
         "itAdded" : 415,
         "cpAdded" : 74,
-        "it4wMa" : 248.0,
+        "it4wMa" : 248.3,
         "cp4wMa" : 38.3
       }, {
         "isoWeek" : "2023-W33",
@@ -437,63 +442,63 @@
         "cp4wMa" : 74.0
       }, {
         "isoWeek" : "2023-W43",
-        "itAdded" : 455,
+        "itAdded" : 456,
         "cpAdded" : 75,
-        "it4wMa" : 472.8,
+        "it4wMa" : 473.0,
         "cp4wMa" : 78.8
       }, {
         "isoWeek" : "2023-W44",
-        "itAdded" : 472,
+        "itAdded" : 474,
         "cpAdded" : 71,
-        "it4wMa" : 454.3,
+        "it4wMa" : 455.0,
         "cp4wMa" : 76.5
       }, {
         "isoWeek" : "2023-W45",
         "itAdded" : 414,
         "cpAdded" : 52,
-        "it4wMa" : 451.0,
+        "it4wMa" : 451.8,
         "cp4wMa" : 71.5
       }, {
         "isoWeek" : "2023-W46",
         "itAdded" : 492,
         "cpAdded" : 79,
-        "it4wMa" : 458.3,
+        "it4wMa" : 459.0,
         "cp4wMa" : 69.3
       }, {
         "isoWeek" : "2023-W47",
-        "itAdded" : 455,
+        "itAdded" : 456,
         "cpAdded" : 70,
-        "it4wMa" : 458.3,
+        "it4wMa" : 459.0,
         "cp4wMa" : 68.0
       }, {
         "isoWeek" : "2023-W48",
         "itAdded" : 536,
         "cpAdded" : 80,
-        "it4wMa" : 474.3,
+        "it4wMa" : 474.5,
         "cp4wMa" : 70.3
       }, {
         "isoWeek" : "2023-W49",
-        "itAdded" : 421,
+        "itAdded" : 422,
         "cpAdded" : 61,
-        "it4wMa" : 476.0,
+        "it4wMa" : 476.5,
         "cp4wMa" : 72.5
       }, {
         "isoWeek" : "2023-W50",
         "itAdded" : 364,
         "cpAdded" : 58,
-        "it4wMa" : 444.0,
+        "it4wMa" : 444.5,
         "cp4wMa" : 67.3
       }, {
         "isoWeek" : "2023-W51",
         "itAdded" : 703,
         "cpAdded" : 156,
-        "it4wMa" : 506.0,
+        "it4wMa" : 506.3,
         "cp4wMa" : 88.8
       }, {
         "isoWeek" : "2023-W52",
         "itAdded" : 144,
         "cpAdded" : 24,
-        "it4wMa" : 408.0,
+        "it4wMa" : 408.3,
         "cp4wMa" : 74.8
       }, {
         "isoWeek" : "2024-W01",
@@ -515,27 +520,27 @@
         "cp4wMa" : 48.5
       }, {
         "isoWeek" : "2024-W04",
-        "itAdded" : 490,
+        "itAdded" : 491,
         "cpAdded" : 88,
-        "it4wMa" : 398.0,
+        "it4wMa" : 398.3,
         "cp4wMa" : 64.5
       }, {
         "isoWeek" : "2024-W05",
         "itAdded" : 421,
         "cpAdded" : 69,
-        "it4wMa" : 448.8,
+        "it4wMa" : 449.0,
         "cp4wMa" : 75.8
       }, {
         "isoWeek" : "2024-W06",
         "itAdded" : 448,
         "cpAdded" : 68,
-        "it4wMa" : 460.0,
+        "it4wMa" : 460.3,
         "cp4wMa" : 76.3
       }, {
         "isoWeek" : "2024-W07",
         "itAdded" : 398,
         "cpAdded" : 57,
-        "it4wMa" : 439.3,
+        "it4wMa" : 439.5,
         "cp4wMa" : 70.5
       }, {
         "isoWeek" : "2024-W08",
@@ -545,27 +550,27 @@
         "cp4wMa" : 66.3
       }, {
         "isoWeek" : "2024-W09",
-        "itAdded" : 420,
+        "itAdded" : 421,
         "cpAdded" : 78,
-        "it4wMa" : 429.3,
+        "it4wMa" : 429.5,
         "cp4wMa" : 68.5
       }, {
         "isoWeek" : "2024-W10",
         "itAdded" : 421,
         "cpAdded" : 75,
-        "it4wMa" : 422.5,
+        "it4wMa" : 422.8,
         "cp4wMa" : 70.3
       }, {
         "isoWeek" : "2024-W11",
         "itAdded" : 492,
         "cpAdded" : 64,
-        "it4wMa" : 446.0,
+        "it4wMa" : 446.3,
         "cp4wMa" : 72.0
       }, {
         "isoWeek" : "2024-W12",
         "itAdded" : 397,
         "cpAdded" : 73,
-        "it4wMa" : 432.5,
+        "it4wMa" : 432.8,
         "cp4wMa" : 72.5
       }, {
         "isoWeek" : "2024-W13",
@@ -575,39 +580,39 @@
         "cp4wMa" : 65.8
       }, {
         "isoWeek" : "2024-W14",
-        "itAdded" : 397,
+        "itAdded" : 398,
         "cpAdded" : 70,
-        "it4wMa" : 416.3,
+        "it4wMa" : 416.5,
         "cp4wMa" : 64.5
       }, {
         "isoWeek" : "2024-W15",
-        "itAdded" : 440,
+        "itAdded" : 441,
         "cpAdded" : 72,
-        "it4wMa" : 403.3,
+        "it4wMa" : 403.8,
         "cp4wMa" : 66.5
       }, {
         "isoWeek" : "2024-W16",
-        "itAdded" : 416,
+        "itAdded" : 417,
         "cpAdded" : 61,
-        "it4wMa" : 408.0,
+        "it4wMa" : 408.8,
         "cp4wMa" : 63.5
       }, {
         "isoWeek" : "2024-W17",
         "itAdded" : 431,
         "cpAdded" : 44,
-        "it4wMa" : 421.0,
+        "it4wMa" : 421.8,
         "cp4wMa" : 61.8
       }, {
         "isoWeek" : "2024-W18",
         "itAdded" : 319,
         "cpAdded" : 48,
-        "it4wMa" : 401.5,
+        "it4wMa" : 402.0,
         "cp4wMa" : 56.3
       }, {
         "isoWeek" : "2024-W19",
         "itAdded" : 379,
         "cpAdded" : 75,
-        "it4wMa" : 386.3,
+        "it4wMa" : 386.5,
         "cp4wMa" : 57.0
       }, {
         "isoWeek" : "2024-W20",
@@ -629,27 +634,27 @@
         "cp4wMa" : 65.3
       }, {
         "isoWeek" : "2024-W23",
-        "itAdded" : 337,
+        "itAdded" : 338,
         "cpAdded" : 59,
-        "it4wMa" : 369.8,
+        "it4wMa" : 370.0,
         "cp4wMa" : 61.3
       }, {
         "isoWeek" : "2024-W24",
         "itAdded" : 385,
         "cpAdded" : 66,
-        "it4wMa" : 382.0,
+        "it4wMa" : 382.3,
         "cp4wMa" : 61.3
       }, {
         "isoWeek" : "2024-W25",
         "itAdded" : 335,
         "cpAdded" : 58,
-        "it4wMa" : 371.0,
+        "it4wMa" : 371.3,
         "cp4wMa" : 60.3
       }, {
         "isoWeek" : "2024-W26",
         "itAdded" : 423,
         "cpAdded" : 66,
-        "it4wMa" : 370.0,
+        "it4wMa" : 370.3,
         "cp4wMa" : 62.3
       }, {
         "isoWeek" : "2024-W27",
@@ -659,27 +664,27 @@
         "cp4wMa" : 67.8
       }, {
         "isoWeek" : "2024-W28",
-        "itAdded" : 270,
+        "itAdded" : 272,
         "cpAdded" : 33,
-        "it4wMa" : 388.3,
+        "it4wMa" : 388.8,
         "cp4wMa" : 59.5
       }, {
         "isoWeek" : "2024-W29",
         "itAdded" : 174,
         "cpAdded" : 24,
-        "it4wMa" : 348.0,
+        "it4wMa" : 348.5,
         "cp4wMa" : 51.0
       }, {
         "isoWeek" : "2024-W30",
         "itAdded" : 142,
         "cpAdded" : 27,
-        "it4wMa" : 277.8,
+        "it4wMa" : 278.3,
         "cp4wMa" : 41.3
       }, {
         "isoWeek" : "2024-W31",
         "itAdded" : 138,
         "cpAdded" : 19,
-        "it4wMa" : 181.0,
+        "it4wMa" : 181.5,
         "cp4wMa" : 25.8
       }, {
         "isoWeek" : "2024-W32",
@@ -713,27 +718,27 @@
         "cp4wMa" : 59.8
       }, {
         "isoWeek" : "2024-W37",
-        "itAdded" : 417,
+        "itAdded" : 418,
         "cpAdded" : 58,
-        "it4wMa" : 415.3,
+        "it4wMa" : 415.5,
         "cp4wMa" : 61.3
       }, {
         "isoWeek" : "2024-W38",
         "itAdded" : 417,
         "cpAdded" : 74,
-        "it4wMa" : 412.8,
+        "it4wMa" : 413.0,
         "cp4wMa" : 63.8
       }, {
         "isoWeek" : "2024-W39",
         "itAdded" : 459,
         "cpAdded" : 72,
-        "it4wMa" : 430.8,
+        "it4wMa" : 431.0,
         "cp4wMa" : 65.8
       }, {
         "isoWeek" : "2024-W40",
         "itAdded" : 477,
         "cpAdded" : 93,
-        "it4wMa" : 442.5,
+        "it4wMa" : 442.8,
         "cp4wMa" : 74.3
       }, {
         "isoWeek" : "2024-W41",
@@ -761,75 +766,75 @@
         "cp4wMa" : 64.5
       }, {
         "isoWeek" : "2024-W45",
-        "itAdded" : 426,
+        "itAdded" : 427,
         "cpAdded" : 62,
-        "it4wMa" : 413.3,
+        "it4wMa" : 413.5,
         "cp4wMa" : 60.8
       }, {
         "isoWeek" : "2024-W46",
         "itAdded" : 453,
         "cpAdded" : 53,
-        "it4wMa" : 423.8,
+        "it4wMa" : 424.0,
         "cp4wMa" : 58.5
       }, {
         "isoWeek" : "2024-W47",
         "itAdded" : 445,
         "cpAdded" : 93,
-        "it4wMa" : 435.0,
+        "it4wMa" : 435.3,
         "cp4wMa" : 66.0
       }, {
         "isoWeek" : "2024-W48",
         "itAdded" : 420,
         "cpAdded" : 59,
-        "it4wMa" : 436.0,
+        "it4wMa" : 436.3,
         "cp4wMa" : 66.8
       }, {
         "isoWeek" : "2024-W49",
-        "itAdded" : 380,
+        "itAdded" : 381,
         "cpAdded" : 60,
-        "it4wMa" : 424.5,
+        "it4wMa" : 424.8,
         "cp4wMa" : 66.3
       }, {
         "isoWeek" : "2024-W50",
         "itAdded" : 411,
         "cpAdded" : 62,
-        "it4wMa" : 414.0,
+        "it4wMa" : 414.3,
         "cp4wMa" : 68.5
       }, {
         "isoWeek" : "2024-W51",
         "itAdded" : 716,
         "cpAdded" : 107,
-        "it4wMa" : 481.8,
+        "it4wMa" : 482.0,
         "cp4wMa" : 72.0
       }, {
         "isoWeek" : "2024-W52",
-        "itAdded" : 146,
+        "itAdded" : 147,
         "cpAdded" : 17,
-        "it4wMa" : 413.3,
+        "it4wMa" : 413.8,
         "cp4wMa" : 61.5
       }, {
         "isoWeek" : "2025-W01",
-        "itAdded" : 113,
+        "itAdded" : 114,
         "cpAdded" : 6,
-        "it4wMa" : 346.5,
+        "it4wMa" : 347.0,
         "cp4wMa" : 48.0
       }, {
         "isoWeek" : "2025-W02",
         "itAdded" : 371,
         "cpAdded" : 75,
-        "it4wMa" : 336.5,
+        "it4wMa" : 337.0,
         "cp4wMa" : 51.3
       }, {
         "isoWeek" : "2025-W03",
         "itAdded" : 427,
         "cpAdded" : 59,
-        "it4wMa" : 264.3,
+        "it4wMa" : 264.8,
         "cp4wMa" : 39.3
       }, {
         "isoWeek" : "2025-W04",
         "itAdded" : 509,
         "cpAdded" : 79,
-        "it4wMa" : 355.0,
+        "it4wMa" : 355.3,
         "cp4wMa" : 54.8
       }, {
         "isoWeek" : "2025-W05",
@@ -947,27 +952,27 @@
         "cp4wMa" : 59.3
       }, {
         "isoWeek" : "2025-W24",
-        "itAdded" : 315,
+        "itAdded" : 316,
         "cpAdded" : 60,
-        "it4wMa" : 357.0,
+        "it4wMa" : 357.3,
         "cp4wMa" : 56.3
       }, {
         "isoWeek" : "2025-W25",
         "itAdded" : 194,
         "cpAdded" : 30,
-        "it4wMa" : 297.0,
+        "it4wMa" : 297.3,
         "cp4wMa" : 45.3
       }, {
         "isoWeek" : "2025-W26",
         "itAdded" : 384,
         "cpAdded" : 70,
-        "it4wMa" : 303.8,
+        "it4wMa" : 304.0,
         "cp4wMa" : 49.0
       }, {
         "isoWeek" : "2025-W27",
         "itAdded" : 423,
         "cpAdded" : 75,
-        "it4wMa" : 329.0,
+        "it4wMa" : 329.3,
         "cp4wMa" : 58.8
       }, {
         "isoWeek" : "2025-W28",
@@ -1025,27 +1030,27 @@
         "cp4wMa" : 59.0
       }, {
         "isoWeek" : "2025-W37",
-        "itAdded" : 324,
+        "itAdded" : 326,
         "cpAdded" : 49,
-        "it4wMa" : 355.5,
+        "it4wMa" : 356.0,
         "cp4wMa" : 60.3
       }, {
         "isoWeek" : "2025-W38",
         "itAdded" : 436,
         "cpAdded" : 60,
-        "it4wMa" : 374.8,
+        "it4wMa" : 375.3,
         "cp4wMa" : 61.0
       }, {
         "isoWeek" : "2025-W39",
         "itAdded" : 409,
         "cpAdded" : 49,
-        "it4wMa" : 391.0,
+        "it4wMa" : 391.5,
         "cp4wMa" : 58.3
       }, {
         "isoWeek" : "2025-W40",
         "itAdded" : 448,
         "cpAdded" : 78,
-        "it4wMa" : 404.3,
+        "it4wMa" : 404.8,
         "cp4wMa" : 59.0
       }, {
         "isoWeek" : "2025-W41",
@@ -1055,27 +1060,27 @@
         "cp4wMa" : 61.5
       }, {
         "isoWeek" : "2025-W42",
-        "itAdded" : 415,
+        "itAdded" : 416,
         "cpAdded" : 65,
-        "it4wMa" : 422.0,
+        "it4wMa" : 422.3,
         "cp4wMa" : 62.8
       }, {
         "isoWeek" : "2025-W43",
         "itAdded" : 330,
         "cpAdded" : 46,
-        "it4wMa" : 402.3,
+        "it4wMa" : 402.5,
         "cp4wMa" : 62.0
       }, {
         "isoWeek" : "2025-W44",
         "itAdded" : 334,
         "cpAdded" : 46,
-        "it4wMa" : 373.8,
+        "it4wMa" : 374.0,
         "cp4wMa" : 54.0
       }, {
         "isoWeek" : "2025-W45",
         "itAdded" : 372,
         "cpAdded" : 66,
-        "it4wMa" : 362.8,
+        "it4wMa" : 363.0,
         "cp4wMa" : 55.8
       }, {
         "isoWeek" : "2025-W46",
@@ -1091,69 +1096,69 @@
         "cp4wMa" : 56.0
       }, {
         "isoWeek" : "2025-W48",
-        "itAdded" : 391,
+        "itAdded" : 392,
         "cpAdded" : 59,
-        "it4wMa" : 393.8,
+        "it4wMa" : 394.0,
         "cp4wMa" : 59.3
       }, {
         "isoWeek" : "2025-W49",
         "itAdded" : 340,
         "cpAdded" : 61,
-        "it4wMa" : 385.8,
+        "it4wMa" : 386.0,
         "cp4wMa" : 58.0
       }, {
         "isoWeek" : "2025-W50",
         "itAdded" : 392,
         "cpAdded" : 68,
-        "it4wMa" : 388.5,
+        "it4wMa" : 388.8,
         "cp4wMa" : 63.5
       }, {
         "isoWeek" : "2025-W51",
-        "itAdded" : 505,
+        "itAdded" : 506,
         "cpAdded" : 73,
-        "it4wMa" : 407.0,
+        "it4wMa" : 407.5,
         "cp4wMa" : 65.3
       }, {
         "isoWeek" : "2025-W52",
         "itAdded" : 185,
         "cpAdded" : 16,
-        "it4wMa" : 355.5,
+        "it4wMa" : 355.8,
         "cp4wMa" : 54.5
       }, {
         "isoWeek" : "2026-W01",
         "itAdded" : 94,
         "cpAdded" : 21,
-        "it4wMa" : 294.0,
+        "it4wMa" : 294.3,
         "cp4wMa" : 44.5
       }, {
         "isoWeek" : "2026-W02",
         "itAdded" : 220,
         "cpAdded" : 43,
-        "it4wMa" : 251.0,
+        "it4wMa" : 251.3,
         "cp4wMa" : 38.3
       }, {
         "isoWeek" : "2026-W03",
-        "itAdded" : 461,
+        "itAdded" : 462,
         "cpAdded" : 75,
-        "it4wMa" : 240.0,
+        "it4wMa" : 240.3,
         "cp4wMa" : 38.8
       }, {
         "isoWeek" : "2026-W04",
         "itAdded" : 352,
         "cpAdded" : 47,
-        "it4wMa" : 281.8,
+        "it4wMa" : 282.0,
         "cp4wMa" : 46.5
       }, {
         "isoWeek" : "2026-W05",
         "itAdded" : 253,
         "cpAdded" : 47,
-        "it4wMa" : 321.5,
+        "it4wMa" : 321.8,
         "cp4wMa" : 53.0
       }, {
         "isoWeek" : "2026-W06",
         "itAdded" : 416,
         "cpAdded" : 70,
-        "it4wMa" : 370.5,
+        "it4wMa" : 370.8,
         "cp4wMa" : 59.8
       }, {
         "isoWeek" : "2026-W07",
@@ -1163,69 +1168,69 @@
         "cp4wMa" : 58.5
       }, {
         "isoWeek" : "2026-W08",
-        "itAdded" : 440,
+        "itAdded" : 441,
         "cpAdded" : 75,
-        "it4wMa" : 390.5,
+        "it4wMa" : 390.8,
         "cp4wMa" : 65.5
       }, {
         "isoWeek" : "2026-W09",
         "itAdded" : 351,
         "cpAdded" : 54,
-        "it4wMa" : 415.0,
+        "it4wMa" : 415.3,
         "cp4wMa" : 67.3
       }, {
         "isoWeek" : "2026-W10",
         "itAdded" : 270,
         "cpAdded" : 53,
-        "it4wMa" : 378.5,
+        "it4wMa" : 378.8,
         "cp4wMa" : 63.0
       }, {
         "isoWeek" : "2026-W11",
-        "itAdded" : 496,
+        "itAdded" : 497,
         "cpAdded" : 71,
-        "it4wMa" : 389.3,
+        "it4wMa" : 389.8,
         "cp4wMa" : 63.3
       }, {
         "isoWeek" : "2026-W12",
-        "itAdded" : 470,
+        "itAdded" : 471,
         "cpAdded" : 77,
-        "it4wMa" : 396.8,
+        "it4wMa" : 397.3,
         "cp4wMa" : 63.8
       }, {
         "isoWeek" : "2026-W13",
         "itAdded" : 395,
         "cpAdded" : 58,
-        "it4wMa" : 407.8,
+        "it4wMa" : 408.3,
         "cp4wMa" : 64.8
       }, {
         "isoWeek" : "2026-W14",
         "itAdded" : 152,
         "cpAdded" : 19,
-        "it4wMa" : 378.3,
+        "it4wMa" : 378.8,
         "cp4wMa" : 56.3
       }, {
         "isoWeek" : "2026-W15",
-        "itAdded" : 259,
+        "itAdded" : 260,
         "cpAdded" : 42,
-        "it4wMa" : 319.0,
+        "it4wMa" : 319.5,
         "cp4wMa" : 49.0
       }, {
         "isoWeek" : "2026-W16",
         "itAdded" : 391,
         "cpAdded" : 52,
-        "it4wMa" : 299.3,
+        "it4wMa" : 299.5,
         "cp4wMa" : 42.8
       }, {
         "isoWeek" : "2026-W17",
         "itAdded" : 461,
         "cpAdded" : 44,
-        "it4wMa" : 315.8,
+        "it4wMa" : 316.0,
         "cp4wMa" : 39.3
       }, {
         "isoWeek" : "2026-W18",
         "itAdded" : 112,
         "cpAdded" : 11,
-        "it4wMa" : 305.8,
+        "it4wMa" : 306.0,
         "cp4wMa" : 37.3
       }, {
         "isoWeek" : "2026-W19",
@@ -1247,27 +1252,27 @@
         "cp4wMa" : 47.8
       }, {
         "isoWeek" : "2026-W22",
-        "itAdded" : 352,
+        "itAdded" : 353,
         "cpAdded" : 46,
-        "it4wMa" : 370.5,
+        "it4wMa" : 370.8,
         "cp4wMa" : 56.5
       }, {
         "isoWeek" : "2026-W23",
         "itAdded" : 345,
         "cpAdded" : 53,
-        "it4wMa" : 351.5,
+        "it4wMa" : 351.8,
         "cp4wMa" : 51.3
       }, {
         "isoWeek" : "2026-W24",
         "itAdded" : 352,
         "cpAdded" : 71,
-        "it4wMa" : 365.5,
+        "it4wMa" : 365.8,
         "cp4wMa" : 57.3
       }, {
         "isoWeek" : "2026-W25",
         "itAdded" : 257,
         "cpAdded" : 38,
-        "it4wMa" : 326.5,
+        "it4wMa" : 326.8,
         "cp4wMa" : 52.0
       }, {
         "isoWeek" : "2026-W26",
@@ -1277,27 +1282,27 @@
         "cp4wMa" : 54.3
       }, {
         "isoWeek" : "2026-W27",
-        "itAdded" : 383,
+        "itAdded" : 384,
         "cpAdded" : 77,
-        "it4wMa" : 330.8,
+        "it4wMa" : 331.0,
         "cp4wMa" : 60.3
       }, {
         "isoWeek" : "2026-W28",
         "itAdded" : 242,
         "cpAdded" : 38,
-        "it4wMa" : 303.3,
+        "it4wMa" : 303.5,
         "cp4wMa" : 52.0
       }, {
         "isoWeek" : "2026-W29",
         "itAdded" : 144,
         "cpAdded" : 22,
-        "it4wMa" : 275.0,
+        "it4wMa" : 275.3,
         "cp4wMa" : 48.0
       }, {
         "isoWeek" : "2026-W30",
         "itAdded" : 121,
         "cpAdded" : 8,
-        "it4wMa" : 222.5,
+        "it4wMa" : 222.8,
         "cp4wMa" : 36.3
       }, {
         "isoWeek" : "2026-W31",
@@ -1361,18 +1366,23 @@
         "cp4wMa" : 57.0
       } ],
       "freshness" : "Latest: 2026-W40 · 2023–2026 archive",
+      "yAxis" : {
+        "max" : 800.0,
+        "min" : 0,
+        "step" : 200.0
+      },
       "card" : {
         "unit" : "ads / quarter",
         "latestPeriod" : "2026-Q3",
-        "latestValue" : 3758.0,
+        "latestValue" : 3759.0,
         "available" : true,
         "fromPeriod" : "2023-Q1",
         "toPeriod" : "2026-Q3",
         "fromPeriodLabel" : "2023-Q1–2023-Q4",
         "toPeriodLabel" : "2025-Q4–2026-Q3",
         "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-        "fromValue" : 6355.0,
-        "toValue" : 4378.0,
+        "fromValue" : 6358.0,
+        "toValue" : 4380.0,
         "changePct" : -31.1,
         "status" : "falling",
         "statusLabel" : "Falling"
@@ -1380,33 +1390,78 @@
     },
     "itShare" : {
       "copyKey" : "seItShare",
-      "granularity" : "year",
+      "granularity" : "quarter",
       "source" : "JobTech historical archives",
       "unit" : "% of all counted ads",
-      "latestPeriod" : "2026",
-      "latestSharePct" : 3.72,
-      "freshness" : "Latest: 2026 · from 2023–2026 backfill",
+      "latestPeriod" : "2026-Q3",
+      "latestSharePct" : 3.63,
+      "freshness" : "Latest: 2026-Q3 · from 2023–2026 backfill",
+      "yAxis" : {
+        "max" : 8.0,
+        "min" : 0,
+        "step" : 2.0
+      },
       "card" : {
         "unit" : "%",
-        "latestPeriod" : "2026",
-        "latestValue" : 3.7,
-        "available" : false,
-        "status" : "unavailable",
-        "statusLabel" : "Unavailable",
-        "unavailableReason" : "Not available for this window"
+        "latestPeriod" : "2026-Q3",
+        "latestValue" : 3.6,
+        "available" : true,
+        "fromPeriod" : "2023-Q1",
+        "toPeriod" : "2026-Q3",
+        "fromPeriodLabel" : "2023-Q1–2023-Q4",
+        "toPeriodLabel" : "2025-Q4–2026-Q3",
+        "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
+        "fromValue" : 4.3,
+        "toValue" : 3.9,
+        "changePct" : -9.5,
+        "status" : "stable",
+        "statusLabel" : "Stable"
       },
       "points" : [ {
-        "period" : "2023",
-        "sharePct" : 4.26
+        "period" : "2023-Q1",
+        "sharePct" : 4.09
       }, {
-        "period" : "2024",
+        "period" : "2023-Q2",
+        "sharePct" : 4.14
+      }, {
+        "period" : "2023-Q3",
         "sharePct" : 4.24
       }, {
-        "period" : "2025",
-        "sharePct" : 4.12
+        "period" : "2023-Q4",
+        "sharePct" : 4.71
       }, {
-        "period" : "2026",
+        "period" : "2024-Q1",
+        "sharePct" : 3.88
+      }, {
+        "period" : "2024-Q2",
+        "sharePct" : 3.91
+      }, {
+        "period" : "2024-Q3",
+        "sharePct" : 4.44
+      }, {
+        "period" : "2024-Q4",
+        "sharePct" : 4.9
+      }, {
+        "period" : "2025-Q1",
+        "sharePct" : 3.96
+      }, {
+        "period" : "2025-Q2",
+        "sharePct" : 4.14
+      }, {
+        "period" : "2025-Q3",
+        "sharePct" : 4.01
+      }, {
+        "period" : "2025-Q4",
+        "sharePct" : 4.4
+      }, {
+        "period" : "2026-Q1",
+        "sharePct" : 3.79
+      }, {
+        "period" : "2026-Q2",
         "sharePct" : 3.72
+      }, {
+        "period" : "2026-Q3",
+        "sharePct" : 3.63
       } ]
     }
   }, {
@@ -1468,6 +1523,11 @@
         } ]
       } ],
       "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "yAxis" : {
+        "max" : 8000.0,
+        "min" : 0,
+        "step" : 2000.0
+      },
       "card" : {
         "unit" : "vacancies",
         "latestPeriod" : "2026-Q3",
@@ -1679,8 +1739,13 @@
         "ma3m" : 1180
       } ],
       "freshness" : "Latest: 2026-11 · next release around December 2026",
+      "yAxis" : {
+        "max" : 2000.0,
+        "min" : 0,
+        "step" : 500.0
+      },
       "card" : {
-        "unit" : "ads / quarter",
+        "unit" : "new vacancies / quarter",
         "latestPeriod" : "2026-Q3",
         "latestValue" : 2834.0,
         "available" : true,
@@ -1704,6 +1769,11 @@
       "latestPeriod" : "2026-Q3",
       "latestSharePct" : 2.82,
       "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "yAxis" : {
+        "max" : 4.0,
+        "min" : 0,
+        "step" : 1.0
+      },
       "card" : {
         "unit" : "%",
         "latestPeriod" : "2026-Q3",
@@ -1826,6 +1896,11 @@
         } ]
       } ],
       "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "yAxis" : {
+        "max" : 5000.0,
+        "min" : 0,
+        "step" : 1000.0
+      },
       "card" : {
         "unit" : "vacancies",
         "latestPeriod" : "2026-Q3",

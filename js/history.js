@@ -1,4 +1,4 @@
-// History 2023-2026 page renderer (Items 3, 4, 5, 6)
+// History 2023-2026 page renderer (Round C.3)
 function renderHistoryPage(history, copy) {
   const titles = (copy && copy.chartTitles) || {};
   const abouts = (copy && copy.aboutCharts) || {};
@@ -103,6 +103,7 @@ function renderWeeklyHistoryChart(code, weeklyAds) {
       datasets: [
         {
           label: 'IT overall',
+          yAxisID: 'y',
           data: itVals,
           borderColor: COUNTRY_COLORS.SE,
           backgroundColor: COUNTRY_COLORS.SE,
@@ -113,6 +114,7 @@ function renderWeeklyHistoryChart(code, weeklyAds) {
         },
         {
           label: 'Cyber-Physical',
+          yAxisID: 'y',
           data: cpVals,
           borderColor: COUNTRY_COLORS.SE_CP, // second shade of Sweden's blue
           backgroundColor: COUNTRY_COLORS.SE_CP,
@@ -125,13 +127,14 @@ function renderWeeklyHistoryChart(code, weeklyAds) {
     },
     options: baseChartOptions({
       unit: weeklyAds.unit,
-      yMax: niceYMax(maxFromValues(itVals)),
+      yAxis: weeklyAds.yAxis || null,
+      maxVal: maxFromValues(itVals),
       showLegend: false,
       endLabels: lastPt ? [
         { datasetIndex: 0, text: `IT ${fmtNum(lastPt.it4wMa)}`, color: COUNTRY_COLORS.SE },
         { datasetIndex: 1, text: `CP ${fmtNum(lastPt.cp4wMa)}`, color: COUNTRY_COLORS.SE_CP }
       ] : [],
-      rightPad: 82
+      rightPad: 112
     })
   });
 }
@@ -154,8 +157,9 @@ function renderMonthlyHistoryChart(code, monthlyAds) {
       datasets: [
         {
           label: 'Monthly',
+          yAxisID: 'y',
           data: rawVals,
-          borderColor: COUNTRY_COLORS.NO_RAW, // lighter raw monthly line
+          borderColor: COUNTRY_COLORS.NO_RAW,
           backgroundColor: COUNTRY_COLORS.NO_RAW,
           borderWidth: 1.6,
           pointRadius: 0,
@@ -164,8 +168,9 @@ function renderMonthlyHistoryChart(code, monthlyAds) {
         },
         {
           label: '3-month avg',
+          yAxisID: 'y',
           data: maVals,
-          borderColor: COUNTRY_COLORS.NO_MA, // thin solid darker shade of country colour
+          borderColor: COUNTRY_COLORS.NO_MA,
           backgroundColor: COUNTRY_COLORS.NO_MA,
           borderWidth: 2,
           borderDash: [],
@@ -177,12 +182,13 @@ function renderMonthlyHistoryChart(code, monthlyAds) {
     },
     options: baseChartOptions({
       unit: monthlyAds.unit,
-      yMax: niceYMax(maxFromValues(rawVals)),
+      yAxis: monthlyAds.yAxis || null,
+      maxVal: maxFromValues(rawVals),
       showLegend: false,
       endLabels: lastPt ? [
-        { datasetIndex: 1, text: `3m avg ${fmtNum(lastPt.ma3m)} · ${lastPt.period}`, color: COUNTRY_COLORS.NO_MA }
+        { datasetIndex: 1, text: `${fmtNum(lastPt.ma3m)} (3-mo avg)`, color: COUNTRY_COLORS.NO_MA }
       ] : [],
-      rightPad: 132
+      rightPad: 136
     })
   });
 }
@@ -205,6 +211,7 @@ function renderItShareChart(code, itShare) {
       datasets: [
         {
           label: 'IT share',
+          yAxisID: 'y',
           data: vals,
           borderColor: color,
           backgroundColor: color,
@@ -217,13 +224,14 @@ function renderItShareChart(code, itShare) {
     },
     options: baseChartOptions({
       unit: itShare.unit,
-      yMax: niceYMax(maxFromValues(vals)),
+      yAxis: itShare.yAxis || null,
+      maxVal: maxFromValues(vals),
       valueDecimals: 1,
       showLegend: false,
       endLabels: lastPt ? [
         { datasetIndex: 0, text: `${fmtNum(lastPt.sharePct, 1)}% · ${lastPt.period}`, color }
       ] : [],
-      rightPad: 108
+      rightPad: 124
     })
   });
 }

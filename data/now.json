@@ -1,8 +1,8 @@
 {
   "siteTitle" : "Tech Tide",
   "siteSubtitle" : "Nordic IT Jobs",
-  "generatedAtUtc" : "2026-12-06T14:17:24.225418718Z",
-  "generatedAtCopenhagen" : "2026-12-06 15:17 CET",
+  "generatedAtUtc" : "2026-12-06T15:08:30.171589209Z",
+  "generatedAtCopenhagen" : "2026-12-06 16:08 CET",
   "startsOn" : "2027-01-01",
   "preStartMessage" : "Live weekly data starts 1 January 2027.",
   "hasLive2027Data" : false,
@@ -17,15 +17,15 @@
     "cards" : [ {
       "unit" : "ads / quarter",
       "latestPeriod" : "2026-Q3",
-      "latestValue" : 3758.0,
+      "latestValue" : 3759.0,
       "available" : true,
       "fromPeriod" : "2023-Q1",
       "toPeriod" : "2026-Q3",
       "fromPeriodLabel" : "2023-Q1–2023-Q4",
       "toPeriodLabel" : "2025-Q4–2026-Q3",
       "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-      "fromValue" : 6355.0,
-      "toValue" : 4378.0,
+      "fromValue" : 6358.0,
+      "toValue" : 4380.0,
       "changePct" : -31.1,
       "status" : "falling",
       "statusLabel" : "Falling",
@@ -70,7 +70,7 @@
       "name" : "Norway",
       "source" : "SSB (Table 08771)",
       "jobAds" : {
-        "unit" : "ads / quarter",
+        "unit" : "new vacancies / quarter",
         "latestPeriod" : "2026-Q3",
         "latestValue" : 2834.0,
         "available" : true,
@@ -84,7 +84,7 @@
         "changePct" : 18.3,
         "status" : "rising",
         "statusLabel" : "Rising",
-        "source" : "NAV Ikt-yrker monthly",
+        "source" : "NAV new IT vacancies",
         "agree" : false,
         "agreementLabel" : "Job ads show a different trend"
       }
@@ -110,77 +110,66 @@
   },
   "officialCharts" : {
     "SE" : {
-      "copyKey" : "seOfficial",
-      "source" : "SCB",
-      "unit" : "unfilled openings",
-      "breaks" : [ {
-        "label" : "SCB KV → LOR",
-        "period" : "2024-Q2"
-      } ],
+      "copyKey" : "seQuarterlyAds",
+      "source" : "New IT job ads (JobTech)",
+      "unit" : "new IT job ads / quarter",
+      "breaks" : [ ],
       "segments" : [ {
-        "id" : "se_kv",
-        "label" : "SCB KV (until 2024-Q1)",
+        "id" : "se_jt_q",
+        "label" : "New IT job ads",
         "points" : [ {
           "period" : "2023-Q1",
-          "value" : 9934
+          "value" : 7550
         }, {
           "period" : "2023-Q2",
-          "value" : 9834
+          "value" : 6796
         }, {
           "period" : "2023-Q3",
-          "value" : 7949
+          "value" : 5187
         }, {
           "period" : "2023-Q4",
-          "value" : 7700
+          "value" : 5897
         }, {
           "period" : "2024-Q1",
-          "value" : 6927
-        } ]
-      }, {
-        "id" : "se_lor",
-        "label" : "SCB LOR (from 2024-Q2)",
-        "points" : [ {
+          "value" : 5421
+        }, {
           "period" : "2024-Q2",
-          "value" : 13100
+          "value" : 5008
         }, {
           "period" : "2024-Q3",
-          "value" : 10200
+          "value" : 4456
         }, {
           "period" : "2024-Q4",
-          "value" : 11600
+          "value" : 5550
         }, {
           "period" : "2025-Q1",
-          "value" : 13200
+          "value" : 5121
         }, {
           "period" : "2025-Q2",
-          "value" : 8900
+          "value" : 4878
         }, {
           "period" : "2025-Q3",
-          "value" : 8100
+          "value" : 3841
         }, {
           "period" : "2025-Q4",
-          "value" : 7600
+          "value" : 4943
         }, {
           "period" : "2026-Q1",
-          "value" : 7900
+          "value" : 4675
         }, {
           "period" : "2026-Q2",
-          "value" : 8900
+          "value" : 4144
         }, {
           "period" : "2026-Q3",
-          "value" : 9000
+          "value" : 3759
         } ]
       } ],
-      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
-      "card" : {
-        "unit" : "unfilled openings",
-        "latestPeriod" : "2026-Q3",
-        "latestValue" : 9000.0,
-        "available" : false,
-        "status" : "unavailable",
-        "statusLabel" : "Unavailable",
-        "unavailableReason" : "Not available for this window"
-      }
+      "yAxis" : {
+        "max" : 10000.0,
+        "min" : 0,
+        "step" : 2000.0
+      },
+      "freshness" : "Latest: 2026-Q3 · 2023–2026 archive"
     },
     "NO" : {
       "copyKey" : "noOfficial",
@@ -238,6 +227,11 @@
         } ]
       } ],
       "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "yAxis" : {
+        "max" : 8000.0,
+        "min" : 0,
+        "step" : 2000.0
+      },
       "card" : {
         "unit" : "vacancies",
         "latestPeriod" : "2026-Q3",
@@ -311,6 +305,11 @@
         } ]
       } ],
       "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "yAxis" : {
+        "max" : 5000.0,
+        "min" : 0,
+        "step" : 1000.0
+      },
       "card" : {
         "unit" : "vacancies",
         "latestPeriod" : "2026-Q3",
