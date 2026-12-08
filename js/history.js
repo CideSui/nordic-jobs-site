@@ -1,16 +1,15 @@
-// History 2023-2026 page renderer (Round C.3)
+// History 2023-2026 page renderer (Round C.4 — job-ad series only; official surveys on Official page)
 function renderHistoryPage(history, copy) {
   const titles = (copy && copy.chartTitles) || {};
   const abouts = (copy && copy.aboutCharts) || {};
-  renderWhatWeKnowNow('historyWhatWeKnow', history.whatWeKnowNow, copy);
+  const labels = (copy && copy.cardLabels) || {};
 
   const root = document.getElementById('historyCountries');
   if (!root) return;
   const countries = Array.isArray(history.countries) ? history.countries : [];
 
-  root.innerHTML = countries.map(c => {
+  const sectionsHtml = countries.map(c => {
     const code = escapeHtml(c.code);
-    const off = c.officialQuarterly;
     const hasWeekly = Boolean(c.weeklyAds && Array.isArray(c.weeklyAds.points) && c.weeklyAds.points.length);
     const hasMonthly = Boolean(c.monthlyAds && Array.isArray(c.monthlyAds.points) && c.monthlyAds.points.length);
     const hasShare = Boolean(c.itShare && Array.isArray(c.itShare.points) && c.itShare.points.length);
@@ -19,23 +18,15 @@ function renderHistoryPage(history, copy) {
       <section class="country-section" id="history-${code}">
         <h2>${escapeHtml(c.name)}</h2>
         <div class="chart-stack">
-          <article class="chart-panel">
-            <div class="chart-head">
-              <h3>${escapeHtml(titles[off.copyKey] || off.copyKey)}</h3>
-            </div>
-            ${renderHistoryMiniCardHtml(off.card, copy, 0)}
-            <div class="chart-box">
-              <canvas id="chart-official-${code}"></canvas>
-            </div>
-            ${renderFreshnessLine(off.freshness)}
-            ${renderAboutDetails(abouts[off.copyKey])}
-          </article>
           ${hasWeekly ? `
           <article class="chart-panel">
             <div class="chart-head">
               <h3>${escapeHtml(titles[c.weeklyAds.copyKey] || c.weeklyAds.copyKey)}</h3>
             </div>
-            ${renderHistoryMiniCardHtml(c.weeklyAds.card, copy, 0)}
+            <div class="mini-cards-pair">
+              ${renderHistoryMiniCardHtml(c.weeklyAds.card, copy, 0, labels.seSource || 'New IT job ads (JobTech)')}
+              ${renderHistoryMiniCardHtml(c.weeklyAds.cpCard, copy, 0, labels.cpSource || 'Cyber-Physical job ads (JobTech)')}
+            </div>
             <div class="chart-box">
               <canvas id="chart-ads-weekly-${code}"></canvas>
             </div>
@@ -47,7 +38,7 @@ function renderHistoryPage(history, copy) {
             <div class="chart-head">
               <h3>${escapeHtml(titles[c.monthlyAds.copyKey] || c.monthlyAds.copyKey)}</h3>
             </div>
-            ${renderHistoryMiniCardHtml(c.monthlyAds.card, copy, 0)}
+            ${renderHistoryMiniCardHtml(c.monthlyAds.card, copy, 0, labels.noSource || 'New IT job ads (NAV, incl. FINN.no)')}
             <div class="chart-box">
               <canvas id="chart-ads-monthly-${code}"></canvas>
             </div>
@@ -71,8 +62,12 @@ function renderHistoryPage(history, copy) {
     `;
   }).join('');
 
+  root.innerHTML = `
+    <p class="window-label">${escapeHtml(history.windowLabel || '')}</p>
+    ${sectionsHtml}
+  `;
+
   countries.forEach(c => {
-    renderOfficialQuarterlyChart('chart-official-' + c.code, c.officialQuarterly, c.code);
     if (c.weeklyAds && Array.isArray(c.weeklyAds.points) && c.weeklyAds.points.length) {
       renderWeeklyHistoryChart(c.code, c.weeklyAds);
     }
@@ -116,7 +111,7 @@ function renderWeeklyHistoryChart(code, weeklyAds) {
           label: 'Cyber-Physical',
           yAxisID: 'y',
           data: cpVals,
-          borderColor: COUNTRY_COLORS.SE_CP, // second shade of Sweden's blue
+          borderColor: COUNTRY_COLORS.SE_CP,
           backgroundColor: COUNTRY_COLORS.SE_CP,
           borderWidth: 2,
           pointRadius: emphasizeLastPoint(cpVals, 0),

@@ -1,21 +1,5 @@
 {
   "siteTitle" : "Tech Tide",
   "siteSubtitle" : "Nordic IT Jobs",
-  "breaks" : [ {
-    "country" : "SE",
-    "period" : "2024-Q2",
-    "label" : "SCB Survey Break (KV ended → LOR started)",
-    "description" : "Statistics Sweden discontinued the KV vacancy survey after 2024-Q1 and launched LOR in 2024-Q2. KV and LOR are plotted separately and NEVER spliced. LOR vs LOR YoY is valid from 2025-Q2 onwards."
-  }, {
-    "country" : "SE",
-    "period" : "2024-Q2",
-    "label" : "SE Survey Break (KV → LOR)",
-    "description" : "Eurostat jvs_q_nace2 reflects Sweden's underlying jump from KV to LOR starting 2024-Q2 (SE NACE J rose from 6,977 in 2024-Q1 to 12,400 in 2024-Q2 due to survey redesign). YoY suppressed for 2024-Q2 through 2025-Q1."
-  }, {
-    "country" : "SE",
-    "period" : "2026-W49",
-    "label" : "Planned JobTech Taxonomy Update (Dec 2026)",
-    "description" : "UNVERIFIED: Planned December 2026 JobTech taxonomy update noted in Iteration 1; exact effective week and taxonomy version will be recorded when published."
-  } ],
-  "attributions" : [ "Arbetsförmedlingen JobTech — Historical & Stream APIs (CC0 1.0)", "Statistics Sweden (SCB) — KV & LOR (CC0 1.0)", "Statistics Norway (SSB) — Table 08771 (NLOD 2.0)", "NAV — Monthly Vacancy Statistics STIL040 (NLOD)", "Statistics Denmark (Danmarks Statistik) — LSK14 (DB25)" ]
+  "attributions" : [ "Arbetsförmedlingen JobTech — Historical & Stream APIs (CC0 1.0)", "Statistics Sweden (SCB) — KV & LOR (CC0 1.0)", "Statistics Norway (SSB) — Table 08771 (NLOD 2.0)", "NAV — Monthly Job-Ad Statistics STIL040 (NLOD)", "Statistics Denmark (Danmarks Statistik) — LSK14 (DB25)" ]
 }

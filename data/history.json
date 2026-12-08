@@ -1,193 +1,16 @@
 {
   "siteTitle" : "Tech Tide",
   "siteSubtitle" : "Nordic IT Jobs",
-  "generatedAtUtc" : "2026-12-06T15:08:30.171589209Z",
-  "generatedAtCopenhagen" : "2026-12-06 16:08 CET",
-  "whatWeKnowNow" : {
-    "windowLabel" : "2023 average vs last 12 months (to 2026-Q3)",
-    "commonEndQuarter" : "2026-Q3",
-    "baseQuarters" : [ "2023-Q1", "2023-Q2", "2023-Q3", "2023-Q4" ],
-    "targetQuarters" : [ "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3" ],
-    "stableThresholdPct" : 10.0,
-    "cards" : [ {
-      "unit" : "ads / quarter",
-      "latestPeriod" : "2026-Q3",
-      "latestValue" : 3759.0,
-      "available" : true,
-      "fromPeriod" : "2023-Q1",
-      "toPeriod" : "2026-Q3",
-      "fromPeriodLabel" : "2023-Q1–2023-Q4",
-      "toPeriodLabel" : "2025-Q4–2026-Q3",
-      "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-      "fromValue" : 6358.0,
-      "toValue" : 4380.0,
-      "changePct" : -31.1,
-      "status" : "falling",
-      "statusLabel" : "Falling",
-      "country" : "SE",
-      "name" : "Sweden",
-      "source" : "JobTech counted IT ads",
-      "secondaryLine" : {
-        "unit" : "unfilled openings",
-        "latestPeriod" : "2026-Q3",
-        "latestValue" : 9000.0,
-        "available" : true,
-        "fromPeriod" : "2024-Q2",
-        "toPeriod" : "2026-Q3",
-        "fromPeriodLabel" : "2024-Q2–2025-Q1",
-        "toPeriodLabel" : "2025-Q4–2026-Q3",
-        "periodLabel" : "2024-Q2–2025-Q1 vs 2025-Q4–2026-Q3",
-        "fromValue" : 12025.0,
-        "toValue" : 8350.0,
-        "changePct" : -30.6,
-        "status" : "falling",
-        "statusLabel" : "Falling",
-        "source" : "SCB (LOR)",
-        "noteKey" : "seOfficialNote",
-        "note" : "Official survey: only from 2024-Q2 (new survey)"
-      }
-    }, {
-      "unit" : "vacancies",
-      "latestPeriod" : "2026-Q3",
-      "latestValue" : 4100.0,
-      "available" : true,
-      "fromPeriod" : "2023-Q1",
-      "toPeriod" : "2026-Q3",
-      "fromPeriodLabel" : "2023-Q1–2023-Q4",
-      "toPeriodLabel" : "2025-Q4–2026-Q3",
-      "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-      "fromValue" : 5950.0,
-      "toValue" : 4075.0,
-      "changePct" : -31.5,
-      "status" : "falling",
-      "statusLabel" : "Falling",
-      "country" : "NO",
-      "name" : "Norway",
-      "source" : "SSB (Table 08771)",
-      "jobAds" : {
-        "unit" : "new vacancies / quarter",
-        "latestPeriod" : "2026-Q3",
-        "latestValue" : 2834.0,
-        "available" : true,
-        "fromPeriod" : "2023-Q1",
-        "toPeriod" : "2026-Q3",
-        "fromPeriodLabel" : "2023-Q1–2023-Q4",
-        "toPeriodLabel" : "2025-Q4–2026-Q3",
-        "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-        "fromValue" : 2708.0,
-        "toValue" : 3203.0,
-        "changePct" : 18.3,
-        "status" : "rising",
-        "statusLabel" : "Rising",
-        "source" : "NAV new IT vacancies",
-        "agree" : false,
-        "agreementLabel" : "Job ads show a different trend"
-      }
-    }, {
-      "unit" : "vacancies",
-      "latestPeriod" : "2026-Q3",
-      "latestValue" : 2934.0,
-      "available" : true,
-      "fromPeriod" : "2023-Q1",
-      "toPeriod" : "2026-Q3",
-      "fromPeriodLabel" : "2023-Q1–2023-Q4",
-      "toPeriodLabel" : "2025-Q4–2026-Q3",
-      "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-      "fromValue" : 2916.0,
-      "toValue" : 2995.0,
-      "changePct" : 2.7,
-      "status" : "stable",
-      "statusLabel" : "Stable",
-      "country" : "DK",
-      "name" : "Denmark",
-      "source" : "DST (LSK14, DB25)"
-    } ]
-  },
+  "generatedAtUtc" : "2026-12-08T15:39:03.455051566Z",
+  "generatedAtCopenhagen" : "2026-12-08 16:39 CET",
+  "windowLabel" : "January–September 2026 vs January–September 2025",
   "countries" : [ {
     "code" : "SE",
     "name" : "Sweden",
-    "officialQuarterly" : {
-      "copyKey" : "seOfficial",
-      "source" : "SCB",
-      "unit" : "unfilled openings",
-      "breaks" : [ {
-        "period" : "2024-Q2",
-        "label" : "SCB KV → LOR"
-      } ],
-      "segments" : [ {
-        "id" : "se_kv",
-        "label" : "SCB KV (until 2024-Q1)",
-        "points" : [ {
-          "period" : "2023-Q1",
-          "value" : 9934
-        }, {
-          "period" : "2023-Q2",
-          "value" : 9834
-        }, {
-          "period" : "2023-Q3",
-          "value" : 7949
-        }, {
-          "period" : "2023-Q4",
-          "value" : 7700
-        }, {
-          "period" : "2024-Q1",
-          "value" : 6927
-        } ]
-      }, {
-        "id" : "se_lor",
-        "label" : "SCB LOR (from 2024-Q2)",
-        "points" : [ {
-          "period" : "2024-Q2",
-          "value" : 13100
-        }, {
-          "period" : "2024-Q3",
-          "value" : 10200
-        }, {
-          "period" : "2024-Q4",
-          "value" : 11600
-        }, {
-          "period" : "2025-Q1",
-          "value" : 13200
-        }, {
-          "period" : "2025-Q2",
-          "value" : 8900
-        }, {
-          "period" : "2025-Q3",
-          "value" : 8100
-        }, {
-          "period" : "2025-Q4",
-          "value" : 7600
-        }, {
-          "period" : "2026-Q1",
-          "value" : 7900
-        }, {
-          "period" : "2026-Q2",
-          "value" : 8900
-        }, {
-          "period" : "2026-Q3",
-          "value" : 9000
-        } ]
-      } ],
-      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
-      "yAxis" : {
-        "max" : 20000.0,
-        "min" : 0,
-        "step" : 5000.0
-      },
-      "card" : {
-        "unit" : "unfilled openings",
-        "latestPeriod" : "2026-Q3",
-        "latestValue" : 9000.0,
-        "available" : false,
-        "status" : "unavailable",
-        "statusLabel" : "Unavailable",
-        "unavailableReason" : "Not available for this window"
-      }
-    },
     "weeklyAds" : {
       "copyKey" : "seWeeklyAds",
-      "source" : "JobTech historical archives",
-      "unit" : "ads / week (4-week average)",
+      "source" : "New IT job ads (JobTech)",
+      "unit" : "new job ads / week",
       "points" : [ {
         "isoWeek" : "2023-W01",
         "itAdded" : 460,
@@ -1368,54 +1191,61 @@
       "freshness" : "Latest: 2026-W40 · 2023–2026 archive",
       "yAxis" : {
         "max" : 800.0,
-        "min" : 0,
-        "step" : 200.0
+        "step" : 200.0,
+        "min" : 0
       },
       "card" : {
-        "unit" : "ads / quarter",
-        "latestPeriod" : "2026-Q3",
-        "latestValue" : 3759.0,
+        "unit" : "new job ads, January–September",
+        "latestPeriod" : "2026-W40",
+        "latestValue" : 330,
         "available" : true,
-        "fromPeriod" : "2023-Q1",
-        "toPeriod" : "2026-Q3",
-        "fromPeriodLabel" : "2023-Q1–2023-Q4",
-        "toPeriodLabel" : "2025-Q4–2026-Q3",
-        "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-        "fromValue" : 6358.0,
-        "toValue" : 4380.0,
-        "changePct" : -31.1,
-        "status" : "falling",
-        "statusLabel" : "Falling"
+        "fromValue" : 13840,
+        "toValue" : 12578,
+        "changePct" : -9.1,
+        "status" : "stable",
+        "statusLabel" : "Stable",
+        "labelKey" : "seSource",
+        "label" : "New IT job ads (JobTech)"
+      },
+      "cpCard" : {
+        "unit" : "new job ads, January–September",
+        "latestPeriod" : "2026-W40",
+        "latestValue" : 57,
+        "available" : true,
+        "fromValue" : 2153,
+        "toValue" : 1956,
+        "changePct" : -9.2,
+        "status" : "stable",
+        "statusLabel" : "Stable",
+        "labelKey" : "cpSource",
+        "label" : "Cyber-Physical job ads (JobTech)"
       }
     },
     "itShare" : {
       "copyKey" : "seItShare",
       "granularity" : "quarter",
       "source" : "JobTech historical archives",
-      "unit" : "% of all counted ads",
+      "unit" : "% of all new job ads",
       "latestPeriod" : "2026-Q3",
       "latestSharePct" : 3.63,
       "freshness" : "Latest: 2026-Q3 · from 2023–2026 backfill",
       "yAxis" : {
         "max" : 8.0,
-        "min" : 0,
-        "step" : 2.0
+        "step" : 2.0,
+        "min" : 0
       },
       "card" : {
-        "unit" : "%",
+        "isShareCard" : true,
+        "unit" : "% of all new job ads",
+        "changeUnit" : "percentage points",
         "latestPeriod" : "2026-Q3",
         "latestValue" : 3.6,
+        "status" : null,
+        "statusLabel" : null,
         "available" : true,
-        "fromPeriod" : "2023-Q1",
-        "toPeriod" : "2026-Q3",
-        "fromPeriodLabel" : "2023-Q1–2023-Q4",
-        "toPeriodLabel" : "2025-Q4–2026-Q3",
-        "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-        "fromValue" : 4.3,
-        "toValue" : 3.9,
-        "changePct" : -9.5,
-        "status" : "stable",
-        "statusLabel" : "Stable"
+        "fromValue" : 4.0,
+        "toValue" : 3.7,
+        "changePp" : -0.3
       },
       "points" : [ {
         "period" : "2023-Q1",
@@ -1467,88 +1297,10 @@
   }, {
     "code" : "NO",
     "name" : "Norway",
-    "officialQuarterly" : {
-      "copyKey" : "noOfficial",
-      "source" : "SSB Table 08771",
-      "unit" : "vacancies",
-      "breaks" : [ ],
-      "segments" : [ {
-        "id" : "no_ssb",
-        "label" : "SSB Table 08771 (IT & communication)",
-        "points" : [ {
-          "period" : "2023-Q1",
-          "value" : 7400
-        }, {
-          "period" : "2023-Q2",
-          "value" : 6600
-        }, {
-          "period" : "2023-Q3",
-          "value" : 5000
-        }, {
-          "period" : "2023-Q4",
-          "value" : 4800
-        }, {
-          "period" : "2024-Q1",
-          "value" : 4400
-        }, {
-          "period" : "2024-Q2",
-          "value" : 4200
-        }, {
-          "period" : "2024-Q3",
-          "value" : 4800
-        }, {
-          "period" : "2024-Q4",
-          "value" : 4800
-        }, {
-          "period" : "2025-Q1",
-          "value" : 5600
-        }, {
-          "period" : "2025-Q2",
-          "value" : 4000
-        }, {
-          "period" : "2025-Q3",
-          "value" : 3800
-        }, {
-          "period" : "2025-Q4",
-          "value" : 3600
-        }, {
-          "period" : "2026-Q1",
-          "value" : 4400
-        }, {
-          "period" : "2026-Q2",
-          "value" : 4200
-        }, {
-          "period" : "2026-Q3",
-          "value" : 4100
-        } ]
-      } ],
-      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
-      "yAxis" : {
-        "max" : 8000.0,
-        "min" : 0,
-        "step" : 2000.0
-      },
-      "card" : {
-        "unit" : "vacancies",
-        "latestPeriod" : "2026-Q3",
-        "latestValue" : 4100.0,
-        "available" : true,
-        "fromPeriod" : "2023-Q1",
-        "toPeriod" : "2026-Q3",
-        "fromPeriodLabel" : "2023-Q1–2023-Q4",
-        "toPeriodLabel" : "2025-Q4–2026-Q3",
-        "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-        "fromValue" : 5950.0,
-        "toValue" : 4075.0,
-        "changePct" : -31.5,
-        "status" : "falling",
-        "statusLabel" : "Falling"
-      }
-    },
     "monthlyAds" : {
       "copyKey" : "noMonthlyAds",
-      "source" : "NAV STIL040 (Ikt-yrker, includes FINN.no)",
-      "unit" : "new vacancies / month",
+      "source" : "New IT job ads (NAV, incl. FINN.no)",
+      "unit" : "new job ads / month",
       "points" : [ {
         "period" : "2023-01",
         "value" : 1689,
@@ -1738,57 +1490,51 @@
         "value" : 1005,
         "ma3m" : 1180
       } ],
-      "freshness" : "Latest: 2026-11 · next release around December 2026",
+      "freshness" : "Latest: 2026-11 · next release: January 2027",
       "yAxis" : {
         "max" : 2000.0,
-        "min" : 0,
-        "step" : 500.0
+        "step" : 500.0,
+        "min" : 0
       },
       "card" : {
-        "unit" : "new vacancies / quarter",
-        "latestPeriod" : "2026-Q3",
-        "latestValue" : 2834.0,
+        "unit" : "new job ads, January–September",
+        "latestPeriod" : "2026-11",
+        "latestValue" : 1005,
         "available" : true,
-        "fromPeriod" : "2023-Q1",
-        "toPeriod" : "2026-Q3",
-        "fromPeriodLabel" : "2023-Q1–2023-Q4",
-        "toPeriodLabel" : "2025-Q4–2026-Q3",
-        "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-        "fromValue" : 2708.0,
-        "toValue" : 3203.0,
-        "changePct" : 18.3,
-        "status" : "rising",
-        "statusLabel" : "Rising"
+        "fromValue" : 9938,
+        "toValue" : 10096,
+        "changePct" : 1.6,
+        "status" : "stable",
+        "statusLabel" : "Stable",
+        "labelKey" : "noSource",
+        "label" : "New IT job ads (NAV, incl. FINN.no)"
       }
     },
     "itShare" : {
       "copyKey" : "noItShare",
       "granularity" : "quarter",
-      "source" : "NAV STIL040 (Ikt-yrker / I alt)",
-      "unit" : "% of all new vacancies",
+      "source" : "NAV STIL040",
+      "unit" : "% of all new job ads",
       "latestPeriod" : "2026-Q3",
       "latestSharePct" : 2.82,
-      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
+      "freshness" : "Latest: 2026-Q3 · next release: February 2027",
       "yAxis" : {
         "max" : 4.0,
-        "min" : 0,
-        "step" : 1.0
+        "step" : 1.0,
+        "min" : 0
       },
       "card" : {
-        "unit" : "%",
+        "isShareCard" : true,
+        "unit" : "% of all new job ads",
+        "changeUnit" : "percentage points",
         "latestPeriod" : "2026-Q3",
         "latestValue" : 2.8,
+        "status" : null,
+        "statusLabel" : null,
         "available" : true,
-        "fromPeriod" : "2023-Q1",
-        "toPeriod" : "2026-Q3",
-        "fromPeriodLabel" : "2023-Q1–2023-Q4",
-        "toPeriodLabel" : "2025-Q4–2026-Q3",
-        "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-        "fromValue" : 2.3,
-        "toValue" : 2.7,
-        "changePct" : 15.2,
-        "status" : "rising",
-        "statusLabel" : "Rising"
+        "fromValue" : 2.5,
+        "toValue" : 2.5,
+        "changePp" : 0.0
       },
       "points" : [ {
         "period" : "2023-Q1",
@@ -1836,87 +1582,6 @@
         "period" : "2026-Q3",
         "sharePct" : 2.82
       } ]
-    }
-  }, {
-    "code" : "DK",
-    "name" : "Denmark",
-    "officialQuarterly" : {
-      "copyKey" : "dkOfficial",
-      "source" : "DST LSK14 (DB25)",
-      "unit" : "vacancies",
-      "breaks" : [ ],
-      "segments" : [ {
-        "id" : "dk_lsk14",
-        "label" : "DST LSK14 (IT & telecom, DB25)",
-        "points" : [ {
-          "period" : "2023-Q1",
-          "value" : 3252
-        }, {
-          "period" : "2023-Q2",
-          "value" : 2858
-        }, {
-          "period" : "2023-Q3",
-          "value" : 2879
-        }, {
-          "period" : "2023-Q4",
-          "value" : 2675
-        }, {
-          "period" : "2024-Q1",
-          "value" : 3133
-        }, {
-          "period" : "2024-Q2",
-          "value" : 3142
-        }, {
-          "period" : "2024-Q3",
-          "value" : 3526
-        }, {
-          "period" : "2024-Q4",
-          "value" : 3182
-        }, {
-          "period" : "2025-Q1",
-          "value" : 3216
-        }, {
-          "period" : "2025-Q2",
-          "value" : 2977
-        }, {
-          "period" : "2025-Q3",
-          "value" : 4285
-        }, {
-          "period" : "2025-Q4",
-          "value" : 3409
-        }, {
-          "period" : "2026-Q1",
-          "value" : 2712
-        }, {
-          "period" : "2026-Q2",
-          "value" : 2923
-        }, {
-          "period" : "2026-Q3",
-          "value" : 2934
-        } ]
-      } ],
-      "freshness" : "Latest: 2026-Q3 · next release around February 2027",
-      "yAxis" : {
-        "max" : 5000.0,
-        "min" : 0,
-        "step" : 1000.0
-      },
-      "card" : {
-        "unit" : "vacancies",
-        "latestPeriod" : "2026-Q3",
-        "latestValue" : 2934.0,
-        "available" : true,
-        "fromPeriod" : "2023-Q1",
-        "toPeriod" : "2026-Q3",
-        "fromPeriodLabel" : "2023-Q1–2023-Q4",
-        "toPeriodLabel" : "2025-Q4–2026-Q3",
-        "periodLabel" : "2023-Q1–2023-Q4 vs 2025-Q4–2026-Q3",
-        "fromValue" : 2916.0,
-        "toValue" : 2995.0,
-        "changePct" : 2.7,
-        "status" : "stable",
-        "statusLabel" : "Stable"
-      }
     }
   } ]
 }

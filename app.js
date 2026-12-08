@@ -1,4 +1,4 @@
-// Navigation, hash routing (/#now, /#history, /#about), site_copy.json loader, and bootstrap
+// Navigation, hash routing (/#now, /#history, /#official, /#about), site_copy.json loader, and bootstrap
 function resolvePageFromHash() {
   const raw = (window.location.hash || '#now').replace(/^#/, '').trim().toLowerCase();
   return document.getElementById('page-' + raw) ? raw : 'now';
@@ -42,9 +42,11 @@ function applyCopyLabels(copy) {
   if (copy.nav) {
     const nowBtn = document.getElementById('navNowBtn');
     const histBtn = document.getElementById('navHistoryBtn');
+    const offBtn = document.getElementById('navOfficialBtn');
     const aboutBtn = document.getElementById('navAboutBtn');
     if (nowBtn && copy.nav.now) nowBtn.textContent = copy.nav.now;
     if (histBtn && copy.nav.history) histBtn.textContent = copy.nav.history;
+    if (offBtn && copy.nav.official) offBtn.textContent = copy.nav.official;
     if (aboutBtn && copy.nav.about) aboutBtn.textContent = copy.nav.about;
   }
   if (copy.nowPage && copy.nowPage.heading) {
@@ -57,6 +59,12 @@ function applyCopyLabels(copy) {
     if (h && copy.historyPage.heading) h.textContent = copy.historyPage.heading;
     if (l && copy.historyPage.lead) l.textContent = copy.historyPage.lead;
   }
+  if (copy.officialPage) {
+    const h = document.getElementById('officialHeading');
+    const l = document.getElementById('officialLead');
+    if (h && copy.officialPage.heading) h.textContent = copy.officialPage.heading;
+    if (l && copy.officialPage.lead) l.textContent = copy.officialPage.lead;
+  }
   if (copy.aboutPage) {
     const h = document.getElementById('aboutHeading');
     const l = document.getElementById('aboutLead');
@@ -68,16 +76,18 @@ function applyCopyLabels(copy) {
 async function bootstrap() {
   showPage(resolvePageFromHash(), false);
 
-  const [copyData, nowData, historyData, aboutData] = await Promise.all([
+  const [copyData, nowData, historyData, officialData, aboutData] = await Promise.all([
     fetch('./site_copy.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
     fetchDataset('now'),
     fetchDataset('history'),
+    fetchDataset('official'),
     fetchDataset('about')
   ]);
 
   applyCopyLabels(copyData);
   renderNowPage(nowData, copyData);
   renderHistoryPage(historyData, copyData);
+  renderOfficialPage(officialData, copyData);
   renderAboutPage(aboutData, copyData);
 
   const footerUpdated = document.getElementById('footerUpdated');

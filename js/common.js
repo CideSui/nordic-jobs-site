@@ -191,6 +191,84 @@ const directEndLabelsPlugin = {
 
 Chart.register(verticalBreakPlugin, directEndLabelsPlugin);
 
+const barValueLabelsPlugin = {
+  id: 'barValueLabels',
+  afterDatasetsDraw(chart) {
+    const cfg = chart.options.plugins?.barValueLabels;
+    if (!cfg || !cfg.enabled) return;
+    const { ctx } = chart;
+    ctx.save();
+    ctx.font = '500 11px "DM Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillStyle = INK_DARK;
+
+    chart.data.datasets.forEach((ds, dsIdx) => {
+      const meta = chart.getDatasetMeta(dsIdx);
+      if (!meta || meta.hidden) return;
+      meta.data.forEach((bar, idx) => {
+        const val = ds.data[idx];
+        if (val === null || val === undefined) return;
+        ctx.fillText(fmtNum(val, 0), bar.x, bar.y - 4);
+      });
+    });
+    ctx.restore();
+  }
+};
+
+Chart.register(barValueLabelsPlugin);
+
+function renderGroupedBarChart(canvasId, chartData, countryCode) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !chartData) return;
+  destroyChart(canvasId);
+
+  const quarters = chartData.quarters || [];
+  const prevVals = chartData.prevValues || [];
+  const currVals = chartData.currValues || [];
+  const color = COUNTRY_COLORS[countryCode] || ACCENT_TERRACOTTA;
+  const maxVal = Math.max(maxFromValues(prevVals), maxFromValues(currVals));
+
+  const opts = baseChartOptions({
+    unit: chartData.unit || 'new job ads',
+    yAxis: chartData.yAxis || null,
+    maxVal,
+    showLegend: true,
+    endLabels: [],
+    rightPad: 12
+  });
+  opts.layout.padding.top = 22;
+  opts.plugins.barValueLabels = { enabled: true };
+
+  charts[canvasId] = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: quarters,
+      datasets: [
+        {
+          label: String(chartData.prevYear),
+          yAxisID: 'y',
+          data: prevVals,
+          backgroundColor: '#C4BEB4',
+          borderColor: '#C4BEB4',
+          borderWidth: 0,
+          borderRadius: 3
+        },
+        {
+          label: String(chartData.currYear),
+          yAxisID: 'y',
+          data: currVals,
+          backgroundColor: color,
+          borderColor: color,
+          borderWidth: 0,
+          borderRadius: 3
+        }
+      ]
+    },
+    options: opts
+  });
+}
+
 function emphasizeLastPoint(dataArr, baseRadius = 2) {
   let lastIdx = -1;
   for (let i = dataArr.length - 1; i >= 0; i--) {

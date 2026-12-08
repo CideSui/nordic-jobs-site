@@ -14,6 +14,7 @@
         <nav class="top-nav" aria-label="Main navigation">
           <button type="button" class="nav-btn active" data-page="now" id="navNowBtn">Now</button>
           <button type="button" class="nav-btn" data-page="history" id="navHistoryBtn">History 2023–2026</button>
+          <button type="button" class="nav-btn" data-page="official" id="navOfficialBtn">Official statistics</button>
         </nav>
         <div class="site-brand">
           <a href="#now" class="brand-link" data-page="now" id="siteTitleLink">Tech Tide</a>
@@ -31,7 +32,6 @@
         </div>
 
         <section id="nowSummaryAndCountries" class="section-block"></section>
-        <section id="nowLiveContent" class="section-block"></section>
       </section>
 
       <!-- PAGE 2: HISTORY 2023-2026 -->
@@ -41,8 +41,17 @@
           <p class="page-lead" id="historyLead"></p>
         </div>
 
-        <section id="historyWhatWeKnow" class="section-block"></section>
         <section id="historyCountries" class="section-block"></section>
+      </section>
+
+      <!-- PAGE 3: OFFICIAL STATISTICS -->
+      <section class="page" id="page-official">
+        <div class="page-intro">
+          <h1 id="officialHeading">Official statistics</h1>
+          <p class="page-lead" id="officialLead"></p>
+        </div>
+
+        <section id="officialContent" class="section-block"></section>
       </section>
 
       <!-- FOOTER VIEW: ABOUT THIS DATA -->
@@ -67,6 +76,7 @@
   <script src="./js/cards.js"></script>
   <script src="./js/history.js"></script>
   <script src="./js/now.js"></script>
+  <script src="./js/official.js"></script>
   <script src="./js/about.js"></script>
   <script src="./app.js"></script>
 </body>
