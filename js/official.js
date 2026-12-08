@@ -17,7 +17,7 @@ function renderOfficialPage(official, copy) {
             <div class="chart-head">
               <h3>${escapeHtml(titles[c.copyKey] || c.copyKey)}</h3>
             </div>
-            ${renderHistoryMiniCardHtml(c.card, copy, 1, c.source)}
+            ${renderHistoryMiniCardHtml(c.card, copy, 0, c.source)}
             <div class="chart-box">
               <canvas id="chart-official-${code}"></canvas>
             </div>

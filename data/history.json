@@ -1,8 +1,8 @@
 {
   "siteTitle" : "Tech Tide",
   "siteSubtitle" : "Nordic IT Jobs",
-  "generatedAtUtc" : "2026-12-08T15:39:03.455051566Z",
-  "generatedAtCopenhagen" : "2026-12-08 16:39 CET",
+  "generatedAtUtc" : "2026-12-08T20:22:29.422280616Z",
+  "generatedAtCopenhagen" : "2026-12-08 21:22 CET",
   "windowLabel" : "January–September 2026 vs January–September 2025",
   "countries" : [ {
     "code" : "SE",
@@ -1190,9 +1190,9 @@
       } ],
       "freshness" : "Latest: 2026-W40 · 2023–2026 archive",
       "yAxis" : {
-        "max" : 800.0,
+        "min" : 0,
         "step" : 200.0,
-        "min" : 0
+        "max" : 800.0
       },
       "card" : {
         "unit" : "new job ads, January–September",
@@ -1228,11 +1228,11 @@
       "unit" : "% of all new job ads",
       "latestPeriod" : "2026-Q3",
       "latestSharePct" : 3.63,
-      "freshness" : "Latest: 2026-Q3 · from 2023–2026 backfill",
+      "freshness" : "Latest: 2026-Q3 · 2023–2026 archive",
       "yAxis" : {
-        "max" : 8.0,
+        "min" : 0,
         "step" : 2.0,
-        "min" : 0
+        "max" : 8.0
       },
       "card" : {
         "isShareCard" : true,
@@ -1304,11 +1304,11 @@
       "points" : [ {
         "period" : "2023-01",
         "value" : 1689,
-        "ma3m" : 1689
+        "ma3m" : null
       }, {
         "period" : "2023-02",
         "value" : 1293,
-        "ma3m" : 1491
+        "ma3m" : null
       }, {
         "period" : "2023-03",
         "value" : 887,
@@ -1492,9 +1492,9 @@
       } ],
       "freshness" : "Latest: 2026-11 · next release: January 2027",
       "yAxis" : {
-        "max" : 2000.0,
+        "min" : 0,
         "step" : 500.0,
-        "min" : 0
+        "max" : 2000.0
       },
       "card" : {
         "unit" : "new job ads, January–September",
@@ -1517,11 +1517,11 @@
       "unit" : "% of all new job ads",
       "latestPeriod" : "2026-Q3",
       "latestSharePct" : 2.82,
-      "freshness" : "Latest: 2026-Q3 · next release: February 2027",
+      "freshness" : "Latest: 2026-Q3 · next release: January 2027",
       "yAxis" : {
-        "max" : 4.0,
+        "min" : 0,
         "step" : 1.0,
-        "min" : 0
+        "max" : 4.0
       },
       "card" : {
         "isShareCard" : true,

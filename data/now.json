@@ -1,8 +1,8 @@
 {
   "siteTitle" : "Tech Tide",
   "siteSubtitle" : "Nordic IT Jobs",
-  "generatedAtUtc" : "2026-12-08T15:39:03.455051566Z",
-  "generatedAtCopenhagen" : "2026-12-08 16:39 CET",
+  "generatedAtUtc" : "2026-12-08T20:22:29.422280616Z",
+  "generatedAtCopenhagen" : "2026-12-08 21:22 CET",
   "startsOn" : "2027-01-01",
   "preStartMessage" : "Live weekly data starts 1 January 2027.",
   "windowLabel" : "January–September 2026 vs January–September 2025",
@@ -55,9 +55,9 @@
       "prevValues" : [ 5121.0, 4878.0, 3841.0 ],
       "currValues" : [ 4675.0, 4144.0, 3759.0 ],
       "yAxis" : {
-        "max" : 8000.0,
+        "min" : 0,
         "step" : 2000.0,
-        "min" : 0
+        "max" : 8000.0
       },
       "freshness" : "Latest: 2026-W40 · 2023–2026 archive"
     },
@@ -71,9 +71,9 @@
       "prevValues" : [ 3492.0, 3333.0, 3113.0 ],
       "currValues" : [ 3632.0, 3630.0, 2834.0 ],
       "yAxis" : {
-        "max" : 4000.0,
+        "min" : 0,
         "step" : 1000.0,
-        "min" : 0
+        "max" : 4000.0
       },
       "freshness" : "Latest: 2026-11 · next release: January 2027"
     }

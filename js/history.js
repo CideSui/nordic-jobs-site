@@ -134,6 +134,13 @@ function renderWeeklyHistoryChart(code, weeklyAds) {
   });
 }
 
+function formatThreeMonthSpan(pts, idx) {
+  const abbr = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const mStart = parseInt(String(pts[idx - 2].period).slice(5, 7), 10);
+  const mEnd = parseInt(String(pts[idx].period).slice(5, 7), 10);
+  return `${abbr[mStart - 1] || ''}–${abbr[mEnd - 1] || ''}`;
+}
+
 function renderMonthlyHistoryChart(code, monthlyAds) {
   const canvasId = 'chart-ads-monthly-' + code;
   const canvas = document.getElementById(canvasId);
@@ -145,46 +152,73 @@ function renderMonthlyHistoryChart(code, monthlyAds) {
   const maVals = pts.map(p => p.ma3m);
   const lastPt = pts[pts.length - 1];
 
+  const opts = baseChartOptions({
+    unit: monthlyAds.unit,
+    yAxis: monthlyAds.yAxis || null,
+    maxVal: maxFromValues(rawVals),
+    showLegend: true,
+    endLabels: lastPt ? [
+      { datasetIndex: 0, text: `${fmtNum(lastPt.ma3m)} (3-mo avg)`, color: COUNTRY_COLORS.NO_MA }
+    ] : [],
+    rightPad: 136
+  });
+  opts.plugins.legend.labels.boxWidth = 22;
+  opts.plugins.tooltip.itemSort = (a, b) => b.datasetIndex - a.datasetIndex;
+  opts.plugins.tooltip.callbacks = {
+    label(ctx) {
+      const idx = ctx.dataIndex;
+      if (ctx.datasetIndex === 1) {
+        return `Single month: ${fmtNum(ctx.parsed.y)}`;
+      }
+      if (ctx.parsed.y === null || ctx.parsed.y === undefined || idx < 2) {
+        return null;
+      }
+      return `Average of the last 3 months (${formatThreeMonthSpan(pts, idx)}): ${fmtNum(ctx.parsed.y)}`;
+    },
+    afterBody(items) {
+      if (!items || !items.length) return [];
+      const idx = items[0].dataIndex;
+      if (idx < 2 || maVals[idx] === null || maVals[idx] === undefined) {
+        return ['Average: not enough months yet'];
+      }
+      return [];
+    }
+  };
+
   charts[canvasId] = new Chart(canvas.getContext('2d'), {
     type: 'line',
     data: {
       labels: pts.map(p => p.period),
       datasets: [
         {
-          label: 'Monthly',
+          label: 'Average of the last 3 months',
           yAxisID: 'y',
-          data: rawVals,
-          borderColor: COUNTRY_COLORS.NO_RAW,
-          backgroundColor: COUNTRY_COLORS.NO_RAW,
-          borderWidth: 1.6,
-          pointRadius: 0,
-          pointHoverRadius: 4,
-          tension: 0.15
-        },
-        {
-          label: '3-month avg',
-          yAxisID: 'y',
+          order: 0,
           data: maVals,
           borderColor: COUNTRY_COLORS.NO_MA,
           backgroundColor: COUNTRY_COLORS.NO_MA,
-          borderWidth: 2,
+          borderWidth: 2.4,
           borderDash: [],
           pointRadius: emphasizeLastPoint(maVals, 0),
           pointHoverRadius: 4,
           tension: 0.2
+        },
+        {
+          label: 'Single month',
+          yAxisID: 'y',
+          order: 1,
+          data: rawVals,
+          borderColor: COUNTRY_COLORS.NO_RAW,
+          backgroundColor: COUNTRY_COLORS.NO_RAW,
+          borderWidth: 1.2,
+          borderDash: [4, 4],
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          tension: 0.15
         }
       ]
     },
-    options: baseChartOptions({
-      unit: monthlyAds.unit,
-      yAxis: monthlyAds.yAxis || null,
-      maxVal: maxFromValues(rawVals),
-      showLegend: false,
-      endLabels: lastPt ? [
-        { datasetIndex: 1, text: `${fmtNum(lastPt.ma3m)} (3-mo avg)`, color: COUNTRY_COLORS.NO_MA }
-      ] : [],
-      rightPad: 136
-    })
+    options: opts
   });
 }
 

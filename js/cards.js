@@ -59,37 +59,33 @@ function renderHistoryMiniCardHtml(card, copy, decimals = 0, labelOverride = nul
   const labelText = labelOverride || (card.labelKey && labels[card.labelKey]) || card.label || '';
 
   if (card.isShareCard) {
-    const shareUnit = units.share || card.unit || '% of all new job ads';
+    const shareUnitRaw = units.share || card.unit || 'of all new job ads';
+    const shareUnit = shareUnitRaw.replace(/^%\s*/, '');
     const ppUnit = units.shareChange || card.changeUnit || 'percentage points';
-    const latestStr = (card.latestValue !== null && card.latestValue !== undefined && card.latestPeriod)
-      ? `Latest: <span class="num">${fmtNum(card.latestValue, 1)}%</span> (${escapeHtml(card.latestPeriod)})`
-      : '';
     if (!card.available) {
       return `
         <div class="history-mini-card">
           <div class="mini-card-left">
             <span class="card-meta">${escapeHtml(labels.notAvailable || 'Not available for this period')}</span>
           </div>
-          <div class="card-meta">${latestStr}</div>
         </div>
       `;
     }
     const pp = Number(card.changePp || 0);
-    const ppSign = pp > 0 ? '+' : '';
+    const ppRounded = Number(pp.toFixed(1));
+    const ppLine = ppRounded === 0
+      ? 'no change'
+      : `${ppRounded > 0 ? '+' : '−'}${Math.abs(ppRounded).toFixed(1)} ${ppUnit}`;
     return `
       <div class="history-mini-card">
         <div class="mini-card-left">
-          <span class="mini-pct">${escapeHtml(ppSign + pp.toFixed(1))} ${escapeHtml(ppUnit)}</span>
-          <span class="card-meta"><span class="num">${fmtNum(card.fromValue, 1)}% → ${fmtNum(card.toValue, 1)}%</span> ${escapeHtml(shareUnit)}</span>
+          <span class="mini-pct"><span class="num">${fmtNum(card.fromValue, 1)}% → ${fmtNum(card.toValue, 1)}%</span></span>
+          <span class="card-meta">${escapeHtml(shareUnit)}</span>
+          <span class="card-meta" style="flex-basis:100%;">${escapeHtml(ppLine)}</span>
         </div>
-        <div class="card-meta">${latestStr}</div>
       </div>
     `;
   }
-
-  const latestStr = (card.latestValue !== null && card.latestValue !== undefined && card.latestPeriod)
-    ? `Latest: <span class="num">${fmtNum(card.latestValue, decimals)}</span> (${escapeHtml(card.latestPeriod)})`
-    : '';
 
   if (!card.available) {
     const naText = labels.notAvailable || card.unavailableReason || 'Not available for this period';
@@ -100,7 +96,6 @@ function renderHistoryMiniCardHtml(card, copy, decimals = 0, labelOverride = nul
           <span class="status-pill unavailable">Unavailable</span>
           <span class="card-meta">${escapeHtml(naText)}</span>
         </div>
-        <div class="card-meta">${latestStr}</div>
       </div>
     `;
   }
@@ -115,7 +110,6 @@ function renderHistoryMiniCardHtml(card, copy, decimals = 0, labelOverride = nul
         <span class="status-pill ${statusCls}">${escapeHtml(badgeText)}</span>
         <span class="card-meta"><span class="num">${fmtNum(card.fromValue, decimals)} → ${fmtNum(card.toValue, decimals)}</span> ${escapeHtml(card.unit || '')}</span>
       </div>
-      <div class="card-meta">${latestStr}</div>
     </div>
   `;
 }

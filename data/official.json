@@ -1,8 +1,8 @@
 {
   "siteTitle" : "Tech Tide",
   "siteSubtitle" : "Nordic IT Jobs",
-  "generatedAtUtc" : "2026-12-08T15:39:03.455051566Z",
-  "generatedAtCopenhagen" : "2026-12-08 16:39 CET",
+  "generatedAtUtc" : "2026-12-08T20:22:29.422280616Z",
+  "generatedAtCopenhagen" : "2026-12-08 21:22 CET",
   "windowLabel" : "2025-Q4–2026-Q3 vs 2024-Q4–2025-Q3",
   "currQuarters" : [ "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3" ],
   "prevQuarters" : [ "2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3" ],
@@ -13,8 +13,8 @@
     "source" : "Statistics Sweden (SCB LOR)",
     "unit" : "open positions",
     "breaks" : [ {
-      "period" : "2024-Q2",
-      "label" : "SCB KV → LOR"
+      "label" : "SCB KV → LOR",
+      "period" : "2024-Q2"
     } ],
     "segments" : [ {
       "id" : "se_kv",
@@ -72,9 +72,9 @@
     } ],
     "freshness" : "Latest: 2026-Q3 · next release: February 2027",
     "yAxis" : {
-      "max" : 20000.0,
+      "min" : 0,
       "step" : 5000.0,
-      "min" : 0
+      "max" : 20000.0
     },
     "card" : {
       "unit" : "open positions",
@@ -146,9 +146,9 @@
     } ],
     "freshness" : "Latest: 2026-Q3 · next release: February 2027",
     "yAxis" : {
-      "max" : 8000.0,
+      "min" : 0,
       "step" : 2000.0,
-      "min" : 0
+      "max" : 8000.0
     },
     "card" : {
       "unit" : "open positions",
@@ -220,9 +220,9 @@
     } ],
     "freshness" : "Latest: 2026-Q3 · next release: February 2027",
     "yAxis" : {
-      "max" : 5000.0,
+      "min" : 0,
       "step" : 1000.0,
-      "min" : 0
+      "max" : 5000.0
     },
     "card" : {
       "unit" : "open positions",
@@ -230,7 +230,7 @@
       "latestValue" : 2934,
       "available" : true,
       "fromValue" : 3415,
-      "toValue" : 2994.5,
+      "toValue" : 2995,
       "changePct" : -12.3,
       "status" : "falling",
       "statusLabel" : "Falling"
